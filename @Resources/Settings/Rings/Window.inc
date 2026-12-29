@@ -1,9 +1,10 @@
 ;=================================================================
-;---------------- Settings window: the Rings frame ---------------
+;------------------- Settings window: the frame ------------------
 ;=================================================================
 ; Included by Settings.ini (and the MediaCenter copies of it). It draws the
-; window, the ring for each skin on the left and the buttons that every page
-; has, and loads the page picked in Settings\Selection.user.inc.
+; window and the buttons that every page has, and loads the skin buttons on
+; the left and the page picked in Settings\Selection.user.inc.
+; It follows the Gauge style: Nav-, Look- and Palette-Gauge or -Honeycomb.
 ; All sizes are pixels at Scale 1, times SettingsScale.
 
 ; Text style shared by every page
@@ -30,8 +31,8 @@ AntiAlias=1
 Meter=Shape
 X=0
 Y=0
-Shape=Rectangle 0,0,(1080 * #SettingsScale#),(720 * #SettingsScale#),(26 * #SettingsScale#) | Fill Color #UiWindow# | StrokeWidth 0
-Shape2=Rectangle 0,0,(240 * #SettingsScale#),(720 * #SettingsScale#),(26 * #SettingsScale#) | Fill Color #UiSidebar# | StrokeWidth 0
+Shape=Rectangle 0,0,(1080 * #SettingsScale#),(720 * #SettingsScale#),(Min(26, #UiRoundCard#) * #SettingsScale#) | Fill Color #UiWindow# | StrokeWidth 0
+Shape2=Rectangle 0,0,(240 * #SettingsScale#),(720 * #SettingsScale#),(Min(26, #UiRoundCard#) * #SettingsScale#) | Fill Color #UiSidebar# | StrokeWidth 0
 Shape3=Rectangle (212 * #SettingsScale#),0,(40 * #SettingsScale#),(720 * #SettingsScale#) | Fill Color #UiWindow# | StrokeWidth 0
 
 [Logo]
@@ -43,186 +44,10 @@ Y=(27 * #SettingsScale#)
 W=(164 * #SettingsScale#)
 PreserveAspectRatio=1
 
-;--------------------- One ring for each skin --------------------
+;------------------ The skin buttons on the left -----------------
 
-[NavMonitor]
-Meter=Shape
-X=0
-Y=(65 * #SettingsScale#)
-Shape=Rectangle (8 * #SettingsScale#),0,(198 * #SettingsScale#),(76 * #SettingsScale#),(20 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
-Shape2=Ellipse (56 * #SettingsScale#),(38 * #SettingsScale#),(29 * #SettingsScale#) | Fill Color #UiDisc# | StrokeWidth 0
-Shape3=Path TrackPath | Fill Color 0,0,0,0 | StrokeWidth (5.5 * #SettingsScale#) | Stroke Color #UiTrack# | StrokeStartCap Round | StrokeEndCap Round
-Shape4=Path ArcPath | Extend RingLook
-RingLook=#UiRingMonitor#
-TrackPath=(34.13 * #SettingsScale#),(50.12 * #SettingsScale#) | ArcTo (77.87 * #SettingsScale#),(50.12 * #SettingsScale#),(25 * #SettingsScale#),(25 * #SettingsScale#),0,0,1
-ArcPath=(34.13 * #SettingsScale#),(50.12 * #SettingsScale#) | ArcTo (34.35 * #SettingsScale#),(25.5 * #SettingsScale#),(25 * #SettingsScale#),(25 * #SettingsScale#),0,0,0
-LeftMouseUpAction=[!WriteKeyValue Variables Selection "Gauges\Settings\Panels\GaugesSystem" "#@#Settings\Selection.user.inc"][!Refresh]
-
-[NavMonitorIcon]
-Meter=Image
-ImageName=#UiImages#monitor.png
-ImageTint=#UiDim#
-X=(45 * #SettingsScale#)
-Y=(92 * #SettingsScale#)
-W=(22 * #SettingsScale#)
-H=(22 * #SettingsScale#)
-
-[NavMonitorText]
-Meter=String
-MeterStyle=UiText
-X=(102 * #SettingsScale#)
-Y=(103 * #SettingsScale#)
-FontSize=(12.75 * #SettingsScale#)
-FontColor=#UiDim#
-Text="Monitor"
-
-[NavFPS]
-Meter=Shape
-X=0
-Y=(149 * #SettingsScale#)
-Shape=Rectangle (8 * #SettingsScale#),0,(198 * #SettingsScale#),(76 * #SettingsScale#),(20 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
-Shape2=Ellipse (56 * #SettingsScale#),(38 * #SettingsScale#),(29 * #SettingsScale#) | Fill Color #UiDisc# | StrokeWidth 0
-Shape3=Path TrackPath | Fill Color 0,0,0,0 | StrokeWidth (5.5 * #SettingsScale#) | Stroke Color #UiTrack# | StrokeStartCap Round | StrokeEndCap Round
-Shape4=Path ArcPath | Extend RingLook
-RingLook=#UiRingFPS#
-TrackPath=(34.13 * #SettingsScale#),(50.12 * #SettingsScale#) | ArcTo (77.87 * #SettingsScale#),(50.12 * #SettingsScale#),(25 * #SettingsScale#),(25 * #SettingsScale#),0,0,1
-ArcPath=(34.13 * #SettingsScale#),(50.12 * #SettingsScale#) | ArcTo (34.35 * #SettingsScale#),(25.5 * #SettingsScale#),(25 * #SettingsScale#),(25 * #SettingsScale#),0,0,0
-LeftMouseUpAction=[!WriteKeyValue Variables Selection "Gauges\Settings\Panels\FPSSystem" "#@#Settings\Selection.user.inc"][!Refresh]
-
-[NavFPSIcon]
-Meter=Image
-ImageName=#UiImages#fps.png
-ImageTint=#UiDim#
-X=(45 * #SettingsScale#)
-Y=(176 * #SettingsScale#)
-W=(22 * #SettingsScale#)
-H=(22 * #SettingsScale#)
-
-[NavFPSText]
-Meter=String
-MeterStyle=UiText
-X=(102 * #SettingsScale#)
-Y=(187 * #SettingsScale#)
-FontSize=(12.75 * #SettingsScale#)
-FontColor=#UiDim#
-Text="FPS"
-
-[NavClock]
-Meter=Shape
-X=0
-Y=(233 * #SettingsScale#)
-Shape=Rectangle (8 * #SettingsScale#),0,(198 * #SettingsScale#),(76 * #SettingsScale#),(20 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
-Shape2=Ellipse (56 * #SettingsScale#),(38 * #SettingsScale#),(29 * #SettingsScale#) | Fill Color #UiDisc# | StrokeWidth 0
-Shape3=Path TrackPath | Fill Color 0,0,0,0 | StrokeWidth (5.5 * #SettingsScale#) | Stroke Color #UiTrack# | StrokeStartCap Round | StrokeEndCap Round
-Shape4=Path ArcPath | Extend RingLook
-RingLook=#UiRingClock#
-TrackPath=(34.13 * #SettingsScale#),(50.12 * #SettingsScale#) | ArcTo (77.87 * #SettingsScale#),(50.12 * #SettingsScale#),(25 * #SettingsScale#),(25 * #SettingsScale#),0,0,1
-ArcPath=(34.13 * #SettingsScale#),(50.12 * #SettingsScale#) | ArcTo (34.35 * #SettingsScale#),(25.5 * #SettingsScale#),(25 * #SettingsScale#),(25 * #SettingsScale#),0,0,0
-LeftMouseUpAction=[!WriteKeyValue Variables Selection "Clock\Settings\Panels\ClockSystem" "#@#Settings\Selection.user.inc"][!Refresh]
-
-[NavClockIcon]
-Meter=Image
-ImageName=#UiImages#clock.png
-ImageTint=#UiDim#
-X=(45 * #SettingsScale#)
-Y=(260 * #SettingsScale#)
-W=(22 * #SettingsScale#)
-H=(22 * #SettingsScale#)
-
-[NavClockText]
-Meter=String
-MeterStyle=UiText
-X=(102 * #SettingsScale#)
-Y=(271 * #SettingsScale#)
-FontSize=(12.75 * #SettingsScale#)
-FontColor=#UiDim#
-Text="Clock"
-
-[NavVisualizer]
-Meter=Shape
-X=0
-Y=(317 * #SettingsScale#)
-Shape=Rectangle (8 * #SettingsScale#),0,(198 * #SettingsScale#),(76 * #SettingsScale#),(20 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
-Shape2=Ellipse (56 * #SettingsScale#),(38 * #SettingsScale#),(29 * #SettingsScale#) | Fill Color #UiDisc# | StrokeWidth 0
-Shape3=Path TrackPath | Fill Color 0,0,0,0 | StrokeWidth (5.5 * #SettingsScale#) | Stroke Color #UiTrack# | StrokeStartCap Round | StrokeEndCap Round
-Shape4=Path ArcPath | Extend RingLook
-RingLook=#UiRingVisualizer#
-TrackPath=(34.13 * #SettingsScale#),(50.12 * #SettingsScale#) | ArcTo (77.87 * #SettingsScale#),(50.12 * #SettingsScale#),(25 * #SettingsScale#),(25 * #SettingsScale#),0,0,1
-ArcPath=(34.13 * #SettingsScale#),(50.12 * #SettingsScale#) | ArcTo (34.35 * #SettingsScale#),(25.5 * #SettingsScale#),(25 * #SettingsScale#),(25 * #SettingsScale#),0,0,0
-LeftMouseUpAction=[!WriteKeyValue Variables Selection "Visualizer\Settings\Panels\VisualizerSystem" "#@#Settings\Selection.user.inc"][!Refresh]
-
-[NavVisualizerIcon]
-Meter=Image
-ImageName=#UiImages#visualizer.png
-ImageTint=#UiDim#
-X=(45 * #SettingsScale#)
-Y=(344 * #SettingsScale#)
-W=(22 * #SettingsScale#)
-H=(22 * #SettingsScale#)
-
-[NavVisualizerText]
-Meter=String
-MeterStyle=UiText
-X=(102 * #SettingsScale#)
-Y=(355 * #SettingsScale#)
-FontSize=(12.75 * #SettingsScale#)
-FontColor=#UiDim#
-Text="Visualizer"
-
-[NavSoundDeck]
-Meter=Shape
-X=0
-Y=(401 * #SettingsScale#)
-Shape=Rectangle (8 * #SettingsScale#),0,(198 * #SettingsScale#),(76 * #SettingsScale#),(20 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
-Shape2=Ellipse (56 * #SettingsScale#),(38 * #SettingsScale#),(29 * #SettingsScale#) | Fill Color #UiDisc# | StrokeWidth 0
-Shape3=Path TrackPath | Fill Color 0,0,0,0 | StrokeWidth (5.5 * #SettingsScale#) | Stroke Color #UiTrack# | StrokeStartCap Round | StrokeEndCap Round
-Shape4=Path ArcPath | Extend RingLook
-RingLook=#UiRingSoundDeck#
-TrackPath=(34.13 * #SettingsScale#),(50.12 * #SettingsScale#) | ArcTo (77.87 * #SettingsScale#),(50.12 * #SettingsScale#),(25 * #SettingsScale#),(25 * #SettingsScale#),0,0,1
-ArcPath=(34.13 * #SettingsScale#),(50.12 * #SettingsScale#) | ArcTo (34.35 * #SettingsScale#),(25.5 * #SettingsScale#),(25 * #SettingsScale#),(25 * #SettingsScale#),0,0,0
-LeftMouseUpAction=[!WriteKeyValue Variables Selection "Sound Deck\Settings\Panels\SoundDeckSystem" "#@#Settings\Selection.user.inc"][!Refresh]
-
-[NavSoundDeckIcon]
-Meter=Image
-ImageName=#UiImages#sounddeck.png
-ImageTint=#UiDim#
-X=(45 * #SettingsScale#)
-Y=(428 * #SettingsScale#)
-W=(22 * #SettingsScale#)
-H=(22 * #SettingsScale#)
-
-[NavSoundDeckText]
-Meter=String
-MeterStyle=UiText
-X=(102 * #SettingsScale#)
-Y=(439 * #SettingsScale#)
-FontSize=(12.75 * #SettingsScale#)
-FontColor=#UiDim#
-Text="Sound Deck"
-
-; The full ring around the open skin. SettingsNav puts it in place.
-[NavRing]
-Meter=Shape
-X=0
-Y=0
-Shape=Path ArcPath | Fill Color 0,0,0,0 | StrokeWidth (5.5 * #SettingsScale#) | Stroke Color #UiAccent# | StrokeStartCap Round | StrokeEndCap Round
-ArcPath=(34.13 * #SettingsScale#),(50.12 * #SettingsScale#) | ArcTo (77.87 * #SettingsScale#),(50.12 * #SettingsScale#),(25 * #SettingsScale#),(25 * #SettingsScale#),0,0,1
-Hidden=1
-
-[SettingsNav]
-Measure=String
-String=#UiSkin#
-UpdateDivider=-1
-IfMatch=^Monitor$
-IfMatchAction=[!SetOption NavRing Y "(65 * #SettingsScale#)"][!SetOption NavMonitorText FontColor "#UiText#"][!SetOption NavMonitorText StringStyle BOLD][!SetOption NavMonitorIcon ImageTint "#UiText#"][!ShowMeter NavRing][!UpdateMeter NavRing][!UpdateMeter NavMonitorText][!UpdateMeter NavMonitorIcon][!Redraw]
-IfMatch2=^FPS$
-IfMatchAction2=[!SetOption NavRing Y "(149 * #SettingsScale#)"][!SetOption NavFPSText FontColor "#UiText#"][!SetOption NavFPSText StringStyle BOLD][!SetOption NavFPSIcon ImageTint "#UiText#"][!ShowMeter NavRing][!UpdateMeter NavRing][!UpdateMeter NavFPSText][!UpdateMeter NavFPSIcon][!Redraw]
-IfMatch3=^Clock$
-IfMatchAction3=[!SetOption NavRing Y "(233 * #SettingsScale#)"][!SetOption NavClockText FontColor "#UiText#"][!SetOption NavClockText StringStyle BOLD][!SetOption NavClockIcon ImageTint "#UiText#"][!ShowMeter NavRing][!UpdateMeter NavRing][!UpdateMeter NavClockText][!UpdateMeter NavClockIcon][!Redraw]
-IfMatch4=^Visualizer$
-IfMatchAction4=[!SetOption NavRing Y "(317 * #SettingsScale#)"][!SetOption NavVisualizerText FontColor "#UiText#"][!SetOption NavVisualizerText StringStyle BOLD][!SetOption NavVisualizerIcon ImageTint "#UiText#"][!ShowMeter NavRing][!UpdateMeter NavRing][!UpdateMeter NavVisualizerText][!UpdateMeter NavVisualizerIcon][!Redraw]
-IfMatch5=^Sound Deck$
-IfMatchAction5=[!SetOption NavRing Y "(401 * #SettingsScale#)"][!SetOption NavSoundDeckText FontColor "#UiText#"][!SetOption NavSoundDeckText StringStyle BOLD][!SetOption NavSoundDeckIcon ImageTint "#UiText#"][!ShowMeter NavRing][!UpdateMeter NavRing][!UpdateMeter NavSoundDeckText][!UpdateMeter NavSoundDeckIcon][!Redraw]
+[SkinButtons]
+@includeNav=#@#Settings\Rings\Nav-#ActiveStyle#.inc
 
 ;---------------------------- The page ---------------------------
 
@@ -235,7 +60,7 @@ IfMatchAction5=[!SetOption NavRing Y "(401 * #SettingsScale#)"][!SetOption NavSo
 Meter=Shape
 X=(849 * #SettingsScale#)
 Y=(18 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(149 * #SettingsScale#),(40 * #SettingsScale#),(20 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(149 * #SettingsScale#),(40 * #SettingsScale#),(Min(20, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!ShowMeterGroup Reset][!Redraw]
 ToolTipType=1
@@ -253,13 +78,14 @@ Text="Restore defaults"
 Meter=Shape
 X=(1010 * #SettingsScale#)
 Y=(16 * #SettingsScale#)
-Shape=Ellipse (22 * #SettingsScale#),(22 * #SettingsScale#),(21.5 * #SettingsScale#) | Extend Look
+Shape=#UiDot22_22_215# | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 MouseOverAction=[!SetOption CloseButton Look "Fill Color 204,20,10 | StrokeWidth 0"][!SetOption CloseIcon ImageTint "255,255,255"][!UpdateMeter CloseButton][!UpdateMeter CloseIcon][!Redraw]
 MouseLeaveAction=[!SetOption CloseButton Look "Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#"][!SetOption CloseIcon ImageTint "#UiText#"][!UpdateMeter CloseButton][!UpdateMeter CloseIcon][!Redraw]
 LeftMouseUpAction=[!DeactivateConfig]
 ToolTipType=1
 ToolTipText="Close"
+Hex22_22_215=(22 * #SettingsScale#),(-2.1 * #SettingsScale#) | LineTo (42.87 * #SettingsScale#),(9.95 * #SettingsScale#) | LineTo (42.87 * #SettingsScale#),(34.05 * #SettingsScale#) | LineTo (22 * #SettingsScale#),(46.1 * #SettingsScale#) | LineTo (1.13 * #SettingsScale#),(34.05 * #SettingsScale#) | LineTo (1.13 * #SettingsScale#),(9.95 * #SettingsScale#) | ClosePath 1
 
 [CloseIcon]
 Meter=Image
@@ -274,7 +100,7 @@ H=(16 * #SettingsScale#)
 Meter=Shape
 X=(16 * #SettingsScale#)
 Y=(658 * #SettingsScale#)
-Shape=Rectangle 0,0,(180 * #SettingsScale#),(44 * #SettingsScale#),(22 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape=Rectangle 0,0,(180 * #SettingsScale#),(44 * #SettingsScale#),(Min(22, #UiRound#) * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!ToggleMeterGroup PopUp][!Redraw]
 ToolTipType=1
 ToolTipText="Size, Light or Dark, and color of this window"
@@ -301,7 +127,7 @@ Text="Window"
 Meter=Shape
 X=(8 * #SettingsScale#)
 Y=(8 * #SettingsScale#)
-Shape=Rectangle 0,0,(196 * #SettingsScale#),(48 * #SettingsScale#),(24 * #SettingsScale#) | Fill Color 204,20,10 | StrokeWidth 0
+Shape=Rectangle 0,0,(196 * #SettingsScale#),(48 * #SettingsScale#),(Min(24, #UiRound#) * #SettingsScale#) | Fill Color 204,20,10 | StrokeWidth 0
 Hidden=((720 * #SettingsScale#) < #SCREENAREAHEIGHT#)
 LeftMouseUpAction=[!WriteKeyValue Variables SettingsScale "0.9" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
 ToolTipType=1
@@ -345,7 +171,7 @@ Group=AllOff
 Hidden=1
 X=(12 * #SettingsScale#)
 Y=(492 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(188 * #SettingsScale#),(150 * #SettingsScale#),(16 * #SettingsScale#) | Fill Color #UiCard# | StrokeWidth 1 | Stroke Color #UiAccent#
+Shape=Rectangle 0.5,0.5,(188 * #SettingsScale#),(150 * #SettingsScale#),(Min(16, #UiRoundCard#) * #SettingsScale#) | Fill Color #UiCard# | StrokeWidth 1 | Stroke Color #UiAccent#
 
 [AllOffText]
 Meter=String
@@ -367,7 +193,7 @@ Text="Every meter is off. If you close this window, open it again from the Rainm
 Meter=Shape
 X=(1036 * #SettingsScale#)
 Y=(676 * #SettingsScale#)
-Shape=Rectangle 0,0,(40 * #SettingsScale#),(40 * #SettingsScale#),(12 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape=Rectangle 0,0,(40 * #SettingsScale#),(40 * #SettingsScale#),(Min(12, #UiRound#) * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
 Shape2=Line (31 * #SettingsScale#),(11 * #SettingsScale#),(11 * #SettingsScale#),(31 * #SettingsScale#) | Extend Look
 Shape3=Line (31 * #SettingsScale#),(21 * #SettingsScale#),(21 * #SettingsScale#),(31 * #SettingsScale#) | Extend Look
 Look=StrokeWidth (2.5 * #SettingsScale#) | Stroke Color #UiDim# | StrokeStartCap Round | StrokeEndCap Round
@@ -403,7 +229,7 @@ Group=PopUp
 Hidden=1
 X=0
 Y=0
-Shape=Rectangle 0,0,(1080 * #SettingsScale#),(720 * #SettingsScale#),(26 * #SettingsScale#) | Fill Color 0,0,0,90 | StrokeWidth 0
+Shape=Rectangle 0,0,(1080 * #SettingsScale#),(720 * #SettingsScale#),(Min(26, #UiRoundCard#) * #SettingsScale#) | Fill Color 0,0,0,90 | StrokeWidth 0
 LeftMouseUpAction=[!HideMeterGroup PopUp][!Redraw]
 
 [PopUpCard]
@@ -412,7 +238,7 @@ Group=PopUp
 Hidden=1
 X=(16 * #SettingsScale#)
 Y=(322 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(400 * #SettingsScale#),(324 * #SettingsScale#),(20 * #SettingsScale#) | Fill Color #UiCard# | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=Rectangle 0.5,0.5,(400 * #SettingsScale#),(324 * #SettingsScale#),(Min(20, #UiRoundCard#) * #SettingsScale#) | Fill Color #UiCard# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!Redraw]
 
 [PopUpScaleLabel]
@@ -428,7 +254,7 @@ Hidden=1
 Meter=Shape
 X=(332 * #SettingsScale#)
 Y=(338 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(64 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(64 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 Group=PopUp
 Hidden=1
@@ -462,7 +288,7 @@ Hidden=1
 Meter=Shape
 X=(272 * #SettingsScale#)
 Y=(384 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(124 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(124 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 Group=PopUp
 Hidden=1
@@ -474,7 +300,7 @@ Group=PopUp
 Hidden=1
 X=((274 + #Mode# * 60) * #SettingsScale#)
 Y=(386 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(60 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Fill Color #UiAccent# | StrokeWidth 0
+Shape=Rectangle 0.5,0.5,(60 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Fill Color #UiAccent# | StrokeWidth 0
 
 [PopUpLight]
 Meter=Shape
@@ -482,7 +308,7 @@ Group=PopUp
 Hidden=1
 X=(274 * #SettingsScale#)
 Y=(386 * #SettingsScale#)
-Shape=Rectangle 0,0,(60 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape=Rectangle 0,0,(60 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables Mode "0" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables BandColor "#*ColorTintInk*#,32" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables BGImage "#@#Settings\Images\Settings_BG-Light.png" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables HeaderImage "#@#Settings\Images\Header-Light.png" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ContainerSettingsBG "#@#Settings\Images\PopUpBG-Light.png" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables FontColor "30,30,30" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables InputFill "255,255,255,170" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables InputText "20,20,20" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables InputBorder "#*ColorTintInk*#" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ListRow "248,248,248,245" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ListText "20,20,20" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables LabelEffect "NONE" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables FontEffectColor "255,255,255" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables FrameAlpha "220" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables IndicatorPosition "6" "#@#Settings\SettingsVariables.user.inc"][!UpdateMeasure MeasureToggleMode][!Refresh][!Redraw]
 
 [PopUpLightText]
@@ -503,7 +329,7 @@ Group=PopUp
 Hidden=1
 X=(334 * #SettingsScale#)
 Y=(386 * #SettingsScale#)
-Shape=Rectangle 0,0,(60 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape=Rectangle 0,0,(60 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables Mode "1" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables BandColor "#*ColorTint*#,12" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables BGImage "#@#Settings\Images\Settings_BG-Dark.png" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables HeaderImage "#@#Settings\Images\Header-Dark.png" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ContainerSettingsBG "#@#Settings\Images\PopUpBG-Dark.png" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables FontColor "255,255,255" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables InputFill "0,0,0,90" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables InputText "245,245,245" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables InputBorder "#*ColorTint*#" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ListRow "30,30,30,240" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ListText "255,255,255" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables LabelEffect "SHADOW" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables FontEffectColor "20,20,20" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables FrameAlpha "255" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables IndicatorPosition "19" "#@#Settings\SettingsVariables.user.inc"][!UpdateMeasure MeasureToggleMode][!Refresh][!Redraw]
 
 [PopUpDarkText]
@@ -531,13 +357,13 @@ Hidden=1
 Meter=Shape
 X=(242 * #SettingsScale#)
 Y=(430 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(154 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(154 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 Group=PopUp
 Hidden=1
 LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Skin" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
 ToolTipType=1
-ToolTipText="Each skin has its own color, as the rings show."
+ToolTipText="Each skin has its own color."
 
 [PopUpMatchText]
 Meter=String
@@ -555,10 +381,11 @@ Group=PopUp
 Hidden=1
 X=(36 * #SettingsScale#)
 Y=(478 * #SettingsScale#)
-Shape=Ellipse (16 * #SettingsScale#),(16 * #SettingsScale#),(14 * #SettingsScale#) | Fill Color 237,28,36 | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot16_16_14# | Fill Color 237,28,36 | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintOn "16,24,29" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "237,28,36" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "213,25,32" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "0" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
 ToolTipType=1
 ToolTipText="Red on every page"
+Hex16_16_14=(16 * #SettingsScale#),(0.3 * #SettingsScale#) | LineTo (29.6 * #SettingsScale#),(8.15 * #SettingsScale#) | LineTo (29.6 * #SettingsScale#),(23.85 * #SettingsScale#) | LineTo (16 * #SettingsScale#),(31.7 * #SettingsScale#) | LineTo (2.4 * #SettingsScale#),(23.85 * #SettingsScale#) | LineTo (2.4 * #SettingsScale#),(8.15 * #SettingsScale#) | ClosePath 1
 
 [PopUpOrange]
 Meter=Shape
@@ -566,10 +393,11 @@ Group=PopUp
 Hidden=1
 X=(77 * #SettingsScale#)
 Y=(478 * #SettingsScale#)
-Shape=Ellipse (16 * #SettingsScale#),(16 * #SettingsScale#),(14 * #SettingsScale#) | Fill Color 255,144,0 | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot16_16_14# | Fill Color 255,144,0 | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintOn "16,24,29" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "255,144,0" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "158,89,0" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "1" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
 ToolTipType=1
 ToolTipText="Orange on every page"
+Hex16_16_14=(16 * #SettingsScale#),(0.3 * #SettingsScale#) | LineTo (29.6 * #SettingsScale#),(8.15 * #SettingsScale#) | LineTo (29.6 * #SettingsScale#),(23.85 * #SettingsScale#) | LineTo (16 * #SettingsScale#),(31.7 * #SettingsScale#) | LineTo (2.4 * #SettingsScale#),(23.85 * #SettingsScale#) | LineTo (2.4 * #SettingsScale#),(8.15 * #SettingsScale#) | ClosePath 1
 
 [PopUpYellow]
 Meter=Shape
@@ -577,10 +405,11 @@ Group=PopUp
 Hidden=1
 X=(118 * #SettingsScale#)
 Y=(478 * #SettingsScale#)
-Shape=Ellipse (16 * #SettingsScale#),(16 * #SettingsScale#),(14 * #SettingsScale#) | Fill Color 236,232,26 | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot16_16_14# | Fill Color 236,232,26 | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintOn "16,24,29" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "236,232,26" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "113,111,12" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "2" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
 ToolTipType=1
 ToolTipText="Yellow on every page"
+Hex16_16_14=(16 * #SettingsScale#),(0.3 * #SettingsScale#) | LineTo (29.6 * #SettingsScale#),(8.15 * #SettingsScale#) | LineTo (29.6 * #SettingsScale#),(23.85 * #SettingsScale#) | LineTo (16 * #SettingsScale#),(31.7 * #SettingsScale#) | LineTo (2.4 * #SettingsScale#),(23.85 * #SettingsScale#) | LineTo (2.4 * #SettingsScale#),(8.15 * #SettingsScale#) | ClosePath 1
 
 [PopUpGreen]
 Meter=Shape
@@ -588,10 +417,11 @@ Group=PopUp
 Hidden=1
 X=(159 * #SettingsScale#)
 Y=(478 * #SettingsScale#)
-Shape=Ellipse (16 * #SettingsScale#),(16 * #SettingsScale#),(14 * #SettingsScale#) | Fill Color 7,190,184 | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot16_16_14# | Fill Color 7,190,184 | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintOn "16,24,29" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "7,190,184" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "4,121,117" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "3" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
 ToolTipType=1
 ToolTipText="Green on every page"
+Hex16_16_14=(16 * #SettingsScale#),(0.3 * #SettingsScale#) | LineTo (29.6 * #SettingsScale#),(8.15 * #SettingsScale#) | LineTo (29.6 * #SettingsScale#),(23.85 * #SettingsScale#) | LineTo (16 * #SettingsScale#),(31.7 * #SettingsScale#) | LineTo (2.4 * #SettingsScale#),(23.85 * #SettingsScale#) | LineTo (2.4 * #SettingsScale#),(8.15 * #SettingsScale#) | ClosePath 1
 
 [PopUpBlue]
 Meter=Shape
@@ -599,10 +429,11 @@ Group=PopUp
 Hidden=1
 X=(200 * #SettingsScale#)
 Y=(478 * #SettingsScale#)
-Shape=Ellipse (16 * #SettingsScale#),(16 * #SettingsScale#),(14 * #SettingsScale#) | Fill Color 0,187,249 | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot16_16_14# | Fill Color 0,187,249 | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintOn "16,24,29" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "0,187,249" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "0,115,154" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "4" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
 ToolTipType=1
 ToolTipText="Blue on every page"
+Hex16_16_14=(16 * #SettingsScale#),(0.3 * #SettingsScale#) | LineTo (29.6 * #SettingsScale#),(8.15 * #SettingsScale#) | LineTo (29.6 * #SettingsScale#),(23.85 * #SettingsScale#) | LineTo (16 * #SettingsScale#),(31.7 * #SettingsScale#) | LineTo (2.4 * #SettingsScale#),(23.85 * #SettingsScale#) | LineTo (2.4 * #SettingsScale#),(8.15 * #SettingsScale#) | ClosePath 1
 
 [PopUpPurple]
 Meter=Shape
@@ -610,10 +441,11 @@ Group=PopUp
 Hidden=1
 X=(241 * #SettingsScale#)
 Y=(478 * #SettingsScale#)
-Shape=Ellipse (16 * #SettingsScale#),(16 * #SettingsScale#),(14 * #SettingsScale#) | Fill Color 155,93,229 | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot16_16_14# | Fill Color 155,93,229 | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintOn "16,24,29" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "155,93,229" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "133,79,196" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "5" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
 ToolTipType=1
 ToolTipText="Purple on every page"
+Hex16_16_14=(16 * #SettingsScale#),(0.3 * #SettingsScale#) | LineTo (29.6 * #SettingsScale#),(8.15 * #SettingsScale#) | LineTo (29.6 * #SettingsScale#),(23.85 * #SettingsScale#) | LineTo (16 * #SettingsScale#),(31.7 * #SettingsScale#) | LineTo (2.4 * #SettingsScale#),(23.85 * #SettingsScale#) | LineTo (2.4 * #SettingsScale#),(8.15 * #SettingsScale#) | ClosePath 1
 
 [PopUpPink]
 Meter=Shape
@@ -621,10 +453,11 @@ Group=PopUp
 Hidden=1
 X=(282 * #SettingsScale#)
 Y=(478 * #SettingsScale#)
-Shape=Ellipse (16 * #SettingsScale#),(16 * #SettingsScale#),(14 * #SettingsScale#) | Fill Color 241,91,181 | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot16_16_14# | Fill Color 241,91,181 | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintOn "16,24,29" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "241,91,181" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "173,65,130" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "6" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
 ToolTipType=1
 ToolTipText="Pink on every page"
+Hex16_16_14=(16 * #SettingsScale#),(0.3 * #SettingsScale#) | LineTo (29.6 * #SettingsScale#),(8.15 * #SettingsScale#) | LineTo (29.6 * #SettingsScale#),(23.85 * #SettingsScale#) | LineTo (16 * #SettingsScale#),(31.7 * #SettingsScale#) | LineTo (2.4 * #SettingsScale#),(23.85 * #SettingsScale#) | LineTo (2.4 * #SettingsScale#),(8.15 * #SettingsScale#) | ClosePath 1
 
 [PopUpGray]
 Meter=Shape
@@ -632,10 +465,11 @@ Group=PopUp
 Hidden=1
 X=(323 * #SettingsScale#)
 Y=(478 * #SettingsScale#)
-Shape=Ellipse (16 * #SettingsScale#),(16 * #SettingsScale#),(14 * #SettingsScale#) | Fill Color 180,180,180 | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot16_16_14# | Fill Color 180,180,180 | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintOn "16,24,29" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "180,180,180" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "107,107,107" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "7" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
 ToolTipType=1
 ToolTipText="Gray on every page"
+Hex16_16_14=(16 * #SettingsScale#),(0.3 * #SettingsScale#) | LineTo (29.6 * #SettingsScale#),(8.15 * #SettingsScale#) | LineTo (29.6 * #SettingsScale#),(23.85 * #SettingsScale#) | LineTo (16 * #SettingsScale#),(31.7 * #SettingsScale#) | LineTo (2.4 * #SettingsScale#),(23.85 * #SettingsScale#) | LineTo (2.4 * #SettingsScale#),(8.15 * #SettingsScale#) | ClosePath 1
 
 [PopUpWhite]
 Meter=Shape
@@ -643,10 +477,11 @@ Group=PopUp
 Hidden=1
 X=(364 * #SettingsScale#)
 Y=(478 * #SettingsScale#)
-Shape=Ellipse (16 * #SettingsScale#),(16 * #SettingsScale#),(14 * #SettingsScale#) | Fill Color 255,255,255 | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot16_16_14# | Fill Color 255,255,255 | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintOn "16,24,29" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "255,255,255" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "107,107,107" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "8" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
 ToolTipType=1
 ToolTipText="White on every page"
+Hex16_16_14=(16 * #SettingsScale#),(0.3 * #SettingsScale#) | LineTo (29.6 * #SettingsScale#),(8.15 * #SettingsScale#) | LineTo (29.6 * #SettingsScale#),(23.85 * #SettingsScale#) | LineTo (16 * #SettingsScale#),(31.7 * #SettingsScale#) | LineTo (2.4 * #SettingsScale#),(23.85 * #SettingsScale#) | LineTo (2.4 * #SettingsScale#),(8.15 * #SettingsScale#) | ClosePath 1
 
 ; The custom color shown. SettingsPage.lua fills it in.
 [Variables]
@@ -674,7 +509,7 @@ Hidden=1
 Meter=Shape
 X=(142 * #SettingsScale#)
 Y=(518 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(90 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(90 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 Group=PopUp
 Hidden=1
@@ -698,14 +533,15 @@ Group=PopUp
 Hidden=1
 X=(254 * #SettingsScale#)
 Y=(520 * #SettingsScale#)
-Shape=Ellipse (14 * #SettingsScale#),(14 * #SettingsScale#),(13.5 * #SettingsScale#) | Fill Color #UiTintR#,#UiTintG#,#UiTintB# | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot14_14_135# | Fill Color #UiTintR#,#UiTintG#,#UiTintB# | StrokeWidth 1 | Stroke Color #UiBorder#
 DynamicVariables=1
+Hex14_14_135=(14 * #SettingsScale#),(-1.1 * #SettingsScale#) | LineTo (27.08 * #SettingsScale#),(6.45 * #SettingsScale#) | LineTo (27.08 * #SettingsScale#),(21.55 * #SettingsScale#) | LineTo (14 * #SettingsScale#),(29.1 * #SettingsScale#) | LineTo (0.92 * #SettingsScale#),(21.55 * #SettingsScale#) | LineTo (0.92 * #SettingsScale#),(6.45 * #SettingsScale#) | ClosePath 1
 
 [PopUpCustomBox]
 Meter=Shape
 X=(294 * #SettingsScale#)
 Y=(518 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(102 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(102 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 Group=PopUp
 Hidden=1
@@ -860,7 +696,7 @@ Group=Reset
 Hidden=1
 X=0
 Y=0
-Shape=Rectangle 0,0,(1080 * #SettingsScale#),(720 * #SettingsScale#),(26 * #SettingsScale#) | Fill Color 0,0,0,150 | StrokeWidth 0
+Shape=Rectangle 0,0,(1080 * #SettingsScale#),(720 * #SettingsScale#),(Min(26, #UiRoundCard#) * #SettingsScale#) | Fill Color 0,0,0,150 | StrokeWidth 0
 LeftMouseUpAction=[!HideMeterGroup Reset][!Redraw]
 
 [ResetCard]
@@ -869,7 +705,7 @@ Group=Reset
 Hidden=1
 X=(396 * #SettingsScale#)
 Y=(270 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(500 * #SettingsScale#),(180 * #SettingsScale#),(22 * #SettingsScale#) | Fill Color #UiCard# | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=Rectangle 0.5,0.5,(500 * #SettingsScale#),(180 * #SettingsScale#),(Min(22, #UiRoundCard#) * #SettingsScale#) | Fill Color #UiCard# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!Redraw]
 
 [ResetTitle]
@@ -900,7 +736,7 @@ Hidden=1
 Meter=Shape
 X=(476 * #SettingsScale#)
 Y=(384 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(160 * #SettingsScale#),(40 * #SettingsScale#),(20 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(160 * #SettingsScale#),(40 * #SettingsScale#),(Min(20, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 Group=Reset
 Hidden=1
@@ -920,7 +756,7 @@ Hidden=1
 Meter=Shape
 X=(656 * #SettingsScale#)
 Y=(384 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(160 * #SettingsScale#),(40 * #SettingsScale#),(20 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(160 * #SettingsScale#),(40 * #SettingsScale#),(Min(20, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 204,20,10 | StrokeWidth 0
 Group=Reset
 Hidden=1

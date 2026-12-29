@@ -1,6 +1,6 @@
 -- MeterSwitches.lua
--- The Show on desktop switches in the Settings window, and the dimmed rings on
--- the left for skins that are off. Skin1, Skin2... on the measure list what can
+-- The Show on desktop switches in the Settings window, and the dimmed rings (or
+-- honeycombs) on the left for skins that are off. Skin1, Skin2... on the measure list what can
 -- be turned on:
 --   Skin1=ring|switch|folder|number|file
 -- number is the file's place in its folder, counting .ini files from A to Z.
@@ -57,6 +57,10 @@ local function Draw()
     Bang('!SetOption', 'Nav' .. ring, 'RingLook', Expand(on[ring] and '#UiRing' .. ring .. '#' or '#UiRingOff#'))
     Bang('!SetOption', 'Nav' .. ring .. 'Icon', 'ImageAlpha', on[ring] and '255' or '110')
     Bang('!SetOption', 'Nav' .. ring, 'ToolTipText', on[ring] and '' or 'Off. Its System page turns it on.')
+    if SKIN:GetMeter('Nav' .. ring .. 'Tile') then   -- the honeycomb look
+      Bang('!SetOption', 'Nav' .. ring .. 'Tile', 'ImageAlpha', (on[ring] or ring == page) and '255' or '110')
+      Bang('!UpdateMeter', 'Nav' .. ring .. 'Tile')
+    end
     Bang('!UpdateMeter', 'Nav' .. ring)
     Bang('!UpdateMeter', 'Nav' .. ring .. 'Icon')
   end

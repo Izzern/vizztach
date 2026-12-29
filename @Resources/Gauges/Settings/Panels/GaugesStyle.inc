@@ -33,7 +33,7 @@ Text="Monitor"
 Meter=Shape
 X=(358 * #SettingsScale#)
 Y=(18 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(98 * #SettingsScale#),(40 * #SettingsScale#),(20 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(98 * #SettingsScale#),(40 * #SettingsScale#),(Min(20, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables Selection "#UiSystemPage#" "#@#Settings\Selection.user.inc"][!Refresh]
 
@@ -51,7 +51,7 @@ Text="System"
 Meter=Shape
 X=(460 * #SettingsScale#)
 Y=(18 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(80 * #SettingsScale#),(40 * #SettingsScale#),(20 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(80 * #SettingsScale#),(40 * #SettingsScale#),(Min(20, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiAccent# | StrokeWidth 0
 
 [TabStyleText]
@@ -71,7 +71,7 @@ Text="Style"
 Meter=Shape
 X=(238 * #SettingsScale#)
 Y=(76 * #SettingsScale#)
-Shape=Rectangle 0,0,(816 * #SettingsScale#),(158 * #SettingsScale#),(20 * #SettingsScale#) | Fill Color #UiStrip# | StrokeWidth 0
+Shape=Rectangle 0,0,(816 * #SettingsScale#),(158 * #SettingsScale#),(Min(20, #UiRoundCard#) * #SettingsScale#) | Fill Color #UiStrip# | StrokeWidth 0
 
 [PagePreview]
 @includePreview=#@#Settings\Rings\Preview-Monitor-#ActiveStyle#.inc
@@ -95,14 +95,14 @@ Text="Percent font"
 Meter=Shape
 X=(496 * #SettingsScale#)
 Y=(255 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(240 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(240 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 
 [SegPercentFont1]
 Meter=Shape
 X=(498 * #SettingsScale#)
 Y=(257 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(92 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(92 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables FontFacePerct "Segoe UI" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\vram usage"][!Refresh "#ROOTCONFIG#\memory usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"]
 ToolTipType=1
@@ -120,7 +120,7 @@ Text="Segoe UI"
 Meter=Shape
 X=(590 * #SettingsScale#)
 Y=(257 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables FontFacePerct "Roboto" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\vram usage"][!Refresh "#ROOTCONFIG#\memory usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"]
 ToolTipType=1
@@ -138,7 +138,7 @@ Text="Roboto"
 Meter=Shape
 X=(666 * #SettingsScale#)
 Y=(257 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(68 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(68 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables FontFacePerct "Arial" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\vram usage"][!Refresh "#ROOTCONFIG#\memory usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"]
 ToolTipType=1
@@ -165,14 +165,14 @@ Text="Temp font"
 Meter=Shape
 X=(496 * #SettingsScale#)
 Y=(297 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(240 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(240 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 
 [SegTempFont1]
 Meter=Shape
 X=(498 * #SettingsScale#)
 Y=(299 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(92 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(92 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables FontFaceTemp "Segoe UI" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\network usage"]
 ToolTipType=1
@@ -190,7 +190,7 @@ Text="Segoe UI"
 Meter=Shape
 X=(590 * #SettingsScale#)
 Y=(299 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables FontFaceTemp "Roboto" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\network usage"]
 ToolTipType=1
@@ -208,7 +208,7 @@ Text="Roboto"
 Meter=Shape
 X=(666 * #SettingsScale#)
 Y=(299 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(68 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(68 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables FontFaceTemp "Arial" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\network usage"]
 ToolTipType=1
@@ -245,7 +245,7 @@ Text="X"
 Meter=Shape
 X=(562.84 * #SettingsScale#)
 Y=(339 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(70 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(70 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!TextEdit:Focus InputOffsetX]
 
@@ -276,7 +276,7 @@ Text="Y"
 Meter=Shape
 X=(666 * #SettingsScale#)
 Y=(339 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(70 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(70 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!TextEdit:Focus InputOffsetY]
 
@@ -316,14 +316,14 @@ Text="Text"
 Meter=Shape
 X=(396 * #SettingsScale#)
 Y=(381 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(140 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(140 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 
 [SegPercentText1]
 Meter=Shape
 X=(398 * #SettingsScale#)
 Y=(383 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(50 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(50 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('FontColorPerct', 'auto')"]
 ToolTipType=1
@@ -342,7 +342,7 @@ Text="Auto"
 Meter=Shape
 X=(448 * #SettingsScale#)
 Y=(383 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(86 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(86 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('FontColorPerct', 'one')"]
 ToolTipType=1
@@ -371,14 +371,14 @@ Text="Bar"
 Meter=Shape
 X=(596 * #SettingsScale#)
 Y=(381 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(140 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(140 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 
 [SegPercentBar1]
 Meter=Shape
 X=(598 * #SettingsScale#)
 Y=(383 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(50 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(50 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('RingColorPerct', 'auto')"]
 ToolTipType=1
@@ -397,7 +397,7 @@ Text="Auto"
 Meter=Shape
 X=(648 * #SettingsScale#)
 Y=(383 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(86 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(86 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('RingColorPerct', 'one')"]
 ToolTipType=1
@@ -433,14 +433,14 @@ Text="Text"
 Meter=Shape
 X=(396 * #SettingsScale#)
 Y=(423 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(140 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(140 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 
 [SegTempText1]
 Meter=Shape
 X=(398 * #SettingsScale#)
 Y=(425 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(50 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(50 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('FontColorTemp', 'auto')"]
 ToolTipType=1
@@ -459,7 +459,7 @@ Text="Auto"
 Meter=Shape
 X=(448 * #SettingsScale#)
 Y=(425 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(86 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(86 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('FontColorTemp', 'one')"]
 ToolTipType=1
@@ -488,14 +488,14 @@ Text="Bar"
 Meter=Shape
 X=(596 * #SettingsScale#)
 Y=(423 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(140 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(140 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 
 [SegTempBar1]
 Meter=Shape
 X=(598 * #SettingsScale#)
 Y=(425 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(50 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(50 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('RingColorTemp', 'auto')"]
 ToolTipType=1
@@ -514,7 +514,7 @@ Text="Auto"
 Meter=Shape
 X=(648 * #SettingsScale#)
 Y=(425 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(86 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(86 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('RingColorTemp', 'one')"]
 ToolTipType=1
@@ -542,14 +542,16 @@ Text="Percent"
 Meter=Shape
 X=(309 * #SettingsScale#)
 Y=(471 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #PercentLevel1#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('PercentLevel1')"]
 ToolTipType=1
 ToolTipText="Up to 60%."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchPercentLevel1Text]
 Meter=String
@@ -564,14 +566,16 @@ Text="Level 1"
 Meter=Shape
 X=(367 * #SettingsScale#)
 Y=(471 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #PercentLevel2#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('PercentLevel2')"]
 ToolTipType=1
 ToolTipText="61 to 80%."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchPercentLevel2Text]
 Meter=String
@@ -586,14 +590,16 @@ Text="Level 2"
 Meter=Shape
 X=(425 * #SettingsScale#)
 Y=(471 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #PercentLevel3#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('PercentLevel3')"]
 ToolTipType=1
 ToolTipText="81 to 95%."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchPercentLevel3Text]
 Meter=String
@@ -608,14 +614,16 @@ Text="Level 3"
 Meter=Shape
 X=(483 * #SettingsScale#)
 Y=(471 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #PercentLevel4#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('PercentLevel4')"]
 ToolTipType=1
 ToolTipText="Above 95%."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchPercentLevel4Text]
 Meter=String
@@ -630,14 +638,16 @@ Text="Level 4"
 Meter=Shape
 X=(541 * #SettingsScale#)
 Y=(471 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #FontColorPerct#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('FontColorPerct')"]
 ToolTipType=1
 ToolTipText="The percent numbers. Auto follows the gauge level."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchFontColorPerctAuto]
 Meter=String
@@ -662,14 +672,16 @@ Text="Text"
 Meter=Shape
 X=(599 * #SettingsScale#)
 Y=(471 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #RingColorPerct#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('RingColorPerct')"]
 ToolTipType=1
 ToolTipText="The ring or honeycomb of the percent gauges. Auto follows the gauge level."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchRingColorPerctAuto]
 Meter=String
@@ -694,14 +706,16 @@ Text="Bar"
 Meter=Shape
 X=(657 * #SettingsScale#)
 Y=(471 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #FontEffectPerct#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('FontEffectPerct')"]
 ToolTipType=1
 ToolTipText="The outline around the percent numbers."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchFontEffectPerctText]
 Meter=String
@@ -725,14 +739,16 @@ Text="Temp"
 Meter=Shape
 X=(309 * #SettingsScale#)
 Y=(528 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #TempLevel1#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('TempLevel1')"]
 ToolTipType=1
 ToolTipText="Up to 60 degrees."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchTempLevel1Text]
 Meter=String
@@ -747,14 +763,16 @@ Text="Level 1"
 Meter=Shape
 X=(367 * #SettingsScale#)
 Y=(528 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #TempLevel2#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('TempLevel2')"]
 ToolTipType=1
 ToolTipText="61 to 80 degrees."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchTempLevel2Text]
 Meter=String
@@ -769,14 +787,16 @@ Text="Level 2"
 Meter=Shape
 X=(425 * #SettingsScale#)
 Y=(528 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #TempLevel3#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('TempLevel3')"]
 ToolTipType=1
 ToolTipText="81 to 95 degrees."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchTempLevel3Text]
 Meter=String
@@ -791,14 +811,16 @@ Text="Level 3"
 Meter=Shape
 X=(483 * #SettingsScale#)
 Y=(528 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #TempLevel4#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('TempLevel4')"]
 ToolTipType=1
 ToolTipText="Above 95 degrees."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchTempLevel4Text]
 Meter=String
@@ -813,14 +835,16 @@ Text="Level 4"
 Meter=Shape
 X=(541 * #SettingsScale#)
 Y=(528 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #FontColorTemp#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('FontColorTemp')"]
 ToolTipType=1
 ToolTipText="The temperature numbers. Auto follows the gauge level."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchFontColorTempAuto]
 Meter=String
@@ -845,14 +869,16 @@ Text="Text"
 Meter=Shape
 X=(599 * #SettingsScale#)
 Y=(528 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #RingColorTemp#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('RingColorTemp')"]
 ToolTipType=1
 ToolTipText="The ring or honeycomb of the temperature gauges, and the Network honeycomb. Auto follows the level."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchRingColorTempAuto]
 Meter=String
@@ -877,14 +903,16 @@ Text="Bar"
 Meter=Shape
 X=(657 * #SettingsScale#)
 Y=(528 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #FontEffectTemp#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('FontEffectTemp')"]
 ToolTipType=1
 ToolTipText="The outline around the temperature numbers."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchFontEffectTempText]
 Meter=String
@@ -908,14 +936,16 @@ Text="Icons"
 Meter=Shape
 X=(309 * #SettingsScale#)
 Y=(585 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #CPUIconTint#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('CPUIconTint')"]
 ToolTipType=1
 ToolTipText="CPU icon. Click it, then change it on the right."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchCPUIconTintText]
 Meter=String
@@ -930,14 +960,16 @@ Text="CPU"
 Meter=Shape
 X=(367 * #SettingsScale#)
 Y=(585 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #GPUIconTint#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('GPUIconTint')"]
 ToolTipType=1
 ToolTipText="GPU icon. Click it, then change it on the right."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchGPUIconTintText]
 Meter=String
@@ -952,14 +984,16 @@ Text="GPU"
 Meter=Shape
 X=(425 * #SettingsScale#)
 Y=(585 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #RAMIconTint#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('RAMIconTint')"]
 ToolTipType=1
 ToolTipText="RAM icon. Click it, then change it on the right."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchRAMIconTintText]
 Meter=String
@@ -974,14 +1008,16 @@ Text="RAM"
 Meter=Shape
 X=(483 * #SettingsScale#)
 Y=(585 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #NetIconTint#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('NetIconTint')"]
 ToolTipType=1
 ToolTipText="Net icon. Click it, then change it on the right."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchNetIconTintText]
 Meter=String
@@ -996,14 +1032,16 @@ Text="Net"
 Meter=Shape
 X=(541 * #SettingsScale#)
 Y=(585 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #DiskIconTint#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('DiskIconTint')"]
 ToolTipType=1
 ToolTipText="Disk icon. Click it, then change it on the right."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchDiskIconTintText]
 Meter=String
@@ -1018,14 +1056,16 @@ Text="Disk"
 Meter=Shape
 X=(599 * #SettingsScale#)
 Y=(585 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #BatteryIconTint#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('BatteryIconTint')"]
 ToolTipType=1
 ToolTipText="Battery icon. Click it, then change it on the right."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchBatteryIconTintText]
 Meter=String
@@ -1049,14 +1089,16 @@ Text="Other"
 Meter=Shape
 X=(309 * #SettingsScale#)
 Y=(642 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #FontColorDn#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('FontColorDn')"]
 ToolTipType=1
 ToolTipText="Net download. Click it, then change it on the right."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchFontColorDnText]
 Meter=String
@@ -1071,14 +1113,16 @@ Text="Down"
 Meter=Shape
 X=(367 * #SettingsScale#)
 Y=(642 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #FontColorUp#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('FontColorUp')"]
 ToolTipType=1
 ToolTipText="Net upload. Click it, then change it on the right."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchFontColorUpText]
 Meter=String
@@ -1093,14 +1137,16 @@ Text="Up"
 Meter=Shape
 X=(425 * #SettingsScale#)
 Y=(642 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #BGColor#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('BGColor')"]
 ToolTipType=1
 ToolTipText="The faint disc behind each gauge."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchBGColorText]
 Meter=String

@@ -32,7 +32,7 @@ Text="Sound Deck"
 Meter=Shape
 X=(400 * #SettingsScale#)
 Y=(18 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(98 * #SettingsScale#),(40 * #SettingsScale#),(20 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(98 * #SettingsScale#),(40 * #SettingsScale#),(Min(20, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables Selection "#UiSystemPage#" "#@#Settings\Selection.user.inc"][!Refresh]
 
@@ -50,7 +50,7 @@ Text="System"
 Meter=Shape
 X=(502 * #SettingsScale#)
 Y=(18 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(80 * #SettingsScale#),(40 * #SettingsScale#),(20 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(80 * #SettingsScale#),(40 * #SettingsScale#),(Min(20, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiAccent# | StrokeWidth 0
 
 [TabStyleText]
@@ -70,7 +70,7 @@ Text="Style"
 Meter=Shape
 X=(238 * #SettingsScale#)
 Y=(76 * #SettingsScale#)
-Shape=Rectangle 0,0,(816 * #SettingsScale#),(158 * #SettingsScale#),(20 * #SettingsScale#) | Fill Color #UiStrip# | StrokeWidth 0
+Shape=Rectangle 0,0,(816 * #SettingsScale#),(158 * #SettingsScale#),(Min(20, #UiRoundCard#) * #SettingsScale#) | Fill Color #UiStrip# | StrokeWidth 0
 
 [PagePreview]
 @includePreview=#@#Settings\Rings\Preview-SoundDeck.inc
@@ -88,14 +88,14 @@ Text="Mode"
 Meter=Shape
 X=(605 * #SettingsScale#)
 Y=(255 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(131 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(131 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 
 [SegMode1]
 Meter=Shape
 X=(607 * #SettingsScale#)
 Y=(257 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(68 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(68 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables SDMode "Light" "#@#Sound Deck\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables SDModeKnob "6" "#@#Sound Deck\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextColor "30,30,30" "#@#Sound Deck\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Sound Deck"]
 ToolTipType=1
@@ -113,7 +113,7 @@ Text="Light"
 Meter=Shape
 X=(675 * #SettingsScale#)
 Y=(257 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(59 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(59 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables SDMode "Dark" "#@#Sound Deck\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables SDModeKnob "19" "#@#Sound Deck\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextColor "255,255,255" "#@#Sound Deck\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Sound Deck"]
 ToolTipType=1
@@ -140,14 +140,14 @@ Text="Font"
 Meter=Shape
 X=(496 * #SettingsScale#)
 Y=(301 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(240 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(240 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 
 [SegFont1]
 Meter=Shape
 X=(498 * #SettingsScale#)
 Y=(303 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(92 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(92 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables SDFont "Segoe UI" "#@#Sound Deck\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Sound Deck"]
 ToolTipType=1
@@ -165,7 +165,7 @@ Text="Segoe UI"
 Meter=Shape
 X=(590 * #SettingsScale#)
 Y=(303 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables SDFont "Roboto" "#@#Sound Deck\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Sound Deck"]
 ToolTipType=1
@@ -183,7 +183,7 @@ Text="Roboto"
 Meter=Shape
 X=(666 * #SettingsScale#)
 Y=(303 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(68 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(68 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables SDFont "Arial" "#@#Sound Deck\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Sound Deck"]
 ToolTipType=1
@@ -220,7 +220,7 @@ Text="%"
 Meter=Shape
 X=(666 * #SettingsScale#)
 Y=(347 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(70 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(70 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!TextEdit:Focus InputBGAlpha]
 
@@ -250,14 +250,16 @@ Text="Colors"
 Meter=Shape
 X=(309 * #SettingsScale#)
 Y=(399 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #AccentColor#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('AccentColor')"]
 ToolTipType=1
 ToolTipText="The volume bars and knobs."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchAccentColorText]
 Meter=String
@@ -272,14 +274,16 @@ Text="Slider"
 Meter=Shape
 X=(367 * #SettingsScale#)
 Y=(399 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #LevelColor#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('LevelColor')"]
 ToolTipType=1
 ToolTipText="The live sound level line under each slider."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchLevelColorText]
 Meter=String
@@ -294,14 +298,16 @@ Text="Glow"
 Meter=Shape
 X=(425 * #SettingsScale#)
 Y=(399 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #TextColor#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('TextColor')"]
 ToolTipType=1
 ToolTipText="The device name, the volume numbers and the icons."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchTextColorText]
 Meter=String

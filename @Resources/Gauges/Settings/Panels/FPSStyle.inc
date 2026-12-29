@@ -33,7 +33,7 @@ Text="FPS"
 Meter=Shape
 X=(312 * #SettingsScale#)
 Y=(18 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(98 * #SettingsScale#),(40 * #SettingsScale#),(20 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(98 * #SettingsScale#),(40 * #SettingsScale#),(Min(20, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables Selection "#UiSystemPage#" "#@#Settings\Selection.user.inc"][!Refresh]
 
@@ -51,7 +51,7 @@ Text="System"
 Meter=Shape
 X=(414 * #SettingsScale#)
 Y=(18 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(80 * #SettingsScale#),(40 * #SettingsScale#),(20 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(80 * #SettingsScale#),(40 * #SettingsScale#),(Min(20, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiAccent# | StrokeWidth 0
 
 [TabStyleText]
@@ -71,7 +71,7 @@ Text="Style"
 Meter=Shape
 X=(238 * #SettingsScale#)
 Y=(76 * #SettingsScale#)
-Shape=Rectangle 0,0,(816 * #SettingsScale#),(158 * #SettingsScale#),(20 * #SettingsScale#) | Fill Color #UiStrip# | StrokeWidth 0
+Shape=Rectangle 0,0,(816 * #SettingsScale#),(158 * #SettingsScale#),(Min(20, #UiRoundCard#) * #SettingsScale#) | Fill Color #UiStrip# | StrokeWidth 0
 
 [PagePreview]
 @includePreview=#@#Settings\Rings\Preview-FPS-#ActiveStyle#.inc
@@ -95,14 +95,14 @@ Text="Font"
 Meter=Shape
 X=(496 * #SettingsScale#)
 Y=(255 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(240 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(240 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 
 [SegFont1]
 Meter=Shape
 X=(498 * #SettingsScale#)
 Y=(257 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(92 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(92 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables FontFaceFPS "Segoe UI" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\fps Counter"]
 ToolTipType=1
@@ -120,7 +120,7 @@ Text="Segoe UI"
 Meter=Shape
 X=(590 * #SettingsScale#)
 Y=(257 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables FontFaceFPS "Roboto" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\fps Counter"]
 ToolTipType=1
@@ -138,7 +138,7 @@ Text="Roboto"
 Meter=Shape
 X=(666 * #SettingsScale#)
 Y=(257 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(68 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(68 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables FontFaceFPS "Arial" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\fps Counter"]
 ToolTipType=1
@@ -175,7 +175,7 @@ Text="X"
 Meter=Shape
 X=(562.84 * #SettingsScale#)
 Y=(301 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(70 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(70 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!TextEdit:Focus InputOffsetX]
 
@@ -206,7 +206,7 @@ Text="Y"
 Meter=Shape
 X=(666 * #SettingsScale#)
 Y=(301 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(70 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(70 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!TextEdit:Focus InputOffsetY]
 
@@ -246,7 +246,7 @@ Text="W"
 Meter=Shape
 X=(562.84 * #SettingsScale#)
 Y=(347 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(70 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(70 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!TextEdit:Focus InputOverlayW]
 
@@ -277,7 +277,7 @@ Text="H"
 Meter=Shape
 X=(666 * #SettingsScale#)
 Y=(347 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(70 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(70 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!TextEdit:Focus InputOverlayH]
 
@@ -317,14 +317,14 @@ Text="Text"
 Meter=Shape
 X=(396 * #SettingsScale#)
 Y=(393 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(140 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(140 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 
 [SegFPSText1]
 Meter=Shape
 X=(398 * #SettingsScale#)
 Y=(395 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(50 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(50 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('FontColorFPS', 'auto')"]
 ToolTipType=1
@@ -343,7 +343,7 @@ Text="Auto"
 Meter=Shape
 X=(448 * #SettingsScale#)
 Y=(395 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(86 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(86 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('FontColorFPS', 'one')"]
 ToolTipType=1
@@ -372,14 +372,14 @@ Text="Bar"
 Meter=Shape
 X=(596 * #SettingsScale#)
 Y=(393 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(140 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(140 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 
 [SegFPSBar1]
 Meter=Shape
 X=(598 * #SettingsScale#)
 Y=(395 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(50 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(50 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('RingColorFPS', 'auto')"]
 ToolTipType=1
@@ -398,7 +398,7 @@ Text="Auto"
 Meter=Shape
 X=(648 * #SettingsScale#)
 Y=(395 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(86 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(86 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('RingColorFPS', 'one')"]
 ToolTipType=1
@@ -426,14 +426,16 @@ Text="FPS"
 Meter=Shape
 X=(309 * #SettingsScale#)
 Y=(445 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #PercentLevel1FPS#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('PercentLevel1FPS')"]
 ToolTipType=1
 ToolTipText="Up to 20 FPS."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchPercentLevel1FPSText]
 Meter=String
@@ -448,14 +450,16 @@ Text="Level 1"
 Meter=Shape
 X=(367 * #SettingsScale#)
 Y=(445 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #PercentLevel2FPS#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('PercentLevel2FPS')"]
 ToolTipType=1
 ToolTipText="21 to 50 FPS."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchPercentLevel2FPSText]
 Meter=String
@@ -470,14 +474,16 @@ Text="Level 2"
 Meter=Shape
 X=(425 * #SettingsScale#)
 Y=(445 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #PercentLevel3FPS#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('PercentLevel3FPS')"]
 ToolTipType=1
 ToolTipText="51 to 70 FPS."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchPercentLevel3FPSText]
 Meter=String
@@ -492,14 +498,16 @@ Text="Level 3"
 Meter=Shape
 X=(483 * #SettingsScale#)
 Y=(445 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #PercentLevel4FPS#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('PercentLevel4FPS')"]
 ToolTipType=1
 ToolTipText="Above 70 FPS."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchPercentLevel4FPSText]
 Meter=String
@@ -514,14 +522,16 @@ Text="Level 4"
 Meter=Shape
 X=(541 * #SettingsScale#)
 Y=(445 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #FontColorFPS#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('FontColorFPS')"]
 ToolTipType=1
 ToolTipText="The number on the FPS gauge and the overlay. Auto follows the FPS level."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchFontColorFPSAuto]
 Meter=String
@@ -546,14 +556,16 @@ Text="Text"
 Meter=Shape
 X=(599 * #SettingsScale#)
 Y=(445 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #RingColorFPS#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('RingColorFPS')"]
 ToolTipType=1
 ToolTipText="The ring or honeycomb of the FPS gauge. Auto follows the FPS level."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchRingColorFPSAuto]
 Meter=String
@@ -587,14 +599,16 @@ Text="Other"
 Meter=Shape
 X=(309 * #SettingsScale#)
 Y=(507 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #BGColorFPS#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('BGColorFPS')"]
 ToolTipType=1
 ToolTipText="The box behind the FPS overlay."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchBGColorFPSText]
 Meter=String
@@ -609,14 +623,16 @@ Text="Back"
 Meter=Shape
 X=(367 * #SettingsScale#)
 Y=(507 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #GearTint#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('GearTint')"]
 ToolTipType=1
 ToolTipText="The gear on the FPS overlay."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchGearTintText]
 Meter=String
@@ -631,14 +647,16 @@ Text="Gear"
 Meter=Shape
 X=(425 * #SettingsScale#)
 Y=(507 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #FPSIconTint#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('FPSIconTint')"]
 ToolTipType=1
 ToolTipText="The icon on the FPS gauge."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchFPSIconTintText]
 Meter=String
@@ -653,14 +671,16 @@ Text="Icon"
 Meter=Shape
 X=(483 * #SettingsScale#)
 Y=(507 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
-Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
 Dot=Fill Color #BorderColorFPS#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('BorderColorFPS')"]
 ToolTipType=1
 ToolTipText="The outline around the FPS number."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
 [SwatchBorderColorFPSText]
 Meter=String

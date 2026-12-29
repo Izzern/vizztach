@@ -59,7 +59,8 @@ System.
 =================================================================
 
 Click any skin's icon (CPU, GPU, RAM, FPS, Clock, Visualizer, or the
-Sound Deck's gear) to open Settings. The rings on the left pick the
+Sound Deck's gear) to open Settings. The rings on the left (or the
+honeycombs, when the Gauge style is Honeycomb) pick the
 skin, and each skin has a System and a Style page. The strip at the
 top shows your colors, fonts and layout as you change them.
 

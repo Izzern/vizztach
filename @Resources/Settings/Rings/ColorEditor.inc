@@ -16,15 +16,16 @@ UiEdText=
 Meter=Shape
 X=(764 * #SettingsScale#)
 Y=(250 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(290 * #SettingsScale#),(294 * #SettingsScale#),(20 * #SettingsScale#) | Fill Color #UiCard# | StrokeWidth 1 | Stroke Color #UiTrack#
+Shape=Rectangle 0.5,0.5,(290 * #SettingsScale#),(294 * #SettingsScale#),(Min(20, #UiRoundCard#) * #SettingsScale#) | Fill Color #UiCard# | StrokeWidth 1 | Stroke Color #UiTrack#
 DynamicVariables=1
 
 [EditorDot]
 Meter=Shape
 X=(780 * #SettingsScale#)
 Y=(268 * #SettingsScale#)
-Shape=Ellipse (14 * #SettingsScale#),(14 * #SettingsScale#),(13.5 * #SettingsScale#) | Fill Color #UiEdR#,#UiEdG#,#UiEdB# | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot14_14_135# | Fill Color #UiEdR#,#UiEdG#,#UiEdB# | StrokeWidth 1 | Stroke Color #UiBorder#
 DynamicVariables=1
+Hex14_14_135=(14 * #SettingsScale#),(-1.1 * #SettingsScale#) | LineTo (27.08 * #SettingsScale#),(6.45 * #SettingsScale#) | LineTo (27.08 * #SettingsScale#),(21.55 * #SettingsScale#) | LineTo (14 * #SettingsScale#),(29.1 * #SettingsScale#) | LineTo (0.92 * #SettingsScale#),(21.55 * #SettingsScale#) | LineTo (0.92 * #SettingsScale#),(6.45 * #SettingsScale#) | ClosePath 1
 
 [EditorName]
 Meter=String
@@ -42,7 +43,7 @@ ClipString=1
 Meter=Shape
 X=(938 * #SettingsScale#)
 Y=(266 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(102 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(102 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!TextEdit:Focus EditorValue]
 
@@ -177,115 +178,127 @@ LeftMouseUpAction=[!CommandMeasure ColorDrag "Stop"][!CommandMeasure SettingsPag
 Meter=Shape
 X=(780 * #SettingsScale#)
 Y=(404 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18.5 * #SettingsScale#) | Fill Color 255,255,255 | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot20_20_185# | Fill Color 255,255,255 | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Preset('255,255,255')"]
 ToolTipType=1
 ToolTipText="255,255,255"
+Hex20_20_185=(20 * #SettingsScale#),(-0.7 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(9.65 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.7 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(9.65 * #SettingsScale#) | ClosePath 1
 
 [EditorPreset2]
 Meter=Shape
 X=(824 * #SettingsScale#)
 Y=(404 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18.5 * #SettingsScale#) | Fill Color 155,155,155 | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot20_20_185# | Fill Color 155,155,155 | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Preset('155,155,155')"]
 ToolTipType=1
 ToolTipText="155,155,155"
+Hex20_20_185=(20 * #SettingsScale#),(-0.7 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(9.65 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.7 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(9.65 * #SettingsScale#) | ClosePath 1
 
 [EditorPreset3]
 Meter=Shape
 X=(868 * #SettingsScale#)
 Y=(404 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18.5 * #SettingsScale#) | Fill Color 16,26,32 | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot20_20_185# | Fill Color 16,26,32 | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Preset('16,26,32')"]
 ToolTipType=1
 ToolTipText="16,26,32"
+Hex20_20_185=(20 * #SettingsScale#),(-0.7 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(9.65 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.7 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(9.65 * #SettingsScale#) | ClosePath 1
 
 [EditorPreset4]
 Meter=Shape
 X=(912 * #SettingsScale#)
 Y=(404 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18.5 * #SettingsScale#) | Fill Color 241,91,181 | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot20_20_185# | Fill Color 241,91,181 | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Preset('241,91,181')"]
 ToolTipType=1
 ToolTipText="241,91,181"
+Hex20_20_185=(20 * #SettingsScale#),(-0.7 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(9.65 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.7 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(9.65 * #SettingsScale#) | ClosePath 1
 
 [EditorPreset5]
 Meter=Shape
 X=(956 * #SettingsScale#)
 Y=(404 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18.5 * #SettingsScale#) | Fill Color 237,28,36 | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot20_20_185# | Fill Color 237,28,36 | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Preset('237,28,36')"]
 ToolTipType=1
 ToolTipText="237,28,36"
+Hex20_20_185=(20 * #SettingsScale#),(-0.7 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(9.65 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.7 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(9.65 * #SettingsScale#) | ClosePath 1
 
 [EditorPreset6]
 Meter=Shape
 X=(1000 * #SettingsScale#)
 Y=(404 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18.5 * #SettingsScale#) | Fill Color 255,144,0 | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot20_20_185# | Fill Color 255,144,0 | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Preset('255,144,0')"]
 ToolTipType=1
 ToolTipText="255,144,0"
+Hex20_20_185=(20 * #SettingsScale#),(-0.7 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(9.65 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.7 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(9.65 * #SettingsScale#) | ClosePath 1
 
 [EditorPreset7]
 Meter=Shape
 X=(780 * #SettingsScale#)
 Y=(448 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18.5 * #SettingsScale#) | Fill Color 252,186,4 | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot20_20_185# | Fill Color 252,186,4 | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Preset('252,186,4')"]
 ToolTipType=1
 ToolTipText="252,186,4"
+Hex20_20_185=(20 * #SettingsScale#),(-0.7 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(9.65 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.7 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(9.65 * #SettingsScale#) | ClosePath 1
 
 [EditorPreset8]
 Meter=Shape
 X=(824 * #SettingsScale#)
 Y=(448 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18.5 * #SettingsScale#) | Fill Color 118,185,0 | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot20_20_185# | Fill Color 118,185,0 | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Preset('118,185,0')"]
 ToolTipType=1
 ToolTipText="118,185,0"
+Hex20_20_185=(20 * #SettingsScale#),(-0.7 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(9.65 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.7 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(9.65 * #SettingsScale#) | ClosePath 1
 
 [EditorPreset9]
 Meter=Shape
 X=(868 * #SettingsScale#)
 Y=(448 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18.5 * #SettingsScale#) | Fill Color 0,245,212 | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot20_20_185# | Fill Color 0,245,212 | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Preset('0,245,212')"]
 ToolTipType=1
 ToolTipText="0,245,212"
+Hex20_20_185=(20 * #SettingsScale#),(-0.7 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(9.65 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.7 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(9.65 * #SettingsScale#) | ClosePath 1
 
 [EditorPreset10]
 Meter=Shape
 X=(912 * #SettingsScale#)
 Y=(448 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18.5 * #SettingsScale#) | Fill Color 0,187,249 | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot20_20_185# | Fill Color 0,187,249 | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Preset('0,187,249')"]
 ToolTipType=1
 ToolTipText="0,187,249"
+Hex20_20_185=(20 * #SettingsScale#),(-0.7 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(9.65 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.7 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(9.65 * #SettingsScale#) | ClosePath 1
 
 [EditorPreset11]
 Meter=Shape
 X=(956 * #SettingsScale#)
 Y=(448 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18.5 * #SettingsScale#) | Fill Color 30,91,255 | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot20_20_185# | Fill Color 30,91,255 | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Preset('30,91,255')"]
 ToolTipType=1
 ToolTipText="30,91,255"
+Hex20_20_185=(20 * #SettingsScale#),(-0.7 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(9.65 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.7 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(9.65 * #SettingsScale#) | ClosePath 1
 
 [EditorPreset12]
 Meter=Shape
 X=(1000 * #SettingsScale#)
 Y=(448 * #SettingsScale#)
-Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18.5 * #SettingsScale#) | Fill Color 155,93,229 | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=#UiDot20_20_185# | Fill Color 155,93,229 | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Preset('155,93,229')"]
 ToolTipType=1
 ToolTipText="155,93,229"
+Hex20_20_185=(20 * #SettingsScale#),(-0.7 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(9.65 * #SettingsScale#) | LineTo (37.93 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.7 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(30.35 * #SettingsScale#) | LineTo (2.07 * #SettingsScale#),(9.65 * #SettingsScale#) | ClosePath 1
 
 [EditorAuto]
 Meter=Shape
 X=(780 * #SettingsScale#)
 Y=(497 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(168 * #SettingsScale#),(34 * #SettingsScale#),(17 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(168 * #SettingsScale#),(34 * #SettingsScale#),(Min(17, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 Group=EditorAuto
 Hidden=1
@@ -305,7 +318,7 @@ Hidden=1
 Meter=Shape
 X=(#UiEdDefX# * #SettingsScale#)
 Y=(497 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(#UiEdDefW# * #SettingsScale#),(34 * #SettingsScale#),(17 * #SettingsScale#) | Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+Shape=Rectangle 0.5,0.5,(#UiEdDefW# * #SettingsScale#),(34 * #SettingsScale#),(Min(17, #UiRound#) * #SettingsScale#) | Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 DynamicVariables=1
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Default()"]
 ToolTipType=1

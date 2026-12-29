@@ -12,6 +12,8 @@ All notable changes to this skin suite. The format follows
   the same place, so your own settings carry over.
 - A **live preview** at the top of every page shows your colors, fonts and
   layout, drawn to the same measurements as the real skins.
+- **The window follows the Gauge style.** With Honeycomb picked, it has honeycomb
+  buttons, swatches and switches, and its own Light and Dark colors.
 - **Auto or One color** has its own switch for the text and for the bar (the ring
   or honeycomb) on the Style pages of Monitor and FPS. Auto is the default. In
   Honeycomb style, the FPS number no longer uses the Monitor text color.

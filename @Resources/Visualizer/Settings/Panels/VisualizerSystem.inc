@@ -31,7 +31,7 @@ Text="Visualizer"
 Meter=Shape
 X=(382 * #SettingsScale#)
 Y=(18 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(98 * #SettingsScale#),(40 * #SettingsScale#),(20 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(98 * #SettingsScale#),(40 * #SettingsScale#),(Min(20, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiAccent# | StrokeWidth 0
 
 [TabSystemText]
@@ -49,7 +49,7 @@ Text="System"
 Meter=Shape
 X=(484 * #SettingsScale#)
 Y=(18 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(80 * #SettingsScale#),(40 * #SettingsScale#),(20 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(80 * #SettingsScale#),(40 * #SettingsScale#),(Min(20, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables Selection "#UiStylePage#" "#@#Settings\Selection.user.inc"][!Refresh]
 
@@ -69,7 +69,7 @@ Text="Style"
 Meter=Shape
 X=(238 * #SettingsScale#)
 Y=(76 * #SettingsScale#)
-Shape=Rectangle 0,0,(816 * #SettingsScale#),(158 * #SettingsScale#),(20 * #SettingsScale#) | Fill Color #UiStrip# | StrokeWidth 0
+Shape=Rectangle 0,0,(816 * #SettingsScale#),(158 * #SettingsScale#),(Min(20, #UiRoundCard#) * #SettingsScale#) | Fill Color #UiStrip# | StrokeWidth 0
 
 [PagePreview]
 @includePreview=#@#Settings\Rings\Preview-Visualizer-#Selection#.inc
@@ -88,15 +88,17 @@ Meter=Shape
 X=(929 * #SettingsScale#)
 Y=(259 * #SettingsScale#)
 Shape=Rectangle 0,0,(125 * #SettingsScale#),(28 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
-Shape2=Rectangle 0,(3 * #SettingsScale#),(40 * #SettingsScale#),(22 * #SettingsScale#),(11 * #SettingsScale#) | Extend Track
-Shape3=Ellipse (11 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOff
-Shape4=Ellipse (29 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOn
+Shape2=Rectangle 0,(3 * #SettingsScale#),(40 * #SettingsScale#),(22 * #SettingsScale#),(Min(11, #UiRound#) * #SettingsScale#) | Extend Track
+Shape3=#UiDot11_14_8# | Extend KnobOff
+Shape4=#UiDot29_14_8# | Extend KnobOn
 Track=Fill Color #UiTrack# | StrokeWidth 0
 KnobOff=Fill Color 255,255,255 | StrokeWidth 0
 KnobOn=Fill Color 0,0,0,0 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure MeterSwitches "Toggle('Visualizer')"]
 ToolTipType=1
 ToolTipText="Turn the Visualizer on or off. Off only hides it: it keeps its settings and its place."
+Hex11_14_8=(11 * #SettingsScale#),(5 * #SettingsScale#) | LineTo (18.79 * #SettingsScale#),(9.5 * #SettingsScale#) | LineTo (18.79 * #SettingsScale#),(18.5 * #SettingsScale#) | LineTo (11 * #SettingsScale#),(23 * #SettingsScale#) | LineTo (3.21 * #SettingsScale#),(18.5 * #SettingsScale#) | LineTo (3.21 * #SettingsScale#),(9.5 * #SettingsScale#) | ClosePath 1
+Hex29_14_8=(29 * #SettingsScale#),(5 * #SettingsScale#) | LineTo (36.79 * #SettingsScale#),(9.5 * #SettingsScale#) | LineTo (36.79 * #SettingsScale#),(18.5 * #SettingsScale#) | LineTo (29 * #SettingsScale#),(23 * #SettingsScale#) | LineTo (21.21 * #SettingsScale#),(18.5 * #SettingsScale#) | LineTo (21.21 * #SettingsScale#),(9.5 * #SettingsScale#) | ClosePath 1
 
 [ShowVisualizerText]
 Meter=String
@@ -118,14 +120,14 @@ Text="Style"
 Meter=Shape
 X=(714 * #SettingsScale#)
 Y=(301 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(340 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(340 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 
 [SegStyle1]
 Meter=Shape
 X=(716 * #SettingsScale#)
 Y=(303 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(92 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(92 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure SpectrumScript "Initialize()"][!WriteKeyValue Variables Selection "Spectrum" "#@#Visualizer\Settings\VariablesUser.user.inc"][!ActivateConfig "#ROOTCONFIG#\Visualizer" "Visualizer.ini"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh]
 ToolTipType=1
@@ -143,7 +145,7 @@ Text="Spectrum"
 Meter=Shape
 X=(808 * #SettingsScale#)
 Y=(303 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(117 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(117 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables Selection "Spectrogram" "#@#Visualizer\Settings\VariablesUser.user.inc"][!ActivateConfig "#ROOTCONFIG#\Visualizer" "Visualizer.ini"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh]
 ToolTipType=1
@@ -161,7 +163,7 @@ Text="Spectrogram"
 Meter=Shape
 X=(925 * #SettingsScale#)
 Y=(303 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(59 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(59 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables Selection "Wave" "#@#Visualizer\Settings\VariablesUser.user.inc"][!ActivateConfig "#ROOTCONFIG#\Visualizer" "Visualizer.ini"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh]
 ToolTipType=1
@@ -179,7 +181,7 @@ Text="Wave"
 Meter=Shape
 X=(984 * #SettingsScale#)
 Y=(303 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(68 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(68 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure PeaksScript "Initialize()"][!WriteKeyValue Variables Selection "Peaks" "#@#Visualizer\Settings\VariablesUser.user.inc"][!ActivateConfig "#ROOTCONFIG#\Visualizer" "Visualizer.ini"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh]
 ToolTipType=1
@@ -232,7 +234,7 @@ Text="1 to 64"
 Meter=Shape
 X=(978 * #SettingsScale#)
 Y=(347 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!TextEdit:Focus InputBands]
 
@@ -272,7 +274,7 @@ Text="Min"
 Meter=Shape
 X=(838.52 * #SettingsScale#)
 Y=(393 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(84 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(84 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!TextEdit:Focus InputFreqMin]
 
@@ -303,7 +305,7 @@ Text="Max"
 Meter=Shape
 X=(970 * #SettingsScale#)
 Y=(393 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(84 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(84 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!TextEdit:Focus InputFreqMax]
 
@@ -343,7 +345,7 @@ Text="1 to 10"
 Meter=Shape
 X=(978 * #SettingsScale#)
 Y=(439 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!TextEdit:Focus InputGain]
 
@@ -373,7 +375,7 @@ Text="Scale"
 Meter=Shape
 X=(978 * #SettingsScale#)
 Y=(485 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!TextEdit:Focus InputScale]
 

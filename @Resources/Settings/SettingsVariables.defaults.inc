@@ -165,7 +165,7 @@ SideTab=Fill Color 0,0,0,0 | StrokeWidth 0
 GearTint=155,155,155
 
 ;======================================
-;---------- The Rings window ----------
+;--------- The Settings window --------
 ;======================================
 ; Everything the Settings window uses is named Ui..., so the skins' own
 ; variables never replace it. Its colors are in Settings\Rings\Palette-*.inc.
