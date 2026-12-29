@@ -294,19 +294,138 @@ OnDismissAction=[!TextEdit:Reset InputOverlayH]
 ToolTipType=1
 ToolTipText="Height of the FPS overlay box. Press Enter to save, or click away to cancel."
 
+;-------- Auto or one color, for the text and for the bar --------
+
+[LabelFPS]
+Meter=String
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(411 * #SettingsScale#)
+Text="FPS color"
+
+[UnitFPSText]
+Meter=String
+MeterStyle=UiText
+X=(386 * #SettingsScale#)
+Y=(411 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=RIGHTCENTER
+Text="Text"
+
+[SegFPSTextTrack]
+Meter=Shape
+X=(396 * #SettingsScale#)
+Y=(393 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(140 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+
+[SegFPSText1]
+Meter=Shape
+X=(398 * #SettingsScale#)
+Y=(395 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(50 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('FontColorFPS', 'auto')"]
+ToolTipType=1
+ToolTipText="Auto: the FPS numbers take the color of the level they are at."
+
+[SegFPSText1Text]
+Meter=String
+MeterStyle=UiText
+X=(423 * #SettingsScale#)
+Y=(411 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Auto"
+
+[SegFPSText2]
+Meter=Shape
+X=(448 * #SettingsScale#)
+Y=(395 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(86 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('FontColorFPS', 'one')"]
+ToolTipType=1
+ToolTipText="One color: the FPS numbers take the same color all the time. Pick it below."
+
+[SegFPSText2Text]
+Meter=String
+MeterStyle=UiText
+X=(491 * #SettingsScale#)
+Y=(411 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="One color"
+
+[UnitFPSBar]
+Meter=String
+MeterStyle=UiText
+X=(586 * #SettingsScale#)
+Y=(411 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=RIGHTCENTER
+Text="Bar"
+
+[SegFPSBarTrack]
+Meter=Shape
+X=(596 * #SettingsScale#)
+Y=(393 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(140 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+
+[SegFPSBar1]
+Meter=Shape
+X=(598 * #SettingsScale#)
+Y=(395 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(50 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('RingColorFPS', 'auto')"]
+ToolTipType=1
+ToolTipText="Auto: the ring or honeycomb of the FPS gauge takes the color of the level they are at."
+
+[SegFPSBar1Text]
+Meter=String
+MeterStyle=UiText
+X=(623 * #SettingsScale#)
+Y=(411 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Auto"
+
+[SegFPSBar2]
+Meter=Shape
+X=(648 * #SettingsScale#)
+Y=(395 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(86 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('RingColorFPS', 'one')"]
+ToolTipType=1
+ToolTipText="One color: the ring or honeycomb of the FPS gauge takes the same color all the time. Pick it below."
+
+[SegFPSBar2Text]
+Meter=String
+MeterStyle=UiText
+X=(691 * #SettingsScale#)
+Y=(411 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="One color"
+
 ;--------------------------- FPS colors --------------------------
 
 [LabelFPSColors]
 Meter=String
 MeterStyle=UiText
 X=(238 * #SettingsScale#)
-Y=(419 * #SettingsScale#)
+Y=(465 * #SettingsScale#)
 Text="FPS"
 
 [SwatchPercentLevel1FPS]
 Meter=Shape
 X=(309 * #SettingsScale#)
-Y=(399 * #SettingsScale#)
+Y=(445 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -320,7 +439,7 @@ ToolTipText="Up to 20 FPS."
 Meter=String
 MeterStyle=UiText
 X=(329 * #SettingsScale#)
-Y=(446 * #SettingsScale#)
+Y=(492 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Level 1"
@@ -328,7 +447,7 @@ Text="Level 1"
 [SwatchPercentLevel2FPS]
 Meter=Shape
 X=(367 * #SettingsScale#)
-Y=(399 * #SettingsScale#)
+Y=(445 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -342,7 +461,7 @@ ToolTipText="21 to 50 FPS."
 Meter=String
 MeterStyle=UiText
 X=(387 * #SettingsScale#)
-Y=(446 * #SettingsScale#)
+Y=(492 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Level 2"
@@ -350,7 +469,7 @@ Text="Level 2"
 [SwatchPercentLevel3FPS]
 Meter=Shape
 X=(425 * #SettingsScale#)
-Y=(399 * #SettingsScale#)
+Y=(445 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -364,7 +483,7 @@ ToolTipText="51 to 70 FPS."
 Meter=String
 MeterStyle=UiText
 X=(445 * #SettingsScale#)
-Y=(446 * #SettingsScale#)
+Y=(492 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Level 3"
@@ -372,7 +491,7 @@ Text="Level 3"
 [SwatchPercentLevel4FPS]
 Meter=Shape
 X=(483 * #SettingsScale#)
-Y=(399 * #SettingsScale#)
+Y=(445 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -386,10 +505,74 @@ ToolTipText="Above 70 FPS."
 Meter=String
 MeterStyle=UiText
 X=(503 * #SettingsScale#)
-Y=(446 * #SettingsScale#)
+Y=(492 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Level 4"
+
+[SwatchFontColorFPS]
+Meter=Shape
+X=(541 * #SettingsScale#)
+Y=(445 * #SettingsScale#)
+Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
+Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Ring=StrokeWidth 0
+Dot=Fill Color #FontColorFPS#
+DynamicVariables=1
+LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('FontColorFPS')"]
+ToolTipType=1
+ToolTipText="The number on the FPS gauge and the overlay. Auto follows the FPS level."
+
+[SwatchFontColorFPSAuto]
+Meter=String
+MeterStyle=UiText
+X=(561 * #SettingsScale#)
+Y=(465 * #SettingsScale#)
+FontSize=(8.25 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Auto"
+Hidden=1
+
+[SwatchFontColorFPSText]
+Meter=String
+MeterStyle=UiText
+X=(561 * #SettingsScale#)
+Y=(492 * #SettingsScale#)
+FontSize=(9.38 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Text"
+
+[SwatchRingColorFPS]
+Meter=Shape
+X=(599 * #SettingsScale#)
+Y=(445 * #SettingsScale#)
+Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
+Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Ring=StrokeWidth 0
+Dot=Fill Color #RingColorFPS#
+DynamicVariables=1
+LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('RingColorFPS')"]
+ToolTipType=1
+ToolTipText="The ring or honeycomb of the FPS gauge. Auto follows the FPS level."
+
+[SwatchRingColorFPSAuto]
+Meter=String
+MeterStyle=UiText
+X=(619 * #SettingsScale#)
+Y=(465 * #SettingsScale#)
+FontSize=(8.25 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Auto"
+Hidden=1
+
+[SwatchRingColorFPSText]
+Meter=String
+MeterStyle=UiText
+X=(619 * #SettingsScale#)
+Y=(492 * #SettingsScale#)
+FontSize=(9.38 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Bar"
 
 ;-------------------------- Other colors -------------------------
 
@@ -397,13 +580,13 @@ Text="Level 4"
 Meter=String
 MeterStyle=UiText
 X=(238 * #SettingsScale#)
-Y=(481 * #SettingsScale#)
+Y=(527 * #SettingsScale#)
 Text="Other"
 
 [SwatchBGColorFPS]
 Meter=Shape
 X=(309 * #SettingsScale#)
-Y=(461 * #SettingsScale#)
+Y=(507 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -417,7 +600,7 @@ ToolTipText="The box behind the FPS overlay."
 Meter=String
 MeterStyle=UiText
 X=(329 * #SettingsScale#)
-Y=(508 * #SettingsScale#)
+Y=(554 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Back"
@@ -425,7 +608,7 @@ Text="Back"
 [SwatchGearTint]
 Meter=Shape
 X=(367 * #SettingsScale#)
-Y=(461 * #SettingsScale#)
+Y=(507 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -439,7 +622,7 @@ ToolTipText="The gear on the FPS overlay."
 Meter=String
 MeterStyle=UiText
 X=(387 * #SettingsScale#)
-Y=(508 * #SettingsScale#)
+Y=(554 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Gear"
@@ -447,7 +630,7 @@ Text="Gear"
 [SwatchFPSIconTint]
 Meter=Shape
 X=(425 * #SettingsScale#)
-Y=(461 * #SettingsScale#)
+Y=(507 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -461,7 +644,7 @@ ToolTipText="The icon on the FPS gauge."
 Meter=String
 MeterStyle=UiText
 X=(445 * #SettingsScale#)
-Y=(508 * #SettingsScale#)
+Y=(554 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Icon"
@@ -469,7 +652,7 @@ Text="Icon"
 [SwatchBorderColorFPS]
 Meter=Shape
 X=(483 * #SettingsScale#)
-Y=(461 * #SettingsScale#)
+Y=(507 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -483,7 +666,7 @@ ToolTipText="The outline around the FPS number."
 Meter=String
 MeterStyle=UiText
 X=(503 * #SettingsScale#)
-Y=(508 * #SettingsScale#)
+Y=(554 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Border"
@@ -496,19 +679,32 @@ Measure=Script
 ScriptFile=#@#Scripts\SettingsPage.lua
 UpdateDivider=-1
 Choice1=Font|FontFaceFPS|Segoe UI|Roboto|Arial
-AutoText1=PvFPS1|FontColorPerct|PercentLevel1FPS|ActiveStyle|Honeycomb
-AutoText2=PvFPS2|FontColorPerct|PercentLevel2FPS|ActiveStyle|Honeycomb
-AutoText3=PvFPS3|FontColorPerct|PercentLevel3FPS|ActiveStyle|Honeycomb
-AutoText4=PvFPS4|FontColorPerct|PercentLevel4FPS|ActiveStyle|Honeycomb
+AutoText1=PvFPS1|FontColorFPS|PercentLevel1FPS
+AutoText2=PvFPS2|FontColorFPS|PercentLevel2FPS
+AutoText3=PvFPS3|FontColorFPS|PercentLevel3FPS
+AutoText4=PvFPS4|FontColorFPS|PercentLevel4FPS
+AutoText5=PvOverlayText|FontColorFPS|PercentLevel4FPS
+AutoTint1=PvG1ArcImage|RingColorFPS|PercentLevel1FPS|ActiveStyle|Gauge
+AutoTint2=PvG1Back|RingColorFPS|PercentLevel1FPS|ActiveStyle|Honeycomb
+AutoTint3=PvG2ArcImage|RingColorFPS|PercentLevel2FPS|ActiveStyle|Gauge
+AutoTint4=PvG2Back|RingColorFPS|PercentLevel2FPS|ActiveStyle|Honeycomb
+AutoTint5=PvG3ArcImage|RingColorFPS|PercentLevel3FPS|ActiveStyle|Gauge
+AutoTint6=PvG3Back|RingColorFPS|PercentLevel3FPS|ActiveStyle|Honeycomb
+AutoTint7=PvG4ArcImage|RingColorFPS|PercentLevel4FPS|ActiveStyle|Gauge
+AutoTint8=PvG4Back|RingColorFPS|PercentLevel4FPS|ActiveStyle|Honeycomb
+Auto1=FPSText|FontColorFPS
+Auto2=FPSBar|RingColorFPS
 PickName=UiPickFPS
 Color1=PercentLevel1FPS|FPS level 1|F|Gauges\Settings\VariablesUser.user.inc|
 Color2=PercentLevel2FPS|FPS level 2|F|Gauges\Settings\VariablesUser.user.inc|
 Color3=PercentLevel3FPS|FPS level 3|F|Gauges\Settings\VariablesUser.user.inc|
 Color4=PercentLevel4FPS|FPS level 4|F|Gauges\Settings\VariablesUser.user.inc|
-Color5=BGColorFPS|Background|F|Gauges\Settings\VariablesUser.user.inc|
-Color6=GearTint|Gear|F|Gauges\Settings\VariablesUser.user.inc|
-Color7=FPSIconTint|Icon|F|Gauges\Settings\VariablesUser.user.inc|
-Color8=BorderColorFPS|Text border|F|Gauges\Settings\VariablesUser.user.inc|
+Color5=FontColorFPS|FPS text|F|Gauges\Settings\VariablesUser.user.inc|level
+Color6=RingColorFPS|FPS bar|F|Gauges\Settings\VariablesUser.user.inc|level
+Color7=BGColorFPS|Background|F|Gauges\Settings\VariablesUser.user.inc|
+Color8=GearTint|Gear|F|Gauges\Settings\VariablesUser.user.inc|
+Color9=FPSIconTint|Icon|F|Gauges\Settings\VariablesUser.user.inc|
+Color10=BorderColorFPS|Text border|F|Gauges\Settings\VariablesUser.user.inc|
 RefreshF=fps Counter
 
 ;-------------------------- Color editor -------------------------

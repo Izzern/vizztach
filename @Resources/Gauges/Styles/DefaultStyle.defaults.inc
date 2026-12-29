@@ -48,7 +48,7 @@ StringStyle=#StringStyleBold#
 StringEffect=#StringEffectBorder#
 
 [StyleOverlay] ;Text options
-FontColor=[MeasureColor]
+FontColor=#FontColorFPS#
 FontEffectColor=#BorderColorFPS#
 FontFace=#FontFaceFPS#
 FontSize=(#FontSizeXL# * #ScaleFPS#)

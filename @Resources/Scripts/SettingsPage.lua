@@ -331,7 +331,7 @@ function TextColor(name, mode)
   elseif IsAuto(name) then
     local last = Var('UiOne' .. name)
     local first = name:match('^RingColor(.*)$')
-    if first then first = Var((first == 'Temp' and 'Temp' or 'Percent') .. 'Level1') end
+    if first then first = Var(({ Temp = 'TempLevel1', FPS = 'PercentLevel1FPS' })[first] or 'PercentLevel1') end
     Commit(Parse(last) and last or first or '255,255,255', true)
   end
 end

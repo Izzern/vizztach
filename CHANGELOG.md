@@ -13,7 +13,8 @@ All notable changes to this skin suite. The format follows
 - A **live preview** at the top of every page shows your colors, fonts and
   layout, drawn to the same measurements as the real skins.
 - **Auto or One color** has its own switch for the text and for the bar (the ring
-  or honeycomb) on Settings > Monitor > Style. Auto is the default.
+  or honeycomb) on the Style pages of Monitor and FPS. Auto is the default. In
+  Honeycomb style, the FPS number no longer uses the Monitor text color.
 - **Default**, in the color editors, puts one color back to how it shipped.
 - **Colors** are round swatches with one editor beside them: Red, Green and Blue
   sliders you can drag or scroll, 12 ready-made colors, or type R,G,B.

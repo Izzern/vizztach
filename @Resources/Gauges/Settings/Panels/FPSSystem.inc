@@ -172,10 +172,19 @@ ToolTipText="Size of the FPS overlay. 1 is normal, 0.5 is half, 2 is double. Pre
 Measure=Script
 ScriptFile=#@#Scripts\SettingsPage.lua
 UpdateDivider=-1
-AutoText1=PvFPS1|FontColorPerct|PercentLevel1FPS|ActiveStyle|Honeycomb
-AutoText2=PvFPS2|FontColorPerct|PercentLevel2FPS|ActiveStyle|Honeycomb
-AutoText3=PvFPS3|FontColorPerct|PercentLevel3FPS|ActiveStyle|Honeycomb
-AutoText4=PvFPS4|FontColorPerct|PercentLevel4FPS|ActiveStyle|Honeycomb
+AutoText1=PvFPS1|FontColorFPS|PercentLevel1FPS
+AutoText2=PvFPS2|FontColorFPS|PercentLevel2FPS
+AutoText3=PvFPS3|FontColorFPS|PercentLevel3FPS
+AutoText4=PvFPS4|FontColorFPS|PercentLevel4FPS
+AutoText5=PvOverlayText|FontColorFPS|PercentLevel4FPS
+AutoTint1=PvG1ArcImage|RingColorFPS|PercentLevel1FPS|ActiveStyle|Gauge
+AutoTint2=PvG1Back|RingColorFPS|PercentLevel1FPS|ActiveStyle|Honeycomb
+AutoTint3=PvG2ArcImage|RingColorFPS|PercentLevel2FPS|ActiveStyle|Gauge
+AutoTint4=PvG2Back|RingColorFPS|PercentLevel2FPS|ActiveStyle|Honeycomb
+AutoTint5=PvG3ArcImage|RingColorFPS|PercentLevel3FPS|ActiveStyle|Gauge
+AutoTint6=PvG3Back|RingColorFPS|PercentLevel3FPS|ActiveStyle|Honeycomb
+AutoTint7=PvG4ArcImage|RingColorFPS|PercentLevel4FPS|ActiveStyle|Gauge
+AutoTint8=PvG4Back|RingColorFPS|PercentLevel4FPS|ActiveStyle|Honeycomb
 
 ;------------------------ Restore defaults -----------------------
 

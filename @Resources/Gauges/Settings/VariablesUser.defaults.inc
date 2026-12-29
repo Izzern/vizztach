@@ -106,6 +106,10 @@ OverlayH=25
 FontFaceFPS=Segoe UI
 
 ;--------------- Colors ---------------
+; The number, and the ring or honeycomb: [MeasureColor] is Auto, which follows the level.
+FontColorFPS=[MeasureColor]
+RingColorFPS=[MeasureColor]
+
 PercentLevel1FPS=241,91,181
 PercentLevel2FPS=155,93,229
 PercentLevel3FPS=0,187,249

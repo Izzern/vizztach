@@ -17,7 +17,7 @@ FPSTextOffsetX=(0 * #ScaleGauge#)
 FPSTextOffsetY=(0 * #ScaleGauge#)
 
 [StyleFPS] ;Text options
-FontColor=[MeasureColor]
+FontColor=#FontColorFPS#
 FontEffectColor=#BorderColorFPS#
 FontFace=#FontFaceFPS#
 FontSize=(#FontSizeLg# * #ScaleGauge#)
