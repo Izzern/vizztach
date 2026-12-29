@@ -174,6 +174,8 @@ UiTheme=Skin
 UiFont=Segoe UI
 UiImages=#@#Settings\Images\Rings\
 UiOnAccent=16,24,29
+; Text on a ColorTint button: dark, or white when a custom color is dark.
+ColorTintOn=16,24,29
 UiSegLight0=16,24,29
 UiSegLight1=168,174,178
 UiSegDark0=84,92,97

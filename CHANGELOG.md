@@ -17,6 +17,9 @@ All notable changes to this skin suite. The format follows
 - **Colors** are round swatches with one editor beside them: Red, Green and Blue
   sliders you can drag or scroll, 12 ready-made colors, or type R,G,B.
 - Most drop-down lists are now buttons you can see at once.
+- **Resize the window** by dragging the grip in its bottom right corner.
+- The window can use **your own color**: under Window, pick one with sliders or
+  type R,G,B.
 - **Restore defaults** is on the Style pages too.
 
 ### Fixed

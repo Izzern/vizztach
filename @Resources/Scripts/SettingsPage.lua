@@ -347,6 +347,124 @@ function Nudge(channel, by)
 end
 
 ------------------------------------------------------------------------
+-- The window: its corner grip and its custom color
+------------------------------------------------------------------------
+
+local WINDOW = 'Settings\\SettingsVariables.user.inc'
+local GRIP_X, GRIP_Y, WINDOW_H = 1036, 676, 720   -- from Settings\Rings\Window.inc
+local MIN_SIZE = 0.5
+local size = nil       -- the grip being dragged
+
+-- x and y are from the grip's top left corner.
+function StartSize(x, y)
+  local scale = tonumber(Var('SettingsScale')) or 1
+  size = { x = GRIP_X * scale + x, y = GRIP_Y * scale + y, scale = scale }
+  Bang('!CommandMeasure', 'SizeDrag', 'Start')
+end
+
+-- x and y are from the window's top left corner, before zoom. The zoom that
+-- brings the grip back under the mouse is the one now, times how far it moved.
+function DragSize(x, y, zoom)
+  if not size then return end
+  zoom = tonumber(zoom) or 1
+  size.first = size.first or zoom
+  local new = zoom * (x / size.x + y / size.y) / 2
+  -- Never smaller than half size, or taller than the screen.
+  local tallest = (tonumber(Var('SCREENAREAHEIGHT')) or 1080) * 0.98 / WINDOW_H
+  new = math.max(MIN_SIZE / size.scale, math.min(tallest / size.scale, new))
+  new = math.floor(new * 100 + 0.5) / 100
+  if new ~= size.zoom then
+    size.zoom = new
+    Bang('!SetZoomFactor', tostring(new))
+  end
+end
+
+function StopSize()
+  if size and size.zoom and size.zoom ~= size.first then
+    size.total = size.scale * size.zoom
+    Bang('!CommandMeasure', 'SizeSave', 'Execute 1')
+  end
+  if not (size and size.total) then size = nil end
+end
+
+-- base is the zoom the window has by default in Rainmeter, usually 1.
+function SaveSize(base)
+  if not size or not size.total then return end
+  local scale = size.total / (tonumber(base) or 1)
+  size = nil
+  if Save(WINDOW, 'SettingsScale', (string.format('%.2f', scale):gsub('%.?0+$', ''))) then Bang('!Refresh') end
+end
+
+local tint = { R = 0, G = 0, B = 0 }
+local tinting = nil
+local TINT_W = 270        -- the sliders in the pop-up
+local TINT_X = 88
+
+local function DrawTint()
+  for _, k in ipairs({ 'R', 'G', 'B' }) do Bang('!SetVariable', 'UiTint' .. k, tostring(tint[k])) end
+  Bang('!SetVariable', 'UiTintText', tint.R .. ',' .. tint.G .. ',' .. tint.B)
+  if ready then Bang('!TextEdit:Reset', 'PopUpCustom') end
+  Bang('!UpdateMeterGroup', 'PopUp')
+end
+
+local function LoadTint()
+  local r, g, b = Parse(Var('ColorTint'))
+  tint.R, tint.G, tint.B = r or 0, g or 187, b or 249
+  DrawTint()
+  if Var('UiPopUp') == '1' then   -- the window was refreshed to show a new color
+    Bang('!ShowMeterGroup', 'PopUp')
+    Save('Settings\\Selection.user.inc', 'UiPopUp', '0')
+  end
+end
+
+local function SaveTint()
+  local r, g, b = tint.R, tint.G, tint.B
+  local ink = math.floor(r * 0.62) .. ',' .. math.floor(g * 0.62) .. ',' .. math.floor(b * 0.62)
+  local dark = (r * 299 + g * 587 + b * 114) / 1000 < 90
+  if not Save(WINDOW, 'ColorTint', r .. ',' .. g .. ',' .. b) then return end
+  Save(WINDOW, 'ColorTintInk', ink)
+  Save(WINDOW, 'ColorTintOn', dark and '255,255,255' or '16,24,29')
+  Save(WINDOW, 'UiTheme', 'Theme')
+  Save('Settings\\Selection.user.inc', 'UiPopUp', '1')
+  Bang('!Refresh')
+end
+
+local function TintFromMouse(x)
+  local scale = tonumber(Var('SettingsScale')) or 1
+  local new = Clamp((x / scale - SLIDER_PAD) / (TINT_W - 2 * SLIDER_PAD) * 255)
+  if tint[tinting] == new then return end
+  tint[tinting] = new
+  DrawTint()
+  Bang('!Redraw')
+end
+
+function StartTint(channel, x)
+  tinting = channel
+  Bang('!CommandMeasure', 'TintDrag', 'Start')
+  TintFromMouse(x)
+end
+
+function DragTint(x)
+  if tinting then TintFromMouse(x - TINT_X * (tonumber(Var('SettingsScale')) or 1)) end
+end
+
+function StopTint()
+  if not tinting then return end
+  tinting = nil
+  SaveTint()
+end
+
+function TypedTint(text)
+  local r, g, b = Parse(text)
+  if not r then
+    Bang('!TextEdit:Reset', 'PopUpCustom')
+    return
+  end
+  tint.R, tint.G, tint.B = r, g, b
+  SaveTint()
+end
+
+------------------------------------------------------------------------
 
 function Initialize()
   colors, order, pick, dragging, started = {}, {}, nil, nil, false
@@ -365,6 +483,7 @@ function Update()
     colors[color.name] = color
     order[#order + 1] = color
   end
+  LoadTint()
   if #order > 0 then
     Load(colors[Var(SELF:GetOption('PickName', ''))] or order[1])
     for _, c in ipairs(order) do DrawSwatch(c) end

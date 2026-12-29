@@ -313,6 +313,39 @@ StringAlign=CENTERCENTER
 Text="Too tall? Reset size"
 Hidden=((720 * #SettingsScale#) < #SCREENAREAHEIGHT#)
 
+;----------- Corner grip: drag it to resize the window -----------
+
+[SizeGrip]
+Meter=Shape
+X=(1036 * #SettingsScale#)
+Y=(676 * #SettingsScale#)
+Shape=Rectangle 0,0,(40 * #SettingsScale#),(40 * #SettingsScale#),(12 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape2=Line (31 * #SettingsScale#),(11 * #SettingsScale#),(11 * #SettingsScale#),(31 * #SettingsScale#) | Extend Look
+Shape3=Line (31 * #SettingsScale#),(21 * #SettingsScale#),(21 * #SettingsScale#),(31 * #SettingsScale#) | Extend Look
+Look=StrokeWidth (2.5 * #SettingsScale#) | Stroke Color #UiDim# | StrokeStartCap Round | StrokeEndCap Round
+MouseActionCursorName=SIZE_NWSE
+LeftMouseDownAction=[!CommandMeasure SettingsPage "StartSize($MouseX$, $MouseY$)"]
+MouseOverAction=[!SetOption SizeGrip Look "StrokeWidth (2.5 * #SettingsScale#) | Stroke Color #UiAccent# | StrokeStartCap Round | StrokeEndCap Round"][!UpdateMeter SizeGrip][!Redraw]
+MouseLeaveAction=[!SetOption SizeGrip Look "StrokeWidth (2.5 * #SettingsScale#) | Stroke Color #UiDim# | StrokeStartCap Round | StrokeEndCap Round"][!UpdateMeter SizeGrip][!Redraw]
+ToolTipType=1
+ToolTipText="Drag to resize this window."
+
+; Zooms the window while the grip is dragged. When it is let go, the new size is
+; saved as SettingsScale (Window size) and the window goes back to its own zoom.
+[SizeDrag]
+Measure=Mouse
+RelativeToSkin=1
+RequireDragging=1
+LeftMouseDragAction=[!CommandMeasure SettingsPage "DragSize($MouseX$, $MouseY$, [$SkinZoomFactor])"]
+LeftMouseUpAction=[!CommandMeasure SizeDrag "Stop"][!CommandMeasure SettingsPage "StopSize()"]
+
+; StopSize runs this only when the size changed.
+[SizeSave]
+Measure=ActionTimer
+DynamicVariables=1
+ActionList1=Put
+Put=[!SetZoomFactor Default][!CommandMeasure SettingsPage "SaveSize([$SkinZoomFactor])"]
+
 ;------------------ Window options (the pop-up) ------------------
 
 ; A click outside the pop-up closes it
@@ -330,15 +363,15 @@ Meter=Shape
 Group=PopUp
 Hidden=1
 X=(16 * #SettingsScale#)
-Y=(440 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(400 * #SettingsScale#),(206 * #SettingsScale#),(20 * #SettingsScale#) | Fill Color #UiCard# | StrokeWidth 1 | Stroke Color #UiBorder#
+Y=(322 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(400 * #SettingsScale#),(324 * #SettingsScale#),(20 * #SettingsScale#) | Fill Color #UiCard# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!Redraw]
 
 [PopUpScaleLabel]
 Meter=String
 MeterStyle=UiText
 X=(36 * #SettingsScale#)
-Y=(474 * #SettingsScale#)
+Y=(356 * #SettingsScale#)
 Text="Window size"
 Group=PopUp
 Hidden=1
@@ -346,7 +379,7 @@ Hidden=1
 [PopUpScaleBox]
 Meter=Shape
 X=(332 * #SettingsScale#)
-Y=(456 * #SettingsScale#)
+Y=(338 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(64 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 Group=PopUp
@@ -359,7 +392,7 @@ Group=PopUp
 Hidden=1
 MeterStyle=UiInput
 X=(364 * #SettingsScale#)
-Y=(464 * #SettingsScale#)
+Y=(346 * #SettingsScale#)
 W=(44 * #SettingsScale#)
 InitialText=#SettingsScale#
 InputFilter=Decimal
@@ -372,7 +405,7 @@ ToolTipText="Size of this window. 1 is full size. Press Enter to save, or click 
 Meter=String
 MeterStyle=UiText
 X=(36 * #SettingsScale#)
-Y=(520 * #SettingsScale#)
+Y=(402 * #SettingsScale#)
 Text="Mode"
 Group=PopUp
 Hidden=1
@@ -380,7 +413,7 @@ Hidden=1
 [PopUpModeTrack]
 Meter=Shape
 X=(272 * #SettingsScale#)
-Y=(502 * #SettingsScale#)
+Y=(384 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(124 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 Group=PopUp
@@ -392,7 +425,7 @@ Meter=Shape
 Group=PopUp
 Hidden=1
 X=((274 + #Mode# * 60) * #SettingsScale#)
-Y=(504 * #SettingsScale#)
+Y=(386 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(60 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Fill Color #UiAccent# | StrokeWidth 0
 
 [PopUpLight]
@@ -400,7 +433,7 @@ Meter=Shape
 Group=PopUp
 Hidden=1
 X=(274 * #SettingsScale#)
-Y=(504 * #SettingsScale#)
+Y=(386 * #SettingsScale#)
 Shape=Rectangle 0,0,(60 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables Mode "0" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables BandColor "#*ColorTintInk*#,32" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables BGImage "#@#Settings\Images\Settings_BG-Light.png" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables HeaderImage "#@#Settings\Images\Header-Light.png" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ContainerSettingsBG "#@#Settings\Images\PopUpBG-Light.png" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables FontColor "30,30,30" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables InputFill "255,255,255,170" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables InputText "20,20,20" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables InputBorder "#*ColorTintInk*#" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ListRow "248,248,248,245" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ListText "20,20,20" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables LabelEffect "NONE" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables FontEffectColor "255,255,255" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables FrameAlpha "220" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables IndicatorPosition "6" "#@#Settings\SettingsVariables.user.inc"][!UpdateMeasure MeasureToggleMode][!Refresh][!Redraw]
 
@@ -408,7 +441,7 @@ LeftMouseUpAction=[!WriteKeyValue Variables Mode "0" "#@#Settings\SettingsVariab
 Meter=String
 MeterStyle=UiText
 X=(304 * #SettingsScale#)
-Y=(520 * #SettingsScale#)
+Y=(402 * #SettingsScale#)
 FontColor=[#UiSegLight[#Mode]]
 StringAlign=CENTERCENTER
 Text="Light"
@@ -421,7 +454,7 @@ Meter=Shape
 Group=PopUp
 Hidden=1
 X=(334 * #SettingsScale#)
-Y=(504 * #SettingsScale#)
+Y=(386 * #SettingsScale#)
 Shape=Rectangle 0,0,(60 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables Mode "1" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables BandColor "#*ColorTint*#,12" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables BGImage "#@#Settings\Images\Settings_BG-Dark.png" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables HeaderImage "#@#Settings\Images\Header-Dark.png" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ContainerSettingsBG "#@#Settings\Images\PopUpBG-Dark.png" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables FontColor "255,255,255" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables InputFill "0,0,0,90" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables InputText "245,245,245" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables InputBorder "#*ColorTint*#" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ListRow "30,30,30,240" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ListText "255,255,255" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables LabelEffect "SHADOW" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables FontEffectColor "20,20,20" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables FrameAlpha "255" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables IndicatorPosition "19" "#@#Settings\SettingsVariables.user.inc"][!UpdateMeasure MeasureToggleMode][!Refresh][!Redraw]
 
@@ -429,7 +462,7 @@ LeftMouseUpAction=[!WriteKeyValue Variables Mode "1" "#@#Settings\SettingsVariab
 Meter=String
 MeterStyle=UiText
 X=(364 * #SettingsScale#)
-Y=(520 * #SettingsScale#)
+Y=(402 * #SettingsScale#)
 FontColor=[#UiSegDark[#Mode]]
 StringAlign=CENTERCENTER
 Text="Dark"
@@ -441,7 +474,7 @@ DynamicVariables=1
 Meter=String
 MeterStyle=UiText
 X=(36 * #SettingsScale#)
-Y=(566 * #SettingsScale#)
+Y=(448 * #SettingsScale#)
 Text="Color"
 Group=PopUp
 Hidden=1
@@ -449,7 +482,7 @@ Hidden=1
 [PopUpMatch]
 Meter=Shape
 X=(242 * #SettingsScale#)
-Y=(548 * #SettingsScale#)
+Y=(430 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(154 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 Group=PopUp
@@ -462,7 +495,7 @@ ToolTipText="Each skin has its own color, as the rings show."
 Meter=String
 MeterStyle=UiText
 X=(319 * #SettingsScale#)
-Y=(566 * #SettingsScale#)
+Y=(448 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Match each skin"
 Group=PopUp
@@ -473,9 +506,9 @@ Meter=Shape
 Group=PopUp
 Hidden=1
 X=(36 * #SettingsScale#)
-Y=(596 * #SettingsScale#)
+Y=(478 * #SettingsScale#)
 Shape=Ellipse (16 * #SettingsScale#),(16 * #SettingsScale#),(14 * #SettingsScale#) | Fill Color 237,28,36 | StrokeWidth 1 | Stroke Color #UiBorder#
-LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "237,28,36" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "213,25,32" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "0" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
+LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintOn "16,24,29" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "237,28,36" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "213,25,32" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "0" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
 ToolTipType=1
 ToolTipText="Red on every page"
 
@@ -484,9 +517,9 @@ Meter=Shape
 Group=PopUp
 Hidden=1
 X=(77 * #SettingsScale#)
-Y=(596 * #SettingsScale#)
+Y=(478 * #SettingsScale#)
 Shape=Ellipse (16 * #SettingsScale#),(16 * #SettingsScale#),(14 * #SettingsScale#) | Fill Color 255,144,0 | StrokeWidth 1 | Stroke Color #UiBorder#
-LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "255,144,0" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "158,89,0" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "1" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
+LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintOn "16,24,29" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "255,144,0" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "158,89,0" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "1" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
 ToolTipType=1
 ToolTipText="Orange on every page"
 
@@ -495,9 +528,9 @@ Meter=Shape
 Group=PopUp
 Hidden=1
 X=(118 * #SettingsScale#)
-Y=(596 * #SettingsScale#)
+Y=(478 * #SettingsScale#)
 Shape=Ellipse (16 * #SettingsScale#),(16 * #SettingsScale#),(14 * #SettingsScale#) | Fill Color 236,232,26 | StrokeWidth 1 | Stroke Color #UiBorder#
-LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "236,232,26" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "113,111,12" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "2" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
+LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintOn "16,24,29" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "236,232,26" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "113,111,12" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "2" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
 ToolTipType=1
 ToolTipText="Yellow on every page"
 
@@ -506,9 +539,9 @@ Meter=Shape
 Group=PopUp
 Hidden=1
 X=(159 * #SettingsScale#)
-Y=(596 * #SettingsScale#)
+Y=(478 * #SettingsScale#)
 Shape=Ellipse (16 * #SettingsScale#),(16 * #SettingsScale#),(14 * #SettingsScale#) | Fill Color 7,190,184 | StrokeWidth 1 | Stroke Color #UiBorder#
-LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "7,190,184" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "4,121,117" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "3" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
+LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintOn "16,24,29" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "7,190,184" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "4,121,117" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "3" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
 ToolTipType=1
 ToolTipText="Green on every page"
 
@@ -517,9 +550,9 @@ Meter=Shape
 Group=PopUp
 Hidden=1
 X=(200 * #SettingsScale#)
-Y=(596 * #SettingsScale#)
+Y=(478 * #SettingsScale#)
 Shape=Ellipse (16 * #SettingsScale#),(16 * #SettingsScale#),(14 * #SettingsScale#) | Fill Color 0,187,249 | StrokeWidth 1 | Stroke Color #UiBorder#
-LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "0,187,249" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "0,115,154" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "4" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
+LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintOn "16,24,29" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "0,187,249" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "0,115,154" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "4" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
 ToolTipType=1
 ToolTipText="Blue on every page"
 
@@ -528,9 +561,9 @@ Meter=Shape
 Group=PopUp
 Hidden=1
 X=(241 * #SettingsScale#)
-Y=(596 * #SettingsScale#)
+Y=(478 * #SettingsScale#)
 Shape=Ellipse (16 * #SettingsScale#),(16 * #SettingsScale#),(14 * #SettingsScale#) | Fill Color 155,93,229 | StrokeWidth 1 | Stroke Color #UiBorder#
-LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "155,93,229" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "133,79,196" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "5" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
+LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintOn "16,24,29" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "155,93,229" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "133,79,196" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "5" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
 ToolTipType=1
 ToolTipText="Purple on every page"
 
@@ -539,9 +572,9 @@ Meter=Shape
 Group=PopUp
 Hidden=1
 X=(282 * #SettingsScale#)
-Y=(596 * #SettingsScale#)
+Y=(478 * #SettingsScale#)
 Shape=Ellipse (16 * #SettingsScale#),(16 * #SettingsScale#),(14 * #SettingsScale#) | Fill Color 241,91,181 | StrokeWidth 1 | Stroke Color #UiBorder#
-LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "241,91,181" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "173,65,130" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "6" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
+LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintOn "16,24,29" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "241,91,181" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "173,65,130" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "6" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
 ToolTipType=1
 ToolTipText="Pink on every page"
 
@@ -550,9 +583,9 @@ Meter=Shape
 Group=PopUp
 Hidden=1
 X=(323 * #SettingsScale#)
-Y=(596 * #SettingsScale#)
+Y=(478 * #SettingsScale#)
 Shape=Ellipse (16 * #SettingsScale#),(16 * #SettingsScale#),(14 * #SettingsScale#) | Fill Color 180,180,180 | StrokeWidth 1 | Stroke Color #UiBorder#
-LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "180,180,180" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "107,107,107" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "7" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
+LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintOn "16,24,29" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "180,180,180" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "107,107,107" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "7" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
 ToolTipType=1
 ToolTipText="Gray on every page"
 
@@ -561,11 +594,187 @@ Meter=Shape
 Group=PopUp
 Hidden=1
 X=(364 * #SettingsScale#)
-Y=(596 * #SettingsScale#)
+Y=(478 * #SettingsScale#)
 Shape=Ellipse (16 * #SettingsScale#),(16 * #SettingsScale#),(14 * #SettingsScale#) | Fill Color 255,255,255 | StrokeWidth 1 | Stroke Color #UiBorder#
-LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "255,255,255" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "107,107,107" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "8" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
+LeftMouseUpAction=[!WriteKeyValue Variables UiTheme "Theme" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintOn "16,24,29" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTint "255,255,255" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorTintInk "107,107,107" "#@#Settings\SettingsVariables.user.inc"][!WriteKeyValue Variables ColorSelection "8" "#@#Settings\SettingsVariables.user.inc"][!Refresh]
 ToolTipType=1
 ToolTipText="White on every page"
+
+; The custom color shown. SettingsPage.lua fills it in.
+[Variables]
+UiTintR=0
+UiTintG=0
+UiTintB=0
+UiTintText=#ColorTint#
+
+[PopUpCustomLabel]
+Meter=String
+MeterStyle=UiText
+X=(36 * #SettingsScale#)
+Y=(534 * #SettingsScale#)
+Text="Custom"
+Group=PopUp
+Hidden=1
+
+[PopUpCustomDot]
+Meter=Shape
+Group=PopUp
+Hidden=1
+X=(254 * #SettingsScale#)
+Y=(520 * #SettingsScale#)
+Shape=Ellipse (14 * #SettingsScale#),(14 * #SettingsScale#),(13.5 * #SettingsScale#) | Fill Color #UiTintR#,#UiTintG#,#UiTintB# | StrokeWidth 1 | Stroke Color #UiBorder#
+DynamicVariables=1
+
+[PopUpCustomBox]
+Meter=Shape
+X=(294 * #SettingsScale#)
+Y=(518 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(102 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+Group=PopUp
+Hidden=1
+LeftMouseUpAction=[!TextEdit:Focus PopUpCustom]
+
+[PopUpCustom]
+Meter=TextEdit
+Group=PopUp
+Hidden=1
+MeterStyle=UiInput
+X=(345 * #SettingsScale#)
+Y=(525 * #SettingsScale#)
+W=(88 * #SettingsScale#)
+FontSize=(10 * #SettingsScale#)
+InitialText=#UiTintText#
+DynamicVariables=1
+InputFilter=RegExp
+InputRegExp=[0-9, ]*
+MaxLength=15
+OnSubmitAction=[!CommandMeasure SettingsPage "TypedTint('[$Input]')"]
+OnDismissAction=[!TextEdit:Reset PopUpCustom]
+ToolTipType=1
+ToolTipText="Your own color for every page. Type R,G,B (each 0-255) and press Enter."
+
+[PopUpTintRedLabel]
+Meter=String
+MeterStyle=UiText
+X=(36 * #SettingsScale#)
+Y=(568 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+Text="Red"
+Group=PopUp
+Hidden=1
+
+[PopUpTintRed]
+Meter=Shape
+Group=PopUp
+Hidden=1
+X=(88 * #SettingsScale#)
+Y=(555 * #SettingsScale#)
+Shape=Rectangle 0,0,(270 * #SettingsScale#),(26 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape2=Rectangle 0,(10 * #SettingsScale#),(270 * #SettingsScale#),(6 * #SettingsScale#),(3 * #SettingsScale#) | Fill Color #UiTrack# | StrokeWidth 0
+Shape3=Rectangle 0,(10 * #SettingsScale#),((8 + #UiTintR# / 255 * 254) * #SettingsScale#),(6 * #SettingsScale#),(3 * #SettingsScale#) | Fill Color 229,72,77 | StrokeWidth 0
+Shape4=Ellipse ((8 + #UiTintR# / 255 * 254) * #SettingsScale#),(13 * #SettingsScale#),(8 * #SettingsScale#) | Fill Color 229,72,77 | StrokeWidth 0
+DynamicVariables=1
+LeftMouseDownAction=[!CommandMeasure SettingsPage "StartTint('R', $MouseX$)"]
+ToolTipType=1
+ToolTipText="Click or drag."
+
+[PopUpTintRedValue]
+Meter=String
+MeterStyle=UiText
+X=(396 * #SettingsScale#)
+Y=(568 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+StringAlign=RIGHTCENTER
+Text="#UiTintR#"
+Group=PopUp
+Hidden=1
+DynamicVariables=1
+
+[PopUpTintGreenLabel]
+Meter=String
+MeterStyle=UiText
+X=(36 * #SettingsScale#)
+Y=(595 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+Text="Green"
+Group=PopUp
+Hidden=1
+
+[PopUpTintGreen]
+Meter=Shape
+Group=PopUp
+Hidden=1
+X=(88 * #SettingsScale#)
+Y=(582 * #SettingsScale#)
+Shape=Rectangle 0,0,(270 * #SettingsScale#),(26 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape2=Rectangle 0,(10 * #SettingsScale#),(270 * #SettingsScale#),(6 * #SettingsScale#),(3 * #SettingsScale#) | Fill Color #UiTrack# | StrokeWidth 0
+Shape3=Rectangle 0,(10 * #SettingsScale#),((8 + #UiTintG# / 255 * 254) * #SettingsScale#),(6 * #SettingsScale#),(3 * #SettingsScale#) | Fill Color 48,164,108 | StrokeWidth 0
+Shape4=Ellipse ((8 + #UiTintG# / 255 * 254) * #SettingsScale#),(13 * #SettingsScale#),(8 * #SettingsScale#) | Fill Color 48,164,108 | StrokeWidth 0
+DynamicVariables=1
+LeftMouseDownAction=[!CommandMeasure SettingsPage "StartTint('G', $MouseX$)"]
+ToolTipType=1
+ToolTipText="Click or drag."
+
+[PopUpTintGreenValue]
+Meter=String
+MeterStyle=UiText
+X=(396 * #SettingsScale#)
+Y=(595 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+StringAlign=RIGHTCENTER
+Text="#UiTintG#"
+Group=PopUp
+Hidden=1
+DynamicVariables=1
+
+[PopUpTintBlueLabel]
+Meter=String
+MeterStyle=UiText
+X=(36 * #SettingsScale#)
+Y=(622 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+Text="Blue"
+Group=PopUp
+Hidden=1
+
+[PopUpTintBlue]
+Meter=Shape
+Group=PopUp
+Hidden=1
+X=(88 * #SettingsScale#)
+Y=(609 * #SettingsScale#)
+Shape=Rectangle 0,0,(270 * #SettingsScale#),(26 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape2=Rectangle 0,(10 * #SettingsScale#),(270 * #SettingsScale#),(6 * #SettingsScale#),(3 * #SettingsScale#) | Fill Color #UiTrack# | StrokeWidth 0
+Shape3=Rectangle 0,(10 * #SettingsScale#),((8 + #UiTintB# / 255 * 254) * #SettingsScale#),(6 * #SettingsScale#),(3 * #SettingsScale#) | Fill Color 43,127,255 | StrokeWidth 0
+Shape4=Ellipse ((8 + #UiTintB# / 255 * 254) * #SettingsScale#),(13 * #SettingsScale#),(8 * #SettingsScale#) | Fill Color 43,127,255 | StrokeWidth 0
+DynamicVariables=1
+LeftMouseDownAction=[!CommandMeasure SettingsPage "StartTint('B', $MouseX$)"]
+ToolTipType=1
+ToolTipText="Click or drag."
+
+[PopUpTintBlueValue]
+Meter=String
+MeterStyle=UiText
+X=(396 * #SettingsScale#)
+Y=(622 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+StringAlign=RIGHTCENTER
+Text="#UiTintB#"
+Group=PopUp
+Hidden=1
+DynamicVariables=1
+
+; Follows the mouse while a custom color slider is dragged.
+[TintDrag]
+Measure=Mouse
+RelativeToSkin=1
+RequireDragging=1
+LeftMouseDragAction=[!CommandMeasure SettingsPage "DragTint($MouseX$)"]
+LeftMouseUpAction=[!CommandMeasure TintDrag "Stop"][!CommandMeasure SettingsPage "StopTint()"]
 
 ;------------------ Restore defaults: asks first -----------------
 
