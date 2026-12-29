@@ -76,20 +76,51 @@ Shape=Rectangle 0,0,(816 * #SettingsScale#),(158 * #SettingsScale#),(20 * #Setti
 [PagePreview]
 @includePreview=#@#Settings\Rings\Preview-Clock-#ClockLayout#.inc
 
+;--- Show on desktop: MeterSwitches.lua turns these on and off ---
+
+[LabelShow]
+Meter=String
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+Text="Show on desktop"
+
+[ShowClock]
+Meter=Shape
+X=(968 * #SettingsScale#)
+Y=(259 * #SettingsScale#)
+Shape=Rectangle 0,0,(86 * #SettingsScale#),(28 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape2=Rectangle 0,(3 * #SettingsScale#),(40 * #SettingsScale#),(22 * #SettingsScale#),(11 * #SettingsScale#) | Extend Track
+Shape3=Ellipse (11 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOff
+Shape4=Ellipse (29 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOn
+Track=Fill Color #UiTrack# | StrokeWidth 0
+KnobOff=Fill Color 255,255,255 | StrokeWidth 0
+KnobOn=Fill Color 0,0,0,0 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure MeterSwitches "Toggle('Clock')"]
+ToolTipType=1
+ToolTipText="Turn the clock on or off. Off only hides it: it keeps its settings and its place."
+
+[ShowClockText]
+Meter=String
+MeterStyle=UiText
+X=(1016 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+Text="Clock"
+
 ;---------------------------- Location ---------------------------
 
 [LabelLocation]
 Meter=String
 MeterStyle=UiText
 X=(238 * #SettingsScale#)
-Y=(273 * #SettingsScale#)
+Y=(319 * #SettingsScale#)
 Text="Location"
 
 [UnitLat]
 Meter=String
 MeterStyle=UiText
 X=(745.55 * #SettingsScale#)
-Y=(273 * #SettingsScale#)
+Y=(319 * #SettingsScale#)
 FontSize=(10.5 * #SettingsScale#)
 FontColor=#UiDim#
 StringAlign=RIGHTCENTER
@@ -98,7 +129,7 @@ Text="Latitude"
 [BoxLat]
 Meter=Shape
 X=(755.55 * #SettingsScale#)
-Y=(255 * #SettingsScale#)
+Y=(301 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(104 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!TextEdit:Focus InputLat]
@@ -107,7 +138,7 @@ LeftMouseUpAction=[!TextEdit:Focus InputLat]
 Meter=TextEdit
 MeterStyle=UiInput
 X=(807.55 * #SettingsScale#)
-Y=(263 * #SettingsScale#)
+Y=(309 * #SettingsScale#)
 W=(84 * #SettingsScale#)
 InitialText=#Latitude#
 InputFilter=Decimal
@@ -120,7 +151,7 @@ ToolTipText="North is positive, south is negative. Press Enter to save, or click
 Meter=String
 MeterStyle=UiText
 X=(940 * #SettingsScale#)
-Y=(273 * #SettingsScale#)
+Y=(319 * #SettingsScale#)
 FontSize=(10.5 * #SettingsScale#)
 FontColor=#UiDim#
 StringAlign=RIGHTCENTER
@@ -129,7 +160,7 @@ Text="Longitude"
 [BoxLong]
 Meter=Shape
 X=(950 * #SettingsScale#)
-Y=(255 * #SettingsScale#)
+Y=(301 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(104 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!TextEdit:Focus InputLong]
@@ -138,7 +169,7 @@ LeftMouseUpAction=[!TextEdit:Focus InputLong]
 Meter=TextEdit
 MeterStyle=UiInput
 X=(1002 * #SettingsScale#)
-Y=(263 * #SettingsScale#)
+Y=(309 * #SettingsScale#)
 W=(84 * #SettingsScale#)
 InitialText=#Longitude#
 InputFilter=Decimal
@@ -153,14 +184,14 @@ ToolTipText="East is positive, west is negative. Press Enter to save, or click a
 Meter=String
 MeterStyle=UiText
 X=(238 * #SettingsScale#)
-Y=(319 * #SettingsScale#)
+Y=(365 * #SettingsScale#)
 Text="City"
 
 [CityName]
 Meter=String
 MeterStyle=UiText
 X=(345 * #SettingsScale#)
-Y=(319 * #SettingsScale#)
+Y=(365 * #SettingsScale#)
 FontSize=(10.5 * #SettingsScale#)
 FontColor=#UiDim#
 Text="#LocationName#"
@@ -171,7 +202,7 @@ ClipString=1
 [SearchCity]
 Meter=Shape
 X=(924 * #SettingsScale#)
-Y=(301 * #SettingsScale#)
+Y=(347 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(130 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!CommandMeasure MeasureLocationPopup "Run"]
@@ -182,7 +213,7 @@ ToolTipText="Open live city & ZIP code search window"
 Meter=String
 MeterStyle=UiText
 X=(989 * #SettingsScale#)
-Y=(319 * #SettingsScale#)
+Y=(365 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Search City"
 
@@ -205,20 +236,20 @@ FinishAction=[!Refresh][!Refresh "#ROOTCONFIG#\Clock"]
 Meter=String
 MeterStyle=UiText
 X=(238 * #SettingsScale#)
-Y=(365 * #SettingsScale#)
+Y=(411 * #SettingsScale#)
 Text="Weather icons"
 
 [SegIconsTrack]
 Meter=Shape
 X=(865 * #SettingsScale#)
-Y=(347 * #SettingsScale#)
+Y=(393 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(189 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 
 [SegIcons1]
 Meter=Shape
 X=(867 * #SettingsScale#)
-Y=(349 * #SettingsScale#)
+Y=(395 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(84 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables WeatherIcons "Weather" "#@#Clock\Settings\VariablesWeather.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Clock"]
@@ -229,14 +260,14 @@ ToolTipText="Izzern's own weather icons"
 Meter=String
 MeterStyle=UiText
 X=(909 * #SettingsScale#)
-Y=(365 * #SettingsScale#)
+Y=(411 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Classic"
 
 [SegIcons2]
 Meter=Shape
 X=(951 * #SettingsScale#)
-Y=(349 * #SettingsScale#)
+Y=(395 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(101 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables WeatherIcons "Meteocons" "#@#Clock\Settings\VariablesWeather.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Clock"]
@@ -247,7 +278,7 @@ ToolTipText="Meteocons by Bas Milius (MIT licence)"
 Meter=String
 MeterStyle=UiText
 X=(1001.5 * #SettingsScale#)
-Y=(365 * #SettingsScale#)
+Y=(411 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Meteocons"
 
@@ -257,13 +288,13 @@ Text="Meteocons"
 Meter=String
 MeterStyle=UiText
 X=(238 * #SettingsScale#)
-Y=(411 * #SettingsScale#)
+Y=(457 * #SettingsScale#)
 Text="Scale"
 
 [BoxScale]
 Meter=Shape
 X=(978 * #SettingsScale#)
-Y=(393 * #SettingsScale#)
+Y=(439 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!TextEdit:Focus InputScale]
@@ -272,7 +303,7 @@ LeftMouseUpAction=[!TextEdit:Focus InputScale]
 Meter=TextEdit
 MeterStyle=UiInput
 X=(1016 * #SettingsScale#)
-Y=(401 * #SettingsScale#)
+Y=(447 * #SettingsScale#)
 W=(56 * #SettingsScale#)
 InitialText=#Scale#
 InputFilter=Decimal

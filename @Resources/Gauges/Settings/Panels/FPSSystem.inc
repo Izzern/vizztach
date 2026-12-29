@@ -82,19 +82,72 @@ Measure=String
 String=#UiText#
 UpdateDivider=-1
 
+;--- Show on desktop: MeterSwitches.lua turns these on and off ---
+
+[LabelShow]
+Meter=String
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+Text="Show on desktop"
+
+[ShowFPSGauge]
+Meter=Shape
+X=(840 * #SettingsScale#)
+Y=(259 * #SettingsScale#)
+Shape=Rectangle 0,0,(86 * #SettingsScale#),(28 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape2=Rectangle 0,(3 * #SettingsScale#),(40 * #SettingsScale#),(22 * #SettingsScale#),(11 * #SettingsScale#) | Extend Track
+Shape3=Ellipse (11 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOff
+Shape4=Ellipse (29 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOn
+Track=Fill Color #UiTrack# | StrokeWidth 0
+KnobOff=Fill Color 255,255,255 | StrokeWidth 0
+KnobOn=Fill Color 0,0,0,0 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure MeterSwitches "Toggle('FPSGauge')"]
+ToolTipType=1
+ToolTipText="Turn the FPS gauge on or off. Off only hides it: it keeps its settings and its place. The gauge and the overlay take turns: turning one on turns the other off."
+
+[ShowFPSGaugeText]
+Meter=String
+MeterStyle=UiText
+X=(888 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+Text="Gauge"
+
+[ShowFPSOverlay]
+Meter=Shape
+X=(952 * #SettingsScale#)
+Y=(259 * #SettingsScale#)
+Shape=Rectangle 0,0,(102 * #SettingsScale#),(28 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape2=Rectangle 0,(3 * #SettingsScale#),(40 * #SettingsScale#),(22 * #SettingsScale#),(11 * #SettingsScale#) | Extend Track
+Shape3=Ellipse (11 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOff
+Shape4=Ellipse (29 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOn
+Track=Fill Color #UiTrack# | StrokeWidth 0
+KnobOff=Fill Color 255,255,255 | StrokeWidth 0
+KnobOn=Fill Color 0,0,0,0 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure MeterSwitches "Toggle('FPSOverlay')"]
+ToolTipType=1
+ToolTipText="Turn the FPS overlay on or off. Off only hides it: it keeps its settings and its place. The gauge and the overlay take turns: turning one on turns the other off."
+
+[ShowFPSOverlayText]
+Meter=String
+MeterStyle=UiText
+X=(1000 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+Text="Overlay"
+
 ;----------------------------- Scale -----------------------------
 
 [LabelScale]
 Meter=String
 MeterStyle=UiText
 X=(238 * #SettingsScale#)
-Y=(273 * #SettingsScale#)
+Y=(319 * #SettingsScale#)
 Text="Scale"
 
 [BoxScale]
 Meter=Shape
 X=(978 * #SettingsScale#)
-Y=(255 * #SettingsScale#)
+Y=(301 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!TextEdit:Focus InputScale]
@@ -103,7 +156,7 @@ LeftMouseUpAction=[!TextEdit:Focus InputScale]
 Meter=TextEdit
 MeterStyle=UiInput
 X=(1016 * #SettingsScale#)
-Y=(263 * #SettingsScale#)
+Y=(309 * #SettingsScale#)
 W=(56 * #SettingsScale#)
 InitialText=#ScaleFPS#
 InputFilter=Decimal

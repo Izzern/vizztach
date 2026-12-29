@@ -52,7 +52,8 @@ Y=(65 * #SettingsScale#)
 Shape=Rectangle (8 * #SettingsScale#),0,(198 * #SettingsScale#),(76 * #SettingsScale#),(20 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
 Shape2=Ellipse (56 * #SettingsScale#),(38 * #SettingsScale#),(29 * #SettingsScale#) | Fill Color #UiDisc# | StrokeWidth 0
 Shape3=Path TrackPath | Fill Color 0,0,0,0 | StrokeWidth (5.5 * #SettingsScale#) | Stroke Color #UiTrack# | StrokeStartCap Round | StrokeEndCap Round
-Shape4=Path ArcPath | Fill Color 0,0,0,0 | StrokeWidth (5.5 * #SettingsScale#) | Stroke Color 0,187,249 | StrokeStartCap Round | StrokeEndCap Round
+Shape4=Path ArcPath | Extend RingLook
+RingLook=#UiRingMonitor#
 TrackPath=(34.13 * #SettingsScale#),(50.12 * #SettingsScale#) | ArcTo (77.87 * #SettingsScale#),(50.12 * #SettingsScale#),(25 * #SettingsScale#),(25 * #SettingsScale#),0,0,1
 ArcPath=(34.13 * #SettingsScale#),(50.12 * #SettingsScale#) | ArcTo (34.35 * #SettingsScale#),(25.5 * #SettingsScale#),(25 * #SettingsScale#),(25 * #SettingsScale#),0,0,0
 LeftMouseUpAction=[!WriteKeyValue Variables Selection "Gauges\Settings\Panels\GaugesSystem" "#@#Settings\Selection.user.inc"][!Refresh]
@@ -82,7 +83,8 @@ Y=(149 * #SettingsScale#)
 Shape=Rectangle (8 * #SettingsScale#),0,(198 * #SettingsScale#),(76 * #SettingsScale#),(20 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
 Shape2=Ellipse (56 * #SettingsScale#),(38 * #SettingsScale#),(29 * #SettingsScale#) | Fill Color #UiDisc# | StrokeWidth 0
 Shape3=Path TrackPath | Fill Color 0,0,0,0 | StrokeWidth (5.5 * #SettingsScale#) | Stroke Color #UiTrack# | StrokeStartCap Round | StrokeEndCap Round
-Shape4=Path ArcPath | Fill Color 0,0,0,0 | StrokeWidth (5.5 * #SettingsScale#) | Stroke Color 245,135,200 | StrokeStartCap Round | StrokeEndCap Round
+Shape4=Path ArcPath | Extend RingLook
+RingLook=#UiRingFPS#
 TrackPath=(34.13 * #SettingsScale#),(50.12 * #SettingsScale#) | ArcTo (77.87 * #SettingsScale#),(50.12 * #SettingsScale#),(25 * #SettingsScale#),(25 * #SettingsScale#),0,0,1
 ArcPath=(34.13 * #SettingsScale#),(50.12 * #SettingsScale#) | ArcTo (34.35 * #SettingsScale#),(25.5 * #SettingsScale#),(25 * #SettingsScale#),(25 * #SettingsScale#),0,0,0
 LeftMouseUpAction=[!WriteKeyValue Variables Selection "Gauges\Settings\Panels\FPSSystem" "#@#Settings\Selection.user.inc"][!Refresh]
@@ -112,7 +114,8 @@ Y=(233 * #SettingsScale#)
 Shape=Rectangle (8 * #SettingsScale#),0,(198 * #SettingsScale#),(76 * #SettingsScale#),(20 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
 Shape2=Ellipse (56 * #SettingsScale#),(38 * #SettingsScale#),(29 * #SettingsScale#) | Fill Color #UiDisc# | StrokeWidth 0
 Shape3=Path TrackPath | Fill Color 0,0,0,0 | StrokeWidth (5.5 * #SettingsScale#) | Stroke Color #UiTrack# | StrokeStartCap Round | StrokeEndCap Round
-Shape4=Path ArcPath | Fill Color 0,0,0,0 | StrokeWidth (5.5 * #SettingsScale#) | Stroke Color 252,186,4 | StrokeStartCap Round | StrokeEndCap Round
+Shape4=Path ArcPath | Extend RingLook
+RingLook=#UiRingClock#
 TrackPath=(34.13 * #SettingsScale#),(50.12 * #SettingsScale#) | ArcTo (77.87 * #SettingsScale#),(50.12 * #SettingsScale#),(25 * #SettingsScale#),(25 * #SettingsScale#),0,0,1
 ArcPath=(34.13 * #SettingsScale#),(50.12 * #SettingsScale#) | ArcTo (34.35 * #SettingsScale#),(25.5 * #SettingsScale#),(25 * #SettingsScale#),(25 * #SettingsScale#),0,0,0
 LeftMouseUpAction=[!WriteKeyValue Variables Selection "Clock\Settings\Panels\ClockSystem" "#@#Settings\Selection.user.inc"][!Refresh]
@@ -142,7 +145,8 @@ Y=(317 * #SettingsScale#)
 Shape=Rectangle (8 * #SettingsScale#),0,(198 * #SettingsScale#),(76 * #SettingsScale#),(20 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
 Shape2=Ellipse (56 * #SettingsScale#),(38 * #SettingsScale#),(29 * #SettingsScale#) | Fill Color #UiDisc# | StrokeWidth 0
 Shape3=Path TrackPath | Fill Color 0,0,0,0 | StrokeWidth (5.5 * #SettingsScale#) | Stroke Color #UiTrack# | StrokeStartCap Round | StrokeEndCap Round
-Shape4=Path ArcPath | Fill Color 0,0,0,0 | StrokeWidth (5.5 * #SettingsScale#) | Stroke Color 177,133,240 | StrokeStartCap Round | StrokeEndCap Round
+Shape4=Path ArcPath | Extend RingLook
+RingLook=#UiRingVisualizer#
 TrackPath=(34.13 * #SettingsScale#),(50.12 * #SettingsScale#) | ArcTo (77.87 * #SettingsScale#),(50.12 * #SettingsScale#),(25 * #SettingsScale#),(25 * #SettingsScale#),0,0,1
 ArcPath=(34.13 * #SettingsScale#),(50.12 * #SettingsScale#) | ArcTo (34.35 * #SettingsScale#),(25.5 * #SettingsScale#),(25 * #SettingsScale#),(25 * #SettingsScale#),0,0,0
 LeftMouseUpAction=[!WriteKeyValue Variables Selection "Visualizer\Settings\Panels\VisualizerSystem" "#@#Settings\Selection.user.inc"][!Refresh]
@@ -172,7 +176,8 @@ Y=(401 * #SettingsScale#)
 Shape=Rectangle (8 * #SettingsScale#),0,(198 * #SettingsScale#),(76 * #SettingsScale#),(20 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
 Shape2=Ellipse (56 * #SettingsScale#),(38 * #SettingsScale#),(29 * #SettingsScale#) | Fill Color #UiDisc# | StrokeWidth 0
 Shape3=Path TrackPath | Fill Color 0,0,0,0 | StrokeWidth (5.5 * #SettingsScale#) | Stroke Color #UiTrack# | StrokeStartCap Round | StrokeEndCap Round
-Shape4=Path ArcPath | Fill Color 0,0,0,0 | StrokeWidth (5.5 * #SettingsScale#) | Stroke Color 0,229,198 | StrokeStartCap Round | StrokeEndCap Round
+Shape4=Path ArcPath | Extend RingLook
+RingLook=#UiRingSoundDeck#
 TrackPath=(34.13 * #SettingsScale#),(50.12 * #SettingsScale#) | ArcTo (77.87 * #SettingsScale#),(50.12 * #SettingsScale#),(25 * #SettingsScale#),(25 * #SettingsScale#),0,0,1
 ArcPath=(34.13 * #SettingsScale#),(50.12 * #SettingsScale#) | ArcTo (34.35 * #SettingsScale#),(25.5 * #SettingsScale#),(25 * #SettingsScale#),(25 * #SettingsScale#),0,0,0
 LeftMouseUpAction=[!WriteKeyValue Variables Selection "Sound Deck\Settings\Panels\SoundDeckSystem" "#@#Settings\Selection.user.inc"][!Refresh]
@@ -312,6 +317,49 @@ FontColor=255,255,255
 StringAlign=CENTERCENTER
 Text="Too tall? Reset size"
 Hidden=((720 * #SettingsScale#) < #SCREENAREAHEIGHT#)
+
+;----------------------- Which skins are on ----------------------
+
+; Skin: ring|switch|folder|number of the file in it|file
+[MeterSwitches]
+Measure=Script
+ScriptFile=#@#Scripts\MeterSwitches.lua
+Skin1=Monitor|CPU|CPU Usage|1|cpu usage.ini
+Skin2=Monitor|RAM|Memory Usage|1|ram usage.ini
+Skin3=Monitor|GPU|GPU Usage|1|gpu usage.ini
+Skin4=Monitor|VRAM|GPU Usage|2|VRAM Process.ini
+Skin5=Monitor|Disk|Disk Usage|1|disk usage.ini
+Skin6=Monitor|CPUTemp|CPU Temp|1|cpu temp.ini
+Skin7=Monitor|GPUTemp|GPU Temp|1|gpu temp.ini
+Skin8=Monitor|Network|Network Usage|1|Network usage.ini
+Skin9=Monitor|Battery|Battery|1|battery.ini
+Skin10=FPS|FPSGauge|FPS Counter|1|fps gauge.ini
+Skin11=FPS|FPSOverlay|FPS Counter|2|fps overlay.ini
+Skin12=Clock|Clock|Clock|1|Clock.ini
+Skin13=Visualizer|Visualizer|Visualizer|1|Visualizer.ini
+Skin14=SoundDeck|SoundDeck|Sound Deck|1|Sound Deck.ini
+
+[AllOffCard]
+Meter=Shape
+Group=AllOff
+Hidden=1
+X=(12 * #SettingsScale#)
+Y=(492 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(188 * #SettingsScale#),(150 * #SettingsScale#),(16 * #SettingsScale#) | Fill Color #UiCard# | StrokeWidth 1 | Stroke Color #UiAccent#
+
+[AllOffText]
+Meter=String
+MeterStyle=UiText
+Group=AllOff
+Hidden=1
+X=(24 * #SettingsScale#)
+Y=(504 * #SettingsScale#)
+W=(166 * #SettingsScale#)
+H=(130 * #SettingsScale#)
+ClipString=1
+StringAlign=LEFTTOP
+FontSize=(9.5 * #SettingsScale#)
+Text="Every meter is off. If you close this window, open it again from the Rainmeter icon by the clock: right-click it, then Skins, #ROOTCONFIG#, Settings."
 
 ;----------- Corner grip: drag it to resize the window -----------
 
@@ -602,6 +650,12 @@ ToolTipText="White on every page"
 
 ; The custom color shown. SettingsPage.lua fills it in.
 [Variables]
+UiRingMonitor=Fill Color 0,0,0,0 | StrokeWidth (5.5 * #SettingsScale#) | Stroke Color 0,187,249 | StrokeStartCap Round | StrokeEndCap Round
+UiRingFPS=Fill Color 0,0,0,0 | StrokeWidth (5.5 * #SettingsScale#) | Stroke Color 245,135,200 | StrokeStartCap Round | StrokeEndCap Round
+UiRingClock=Fill Color 0,0,0,0 | StrokeWidth (5.5 * #SettingsScale#) | Stroke Color 252,186,4 | StrokeStartCap Round | StrokeEndCap Round
+UiRingVisualizer=Fill Color 0,0,0,0 | StrokeWidth (5.5 * #SettingsScale#) | Stroke Color 177,133,240 | StrokeStartCap Round | StrokeEndCap Round
+UiRingSoundDeck=Fill Color 0,0,0,0 | StrokeWidth (5.5 * #SettingsScale#) | Stroke Color 0,229,198 | StrokeStartCap Round | StrokeEndCap Round
+UiRingOff=Fill Color 0,0,0,0 | StrokeWidth (5.5 * #SettingsScale#) | Stroke Color #UiTrack# | StrokeStartCap Round | StrokeEndCap Round
 UiTintR=0
 UiTintG=0
 UiTintB=0

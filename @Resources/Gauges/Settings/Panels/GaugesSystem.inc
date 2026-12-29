@@ -76,6 +76,213 @@ Shape=Rectangle 0,0,(816 * #SettingsScale#),(158 * #SettingsScale#),(20 * #Setti
 [PagePreview]
 @includePreview=#@#Settings\Rings\Preview-Monitor-#ActiveStyle#.inc
 
+;--- Show on desktop: MeterSwitches.lua turns these on and off ---
+
+[LabelShow]
+Meter=String
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+Text="Show on desktop"
+
+[ShowCPU]
+Meter=Shape
+X=(376 * #SettingsScale#)
+Y=(259 * #SettingsScale#)
+Shape=Rectangle 0,0,(117 * #SettingsScale#),(28 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape2=Rectangle 0,(3 * #SettingsScale#),(40 * #SettingsScale#),(22 * #SettingsScale#),(11 * #SettingsScale#) | Extend Track
+Shape3=Ellipse (11 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOff
+Shape4=Ellipse (29 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOn
+Track=Fill Color #UiTrack# | StrokeWidth 0
+KnobOff=Fill Color 255,255,255 | StrokeWidth 0
+KnobOn=Fill Color 0,0,0,0 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure MeterSwitches "Toggle('CPU')"]
+ToolTipType=1
+ToolTipText="Turn CPU usage on or off. Off only hides it: it keeps its settings and its place."
+
+[ShowCPUText]
+Meter=String
+MeterStyle=UiText
+X=(424 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+Text="CPU usage"
+
+[ShowRAM]
+Meter=Shape
+X=(514 * #SettingsScale#)
+Y=(259 * #SettingsScale#)
+Shape=Rectangle 0,0,(94 * #SettingsScale#),(28 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape2=Rectangle 0,(3 * #SettingsScale#),(40 * #SettingsScale#),(22 * #SettingsScale#),(11 * #SettingsScale#) | Extend Track
+Shape3=Ellipse (11 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOff
+Shape4=Ellipse (29 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOn
+Track=Fill Color #UiTrack# | StrokeWidth 0
+KnobOff=Fill Color 255,255,255 | StrokeWidth 0
+KnobOn=Fill Color 0,0,0,0 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure MeterSwitches "Toggle('RAM')"]
+ToolTipType=1
+ToolTipText="Turn memory on or off. Off only hides it: it keeps its settings and its place."
+
+[ShowRAMText]
+Meter=String
+MeterStyle=UiText
+X=(562 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+Text="Memory"
+
+[ShowGPU]
+Meter=Shape
+X=(652 * #SettingsScale#)
+Y=(259 * #SettingsScale#)
+Shape=Rectangle 0,0,(117 * #SettingsScale#),(28 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape2=Rectangle 0,(3 * #SettingsScale#),(40 * #SettingsScale#),(22 * #SettingsScale#),(11 * #SettingsScale#) | Extend Track
+Shape3=Ellipse (11 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOff
+Shape4=Ellipse (29 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOn
+Track=Fill Color #UiTrack# | StrokeWidth 0
+KnobOff=Fill Color 255,255,255 | StrokeWidth 0
+KnobOn=Fill Color 0,0,0,0 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure MeterSwitches "Toggle('GPU')"]
+ToolTipType=1
+ToolTipText="Turn GPU usage on or off. Off only hides it: it keeps its settings and its place. GPU usage and VRAM take turns: turning one on turns the other off."
+
+[ShowGPUText]
+Meter=String
+MeterStyle=UiText
+X=(700 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+Text="GPU usage"
+
+[ShowVRAM]
+Meter=Shape
+X=(790 * #SettingsScale#)
+Y=(259 * #SettingsScale#)
+Shape=Rectangle 0,0,(79 * #SettingsScale#),(28 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape2=Rectangle 0,(3 * #SettingsScale#),(40 * #SettingsScale#),(22 * #SettingsScale#),(11 * #SettingsScale#) | Extend Track
+Shape3=Ellipse (11 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOff
+Shape4=Ellipse (29 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOn
+Track=Fill Color #UiTrack# | StrokeWidth 0
+KnobOff=Fill Color 255,255,255 | StrokeWidth 0
+KnobOn=Fill Color 0,0,0,0 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure MeterSwitches "Toggle('VRAM')"]
+ToolTipType=1
+ToolTipText="Turn VRAM on or off. Off only hides it: it keeps its settings and its place. GPU usage and VRAM take turns: turning one on turns the other off."
+
+[ShowVRAMText]
+Meter=String
+MeterStyle=UiText
+X=(838 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+Text="VRAM"
+
+[ShowDisk]
+Meter=Shape
+X=(928 * #SettingsScale#)
+Y=(259 * #SettingsScale#)
+Shape=Rectangle 0,0,(79 * #SettingsScale#),(28 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape2=Rectangle 0,(3 * #SettingsScale#),(40 * #SettingsScale#),(22 * #SettingsScale#),(11 * #SettingsScale#) | Extend Track
+Shape3=Ellipse (11 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOff
+Shape4=Ellipse (29 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOn
+Track=Fill Color #UiTrack# | StrokeWidth 0
+KnobOff=Fill Color 255,255,255 | StrokeWidth 0
+KnobOn=Fill Color 0,0,0,0 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure MeterSwitches "Toggle('Disk')"]
+ToolTipType=1
+ToolTipText="Turn the disk gauge on or off. Off only hides it: it keeps its settings and its place."
+
+[ShowDiskText]
+Meter=String
+MeterStyle=UiText
+X=(976 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+Text="Disk"
+
+[ShowCPUTemp]
+Meter=Shape
+X=(376 * #SettingsScale#)
+Y=(301 * #SettingsScale#)
+Shape=Rectangle 0,0,(110 * #SettingsScale#),(28 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape2=Rectangle 0,(3 * #SettingsScale#),(40 * #SettingsScale#),(22 * #SettingsScale#),(11 * #SettingsScale#) | Extend Track
+Shape3=Ellipse (11 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOff
+Shape4=Ellipse (29 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOn
+Track=Fill Color #UiTrack# | StrokeWidth 0
+KnobOff=Fill Color 255,255,255 | StrokeWidth 0
+KnobOn=Fill Color 0,0,0,0 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure MeterSwitches "Toggle('CPUTemp')"]
+ToolTipType=1
+ToolTipText="Turn CPU temperature on or off. Off only hides it: it keeps its settings and its place."
+
+[ShowCPUTempText]
+Meter=String
+MeterStyle=UiText
+X=(424 * #SettingsScale#)
+Y=(315 * #SettingsScale#)
+Text="CPU temp"
+
+[ShowGPUTemp]
+Meter=Shape
+X=(514 * #SettingsScale#)
+Y=(301 * #SettingsScale#)
+Shape=Rectangle 0,0,(110 * #SettingsScale#),(28 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape2=Rectangle 0,(3 * #SettingsScale#),(40 * #SettingsScale#),(22 * #SettingsScale#),(11 * #SettingsScale#) | Extend Track
+Shape3=Ellipse (11 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOff
+Shape4=Ellipse (29 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOn
+Track=Fill Color #UiTrack# | StrokeWidth 0
+KnobOff=Fill Color 255,255,255 | StrokeWidth 0
+KnobOn=Fill Color 0,0,0,0 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure MeterSwitches "Toggle('GPUTemp')"]
+ToolTipType=1
+ToolTipText="Turn GPU temperature on or off. Off only hides it: it keeps its settings and its place."
+
+[ShowGPUTempText]
+Meter=String
+MeterStyle=UiText
+X=(562 * #SettingsScale#)
+Y=(315 * #SettingsScale#)
+Text="GPU temp"
+
+[ShowNetwork]
+Meter=Shape
+X=(652 * #SettingsScale#)
+Y=(301 * #SettingsScale#)
+Shape=Rectangle 0,0,(102 * #SettingsScale#),(28 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape2=Rectangle 0,(3 * #SettingsScale#),(40 * #SettingsScale#),(22 * #SettingsScale#),(11 * #SettingsScale#) | Extend Track
+Shape3=Ellipse (11 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOff
+Shape4=Ellipse (29 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOn
+Track=Fill Color #UiTrack# | StrokeWidth 0
+KnobOff=Fill Color 255,255,255 | StrokeWidth 0
+KnobOn=Fill Color 0,0,0,0 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure MeterSwitches "Toggle('Network')"]
+ToolTipType=1
+ToolTipText="Turn the network gauge on or off. Off only hides it: it keeps its settings and its place."
+
+[ShowNetworkText]
+Meter=String
+MeterStyle=UiText
+X=(700 * #SettingsScale#)
+Y=(315 * #SettingsScale#)
+Text="Network"
+
+[ShowBattery]
+Meter=Shape
+X=(790 * #SettingsScale#)
+Y=(301 * #SettingsScale#)
+Shape=Rectangle 0,0,(102 * #SettingsScale#),(28 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape2=Rectangle 0,(3 * #SettingsScale#),(40 * #SettingsScale#),(22 * #SettingsScale#),(11 * #SettingsScale#) | Extend Track
+Shape3=Ellipse (11 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOff
+Shape4=Ellipse (29 * #SettingsScale#),(14 * #SettingsScale#),(8 * #SettingsScale#) | Extend KnobOn
+Track=Fill Color #UiTrack# | StrokeWidth 0
+KnobOff=Fill Color 255,255,255 | StrokeWidth 0
+KnobOn=Fill Color 0,0,0,0 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure MeterSwitches "Toggle('Battery')"]
+ToolTipType=1
+ToolTipText="Turn the battery gauge on or off. Off only hides it: it keeps its settings and its place."
+
+[ShowBatteryText]
+Meter=String
+MeterStyle=UiText
+X=(838 * #SettingsScale#)
+Y=(315 * #SettingsScale#)
+Text="Battery"
+
 ; Auto text colors point here
 [MeasureColor]
 Measure=String
@@ -88,20 +295,20 @@ UpdateDivider=-1
 Meter=String
 MeterStyle=UiText
 X=(238 * #SettingsScale#)
-Y=(273 * #SettingsScale#)
+Y=(357 * #SettingsScale#)
 Text="Gauge style"
 
 [SegStyleTrack]
 Meter=Shape
 X=(881 * #SettingsScale#)
-Y=(255 * #SettingsScale#)
+Y=(339 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(173 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 
 [SegStyle1]
 Meter=Shape
 X=(883 * #SettingsScale#)
-Y=(257 * #SettingsScale#)
+Y=(341 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(68 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables ActiveStyle "Gauge" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeX "30" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeY "24" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorPerct "[*MeasureColor*]" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorTemp "[*MeasureColor*]" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"][!UpdateMeter *][!Redraw]
@@ -112,14 +319,14 @@ ToolTipText="Round gauges with a filling arc."
 Meter=String
 MeterStyle=UiText
 X=(917 * #SettingsScale#)
-Y=(273 * #SettingsScale#)
+Y=(357 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Gauge"
 
 [SegStyle2]
 Meter=Shape
 X=(951 * #SettingsScale#)
-Y=(257 * #SettingsScale#)
+Y=(341 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(101 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables ActiveStyle "Honeycomb" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeX "25" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeY "20" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorPerct "255,255,255,240" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorTemp "255,255,255,240" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"][!UpdateMeter *][!Redraw]
@@ -130,7 +337,7 @@ ToolTipText="Hexagon tiles that fill with color."
 Meter=String
 MeterStyle=UiText
 X=(1001.5 * #SettingsScale#)
-Y=(273 * #SettingsScale#)
+Y=(357 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Honeycomb"
 
@@ -140,20 +347,20 @@ Text="Honeycomb"
 Meter=String
 MeterStyle=UiText
 X=(238 * #SettingsScale#)
-Y=(319 * #SettingsScale#)
+Y=(399 * #SettingsScale#)
 Text="Data source"
 
 [SegSourceTrack]
 Meter=Shape
 X=(765 * #SettingsScale#)
-Y=(301 * #SettingsScale#)
+Y=(381 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(289 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 
 [SegSource1]
 Meter=Shape
 X=(767 * #SettingsScale#)
-Y=(303 * #SettingsScale#)
+Y=(383 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(92 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables DataSource "BuiltIn" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"]
@@ -165,14 +372,14 @@ ToolTipText="Rainmeter only. No extra apps.#CRLF#No GPU temperature, clock, powe
 Meter=String
 MeterStyle=UiText
 X=(813 * #SettingsScale#)
-Y=(319 * #SettingsScale#)
+Y=(399 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Built-in"
 
 [SegSource2]
 Meter=Shape
 X=(859 * #SettingsScale#)
-Y=(303 * #SettingsScale#)
+Y=(383 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(117 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables DataSource "Afterburner" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"]
@@ -184,14 +391,14 @@ ToolTipText="MSI Afterburner + RivaTuner (for FPS)#CRLF#and the 64-bit MSIAfterb
 Meter=String
 MeterStyle=UiText
 X=(917.5 * #SettingsScale#)
-Y=(319 * #SettingsScale#)
+Y=(399 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Afterburner"
 
 [SegSource3]
 Meter=Shape
 X=(976 * #SettingsScale#)
-Y=(303 * #SettingsScale#)
+Y=(383 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables DataSource "HWiNFO" "#@#Gauges\Settings\VariablesUser.user.inc"][!CommandMeasure HWiNFOScript "Run"]
@@ -203,7 +410,7 @@ ToolTipText="1. In HWiNFO's Sensors window, click Configure Sensors (the gear).#
 Meter=String
 MeterStyle=UiText
 X=(1014 * #SettingsScale#)
-Y=(319 * #SettingsScale#)
+Y=(399 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="HWiNFO"
 
@@ -219,7 +426,7 @@ Meter=String
 MeterStyle=UiText
 MeasureName=MeasureDataSourceNote
 X=(345 * #SettingsScale#)
-Y=(319 * #SettingsScale#)
+Y=(399 * #SettingsScale#)
 W=(425 * #SettingsScale#)
 H=(22 * #SettingsScale#)
 ClipString=1
@@ -234,13 +441,13 @@ DynamicVariables=1
 Meter=String
 MeterStyle=UiText
 X=(238 * #SettingsScale#)
-Y=(365 * #SettingsScale#)
+Y=(441 * #SettingsScale#)
 Text="Network adapter"
 
 [StepNetworkTrack]
 Meter=Shape
 X=(754 * #SettingsScale#)
-Y=(347 * #SettingsScale#)
+Y=(423 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(300 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 
@@ -248,7 +455,7 @@ Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 Meter=String
 MeterStyle=UiText
 X=(904 * #SettingsScale#)
-Y=(365 * #SettingsScale#)
+Y=(441 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="#NetAdapterNameSelection#"
 W=(210 * #SettingsScale#)
@@ -260,7 +467,7 @@ ToolTipText="#NetAdapterNameSelection#"
 [StepNetworkPrev]
 Meter=Shape
 X=(758 * #SettingsScale#)
-Y=(349 * #SettingsScale#)
+Y=(425 * #SettingsScale#)
 Shape=Ellipse (16 * #SettingsScale#),(16 * #SettingsScale#),(15 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Step('Network', -1)"]
 ToolTipType=1
@@ -271,14 +478,14 @@ Meter=Image
 ImageName=#UiImages#left.png
 ImageTint=#UiText#
 X=(766 * #SettingsScale#)
-Y=(357 * #SettingsScale#)
+Y=(433 * #SettingsScale#)
 W=(16 * #SettingsScale#)
 H=(16 * #SettingsScale#)
 
 [StepNetworkNext]
 Meter=Shape
 X=(1018 * #SettingsScale#)
-Y=(349 * #SettingsScale#)
+Y=(425 * #SettingsScale#)
 Shape=Ellipse (16 * #SettingsScale#),(16 * #SettingsScale#),(15 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Step('Network', 1)"]
 ToolTipType=1
@@ -289,7 +496,7 @@ Meter=Image
 ImageName=#UiImages#right.png
 ImageTint=#UiText#
 X=(1026 * #SettingsScale#)
-Y=(357 * #SettingsScale#)
+Y=(433 * #SettingsScale#)
 W=(16 * #SettingsScale#)
 H=(16 * #SettingsScale#)
 
@@ -299,14 +506,14 @@ H=(16 * #SettingsScale#)
 Meter=String
 MeterStyle=UiText
 X=(238 * #SettingsScale#)
-Y=(411 * #SettingsScale#)
+Y=(483 * #SettingsScale#)
 Text="Adapter speed"
 
 [UnitSpeed]
 Meter=String
 MeterStyle=UiText
 X=(968 * #SettingsScale#)
-Y=(411 * #SettingsScale#)
+Y=(483 * #SettingsScale#)
 FontSize=(10.5 * #SettingsScale#)
 FontColor=#UiDim#
 StringAlign=RIGHTCENTER
@@ -315,7 +522,7 @@ Text="Mbps"
 [BoxSpeed]
 Meter=Shape
 X=(978 * #SettingsScale#)
-Y=(393 * #SettingsScale#)
+Y=(465 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!TextEdit:Focus InputSpeed]
@@ -324,7 +531,7 @@ LeftMouseUpAction=[!TextEdit:Focus InputSpeed]
 Meter=TextEdit
 MeterStyle=UiInput
 X=(1016 * #SettingsScale#)
-Y=(401 * #SettingsScale#)
+Y=(473 * #SettingsScale#)
 W=(56 * #SettingsScale#)
 InitialText=#MaxAdapterSpeed#
 InputFilter=Decimal
@@ -339,13 +546,13 @@ ToolTipText="Your connection's top speed in Mbps. The Network gauge is full at t
 Meter=String
 MeterStyle=UiText
 X=(238 * #SettingsScale#)
-Y=(457 * #SettingsScale#)
+Y=(525 * #SettingsScale#)
 Text="GPU"
 
 [StepGPUTrack]
 Meter=Shape
 X=(754 * #SettingsScale#)
-Y=(439 * #SettingsScale#)
+Y=(507 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(300 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 
@@ -353,7 +560,7 @@ Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 Meter=String
 MeterStyle=UiText
 X=(904 * #SettingsScale#)
-Y=(457 * #SettingsScale#)
+Y=(525 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="#GPUSelection#"
 W=(210 * #SettingsScale#)
@@ -365,7 +572,7 @@ ToolTipText="#GPUSelection#"
 [StepGPUPrev]
 Meter=Shape
 X=(758 * #SettingsScale#)
-Y=(441 * #SettingsScale#)
+Y=(509 * #SettingsScale#)
 Shape=Ellipse (16 * #SettingsScale#),(16 * #SettingsScale#),(15 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Step('GPU', -1)"]
 ToolTipType=1
@@ -376,14 +583,14 @@ Meter=Image
 ImageName=#UiImages#left.png
 ImageTint=#UiText#
 X=(766 * #SettingsScale#)
-Y=(449 * #SettingsScale#)
+Y=(517 * #SettingsScale#)
 W=(16 * #SettingsScale#)
 H=(16 * #SettingsScale#)
 
 [StepGPUNext]
 Meter=Shape
 X=(1018 * #SettingsScale#)
-Y=(441 * #SettingsScale#)
+Y=(509 * #SettingsScale#)
 Shape=Ellipse (16 * #SettingsScale#),(16 * #SettingsScale#),(15 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure SettingsPage "Step('GPU', 1)"]
 ToolTipType=1
@@ -394,7 +601,7 @@ Meter=Image
 ImageName=#UiImages#right.png
 ImageTint=#UiText#
 X=(1026 * #SettingsScale#)
-Y=(449 * #SettingsScale#)
+Y=(517 * #SettingsScale#)
 W=(16 * #SettingsScale#)
 H=(16 * #SettingsScale#)
 
@@ -404,13 +611,13 @@ H=(16 * #SettingsScale#)
 Meter=String
 MeterStyle=UiText
 X=(238 * #SettingsScale#)
-Y=(503 * #SettingsScale#)
+Y=(567 * #SettingsScale#)
 Text="Disk drives"
 
 [BoxDrives]
 Meter=Shape
 X=(924 * #SettingsScale#)
-Y=(485 * #SettingsScale#)
+Y=(549 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(130 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!TextEdit:Focus InputDrives]
@@ -419,7 +626,7 @@ LeftMouseUpAction=[!TextEdit:Focus InputDrives]
 Meter=TextEdit
 MeterStyle=UiInput
 X=(989 * #SettingsScale#)
-Y=(493 * #SettingsScale#)
+Y=(557 * #SettingsScale#)
 W=(110 * #SettingsScale#)
 InitialText=#DiskDrives#
 MaxLength=12
@@ -437,13 +644,13 @@ ToolTipText="The drives the Disk gauge steps through, by letter: CDE for C:, D: 
 Meter=String
 MeterStyle=UiText
 X=(238 * #SettingsScale#)
-Y=(549 * #SettingsScale#)
+Y=(609 * #SettingsScale#)
 Text="Scale"
 
 [BoxScale]
 Meter=Shape
 X=(978 * #SettingsScale#)
-Y=(531 * #SettingsScale#)
+Y=(591 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!TextEdit:Focus InputScale]
@@ -452,7 +659,7 @@ LeftMouseUpAction=[!TextEdit:Focus InputScale]
 Meter=TextEdit
 MeterStyle=UiInput
 X=(1016 * #SettingsScale#)
-Y=(539 * #SettingsScale#)
+Y=(599 * #SettingsScale#)
 W=(56 * #SettingsScale#)
 InitialText=#ScaleGauge#
 InputFilter=Decimal
@@ -467,13 +674,13 @@ ToolTipText="Size of every gauge. 1 is normal, 0.5 is half, 2 is double. Press E
 Meter=String
 MeterStyle=UiText
 X=(238 * #SettingsScale#)
-Y=(595 * #SettingsScale#)
+Y=(651 * #SettingsScale#)
 Text="Missing a device?"
 
 [ScriptButton]
 Meter=Shape
 X=(904 * #SettingsScale#)
-Y=(577 * #SettingsScale#)
+Y=(633 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(150 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!CommandMeasure HardwareScript "Run"][!EnableMeasure "MeasureCountdown"][!ShowMeterGroup LoadingAnimation][!Redraw]
@@ -484,7 +691,7 @@ ToolTipText="Finds your CPU, GPU, RAM and network adapters again.#CRLF#Use it if
 Meter=String
 MeterStyle=UiText
 X=(979 * #SettingsScale#)
-Y=(595 * #SettingsScale#)
+Y=(651 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Set Variables"
 
