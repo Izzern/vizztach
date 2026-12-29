@@ -11,7 +11,9 @@ All notable changes to this skin suite. The format follows
   under Window at the bottom left). Every setting is still there and is saved in
   the same place, so your own settings carry over.
 - A **live preview** at the top of every page shows your colors, fonts and
-  layout.
+  layout, drawn to the same measurements as the real skins.
+- **Auto or One color** for the percent and temperature text is a switch on
+  Settings > Monitor > Style.
 - **Colors** are round swatches with one editor beside them: Red, Green and Blue
   sliders you can drag or scroll, 12 ready-made colors, or type R,G,B.
 - Most drop-down lists are now buttons you can see at once.
@@ -19,6 +21,7 @@ All notable changes to this skin suite. The format follows
 
 ### Fixed
 - Settings > FPS > Style shows the Gear color you saved. It always showed gray.
+- The Visualizer's **bar width** setting works. It always drew 12 pixels wide.
 
 ## [2.0.3] - 2026-12-24
 

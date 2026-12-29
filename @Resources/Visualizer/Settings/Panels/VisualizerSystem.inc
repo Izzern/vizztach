@@ -367,11 +367,6 @@ Measure=Script
 ScriptFile=#@#Scripts\SettingsPage.lua
 UpdateDivider=-1
 Choice1=Style|Selection|Spectrum|Spectrogram|Wave|Peaks
-Show1=PvBackColor|BGType|Color
-Show2=PvBackImage|BGType|Image
-Show3=PvPicture|FillType|Picture
-Show4=PvBars|FillType|!Picture
-Show5=PvReflection|Reflection|1
 
 ;------------------------ Restore defaults -----------------------
 

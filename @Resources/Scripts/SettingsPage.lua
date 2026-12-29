@@ -7,8 +7,10 @@
 --       measure runs list 1 for the lowest value, 2 for the next, and so on
 --   Show1=group|variable|value                    shows a group of meters for
 --       that value only, or for every other value when it is written !value
+--   Auto1=control|variable                        an Auto / One color switch
 --   AutoText1=meter|variable|level variable       preview text that follows a
---       level color while its setting is on Auto
+--       level color while its setting is on Auto (with |variable|value after
+--       it: only while that variable has that value)
 --   Color1=variable|name|refresh list|file|auto   one swatch
 --   RefreshX=skin|skin...                         the skins a color belongs to
 --   PickName=variable                             remembers the picked swatch
@@ -126,9 +128,25 @@ local function IsAuto(name) return Var(name):match('^%s*%[MeasureColor%]%s*$') ~
 
 local function AutoTexts()
   for _, a in ipairs(Options('AutoText')) do
-    if IsAuto(a[2]) then Bang('!SetOption', a[1], 'FontColor', '#' .. a[3] .. '#')
-    else Bang('!SetOption', a[1], 'FontColor', '#' .. a[2] .. '#') end
-    Bang('!UpdateMeter', a[1])
+    if not a[4] or Var(a[4]) == a[5] then
+      Bang('!SetOption', a[1], 'FontColor', '#' .. a[IsAuto(a[2]) and 3 or 2] .. '#')
+      Bang('!UpdateMeter', a[1])
+    end
+  end
+end
+
+-- The Auto / One color switches
+local function MarkAutos()
+  for _, a in ipairs(Options('Auto')) do
+    local picked = IsAuto(a[2]) and 1 or 2
+    for i = 1, 2 do
+      local meter = 'Seg' .. a[1] .. i
+      Bang('!SetOption', meter, 'Look', Expand(i == picked and 'Fill Color #UiAccent# | StrokeWidth 0'
+        or 'Fill Color 0,0,0,1 | StrokeWidth 0'))
+      Bang('!SetOption', meter .. 'Text', 'FontColor', Expand(i == picked and '#UiOnAccent#' or '#UiText#'))
+      Bang('!UpdateMeter', meter)
+      Bang('!UpdateMeter', meter .. 'Text')
+    end
   end
 end
 
@@ -227,6 +245,7 @@ local function Try()
   DrawSwatch(pick)
   DrawEditor()
   AutoTexts()
+  MarkAutos()
   Bang('!UpdateMeter', '*')
   Bang('!Redraw')
 end
@@ -260,9 +279,32 @@ function Typed(text)
   Commit(r .. ',' .. g .. ',' .. b .. (rest ~= '' and rest or tail), true)
 end
 
+-- Remembers the one color a setting had, for when Auto is switched off again.
+local function KeepOne()
+  local value = Var(pick.name)
+  if pick.auto == 'level' and Parse(value) then
+    Save('Settings\\Selection.user.inc', 'UiOne' .. pick.name, value)
+  end
+end
+
 function Auto()
   local kind = pick and AUTO[pick.auto]
-  if kind then Commit(kind.value, true) end
+  if not kind then return end
+  KeepOne()
+  Commit(kind.value, true)
+end
+
+-- The Auto / One color switch: mode is 'auto' or 'one'. One color goes back to
+-- the last one used, or white, and picks its swatch so it can be changed.
+function TextColor(name, mode)
+  if not colors[name] then return end
+  Select(name)
+  if mode == 'auto' then
+    if not IsAuto(name) then Auto() end
+  elseif IsAuto(name) then
+    local last = Var('UiOne' .. name)
+    Commit(Parse(last) and last or '255,255,255', true)
+  end
 end
 
 local function SetFromMouse(x)
@@ -317,6 +359,7 @@ function Update()
   MarkChoices()
   ShowGroups()
   AutoTexts()
+  MarkAutos()
   for _, c in ipairs(Options('Color')) do
     local color = { name = c[1], label = c[2], refresh = c[3], file = c[4], auto = c[5] or '' }
     colors[color.name] = color

@@ -1,11 +1,8 @@
 ;=================================================================
 ;---------------- Settings preview: Clock, Analog ----------------
 ;=================================================================
-; Live, in your colors. A copy of Clock\Styles\Analog.inc, without its buttons.
-
-[Variables]
-PvIconWeather=32
-PvIconMeteocons=clear-day
+; Live, in your colors: a copy of Clock\Styles\Analog.inc, without its buttons.
+; If you change how the real skins look, change this too.
 
 [MeasureAmPm]
 Measure=Time

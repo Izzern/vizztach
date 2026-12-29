@@ -1,7 +1,9 @@
 ;=================================================================
 ;------------- Settings preview: FPS, Honeycomb style ------------
 ;=================================================================
-; Example readings, one for each level, then the overlay.
+; The real FPS gauge with example readings, one for each level, then the
+; overlay (FPS Counter).
+; If you change how the real skins look, change this too.
 
 [PvG1Back]
 Meter=Image
@@ -27,7 +29,7 @@ Meter=String
 X=((268 + (#TextFPSX# - 5) * 1.8) * #SettingsScale#)
 Y=((101 + (#TextFPSY# - 1) * 1.8) * #SettingsScale#)
 FontFace=#FontFaceFPS#
-FontSize=(25.2 * #SettingsScale#)
+FontSize=(28.8 * #SettingsScale#)
 FontColor=#FontColorPerct#
 FontEffectColor=#BorderColorFPS#
 StringAlign=CENTERCENTER
@@ -61,7 +63,7 @@ Meter=String
 X=((390 + (#TextFPSX# - 5) * 1.8) * #SettingsScale#)
 Y=((101 + (#TextFPSY# - 1) * 1.8) * #SettingsScale#)
 FontFace=#FontFaceFPS#
-FontSize=(25.2 * #SettingsScale#)
+FontSize=(28.8 * #SettingsScale#)
 FontColor=#FontColorPerct#
 FontEffectColor=#BorderColorFPS#
 StringAlign=CENTERCENTER
@@ -95,7 +97,7 @@ Meter=String
 X=((512 + (#TextFPSX# - 5) * 1.8) * #SettingsScale#)
 Y=((101 + (#TextFPSY# - 1) * 1.8) * #SettingsScale#)
 FontFace=#FontFaceFPS#
-FontSize=(25.2 * #SettingsScale#)
+FontSize=(28.8 * #SettingsScale#)
 FontColor=#FontColorPerct#
 FontEffectColor=#BorderColorFPS#
 StringAlign=CENTERCENTER
@@ -129,7 +131,7 @@ Meter=String
 X=((634 + (#TextFPSX# - 5) * 1.8) * #SettingsScale#)
 Y=((101 + (#TextFPSY# - 1) * 1.8) * #SettingsScale#)
 FontFace=#FontFaceFPS#
-FontSize=(25.2 * #SettingsScale#)
+FontSize=(28.8 * #SettingsScale#)
 FontColor=#FontColorPerct#
 FontEffectColor=#BorderColorFPS#
 StringAlign=CENTERCENTER
@@ -139,11 +141,16 @@ AntiAlias=1
 Text="144"
 DynamicVariables=1
 
+[Variables]
+PvOvU=(Min(1.8, Min(230 / Max(#OverlayW#,1), 140 / Max(#OverlayH#,1))) * #SettingsScale#)
+PvOvX=((900 * #SettingsScale#) - #OverlayW# / 2 * #PvOvU#)
+PvOvY=((155 * #SettingsScale#) - #OverlayH# / 2 * #PvOvU#)
+
 [PvOverlay]
 Meter=Shape
-X=((895 * #SettingsScale#) - (Min(#OverlayW#,140) * 1.6 * #SettingsScale#) / 2)
-Y=((155 * #SettingsScale#) - (Min(#OverlayH#,80) * 1.6 * #SettingsScale#) / 2)
-Shape=Rectangle 0,0,(Min(#OverlayW#,140) * 1.6 * #SettingsScale#),(Min(#OverlayH#,80) * 1.6 * #SettingsScale#),(6.4 * #SettingsScale#) | Fill Color #BGColorFPS# | StrokeWidth 0
+X=#PvOvX#
+Y=#PvOvY#
+Shape=Rectangle 0,0,(#OverlayW# * #PvOvU#),(#OverlayH# * #PvOvU#),(4 * #PvOvU#) | Fill Color #BGColorFPS#,3 | StrokeWidth 0
 DynamicVariables=1
 
 [PvOverlayGear]
@@ -151,17 +158,17 @@ Meter=Image
 ImageName=#@#Gauges\Images\gears.png
 Grayscale=1
 ImageTint=#GearTint#
-H=(32 * #SettingsScale#)
-X=((895 * #SettingsScale#) + (Min(#OverlayW#,140) * 1.6 * #SettingsScale#) / 2 - (27 * #SettingsScale#))
-Y=(139 * #SettingsScale#)
+H=(20 * #PvOvU#)
+X=(#PvOvX# + (#OverlayW# - 17) * #PvOvU#)
+Y=(#PvOvY# + (#OverlayH# - 20) / 2 * #PvOvU#)
 DynamicVariables=1
 
 [PvOverlayText]
 Meter=String
-X=((895 * #SettingsScale#) - (13.6 * #SettingsScale#))
-Y=(155 * #SettingsScale#)
+X=(#PvOvX# + (#OverlayW# - 17) / 2 * #PvOvU#)
+Y=(#PvOvY# + #OverlayH# / 2 * #PvOvU#)
 FontFace=#FontFaceFPS#
-FontSize=(30 * #SettingsScale#)
+FontSize=(22 * #PvOvU#)
 FontColor=#PercentLevel4FPS#
 FontEffectColor=#BorderColorFPS#
 StringAlign=CENTERCENTER

@@ -1,11 +1,8 @@
 ;=================================================================
 ;------------ Settings preview: Clock, CompactForecast -----------
 ;=================================================================
-; Live, in your colors. A copy of Clock\Styles\CompactForecast.inc, without its buttons.
-
-[Variables]
-PvIconWeather=32
-PvIconMeteocons=clear-day
+; Live, in your colors: a copy of Clock\Styles\CompactForecast.inc, without its buttons.
+; If you change how the real skins look, change this too.
 
 [MeasureAmPm]
 Measure=Time
@@ -81,11 +78,11 @@ Shape=Rectangle 0,0,(235 * 1.9 * #SettingsScale#),(60 * 1.9 * #SettingsScale#),(
 
 [CompactForecastPrevIcon] ;Today's weather sits behind the time
 Meter=Image
-ImageName=#@#Clock\Icon\#WeatherIcons#\[#PvIcon[#WeatherIcons]].png
+ImageName=#@#Clock\Icon\#WxIcon#.png
 ImageAlpha=100
 DynamicVariables=1
-X=((421 * #SettingsScale#) + (89.5 * 1.9 * #SettingsScale#))
-Y=((97 * #SettingsScale#) + (1 * 1.9 * #SettingsScale#))
+X=((421 * #SettingsScale#) + (87.5 * 1.9 * #SettingsScale#))
+Y=((97 * #SettingsScale#) + (-1 * 1.9 * #SettingsScale#))
 W=(60 * 1.9 * #SettingsScale#)
 H=(60 * 1.9 * #SettingsScale#)
 

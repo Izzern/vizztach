@@ -1,86 +1,174 @@
 ;=================================================================
 ;------------------ Settings preview: Sound Deck -----------------
 ;=================================================================
-; Example apps, in your colors, font and background.
+; The real Sound Deck (Sound Deck.ini) with two example apps. The skin shows each
+; app's own icon; the note is the one it uses when an app has none.
+; If you change how the real skins look, change this too.
+
+; PvU is one Sound Deck pixel.
+[Variables]
+PvU=(Min(0.943, 790 / Max(94 + #SliderLength#,1)) * #SettingsScale#)
+PvX=((646 * #SettingsScale#) - (94 + #SliderLength#) / 2 * #PvU#)
+PvY=((155 * #SettingsScale#) - 78.5 * #PvU#)
 
 [PvDeck]
 Meter=Shape
-X=(456 * #SettingsScale#)
-Y=(88 * #SettingsScale#)
-Shape=Rectangle 0,0,(380 * #SettingsScale#),(134 * #SettingsScale#),(14 * #SettingsScale#) | Fill Color #BGBase#,(#BGAlpha# * 2.55) | StrokeWidth 0
-Shape2=Rectangle (110 * #SettingsScale#),(20 * #SettingsScale#),(200 * #SettingsScale#),(8 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color #TrackColor# | StrokeWidth 0
-Shape3=Rectangle (110 * #SettingsScale#),(20 * #SettingsScale#),(128 * #SettingsScale#),(8 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color #AccentColor# | StrokeWidth 0
-Shape4=Ellipse (238 * #SettingsScale#),(24 * #SettingsScale#),(9 * #SettingsScale#) | Fill Color #AccentColor# | StrokeWidth 0
-Shape5=Rectangle (110 * #SettingsScale#),(36 * #SettingsScale#),(89.6 * #SettingsScale#),(3 * #SettingsScale#),(1.5 * #SettingsScale#) | Fill Color #LevelColor# | StrokeWidth 0
-Shape6=Rectangle (110 * #SettingsScale#),(63 * #SettingsScale#),(200 * #SettingsScale#),(8 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color #TrackColor# | StrokeWidth 0
-Shape7=Rectangle (110 * #SettingsScale#),(63 * #SettingsScale#),(96 * #SettingsScale#),(8 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color #AccentColor# | StrokeWidth 0
-Shape8=Ellipse (206 * #SettingsScale#),(67 * #SettingsScale#),(9 * #SettingsScale#) | Fill Color #AccentColor# | StrokeWidth 0
-Shape9=Rectangle (110 * #SettingsScale#),(79 * #SettingsScale#),(67.2 * #SettingsScale#),(3 * #SettingsScale#),(1.5 * #SettingsScale#) | Fill Color #LevelColor# | StrokeWidth 0
-Shape10=Rectangle (110 * #SettingsScale#),(106 * #SettingsScale#),(200 * #SettingsScale#),(8 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color #TrackColor# | StrokeWidth 0
-Shape11=Rectangle (110 * #SettingsScale#),(106 * #SettingsScale#),(160 * #SettingsScale#),(8 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color #AccentColor# | StrokeWidth 0
-Shape12=Ellipse (270 * #SettingsScale#),(110 * #SettingsScale#),(9 * #SettingsScale#) | Fill Color #AccentColor# | StrokeWidth 0
-Shape13=Rectangle (110 * #SettingsScale#),(122 * #SettingsScale#),(112 * #SettingsScale#),(3 * #SettingsScale#),(1.5 * #SettingsScale#) | Fill Color #LevelColor# | StrokeWidth 0
+X=#PvX#
+Y=#PvY#
+Shape=Rectangle 0,0,((94 + #SliderLength#) * #PvU#),(157 * #PvU#),(10 * #PvU#) | Fill Color #BGBase#,(#BGAlpha# * 2.55) | StrokeWidth 0
 DynamicVariables=1
 
-[PvDeckName1]
+[PvDeckGear]
+Meter=Image
+ImageName=#@#Settings\Images\Gears.png
+GrayScale=1
+ImageTint=#TextColor#,170
+PreserveAspectRatio=1
+X=(#PvX# + (10) * #PvU#)
+Y=(#PvY# + 16 * #PvU#)
+W=(14 * #PvU#)
+H=(14 * #PvU#)
+DynamicVariables=1
+
+[PvDeckDevice]
 Meter=String
-MeterStyle=UiText
-X=(474 * #SettingsScale#)
-Y=(112 * #SettingsScale#)
-FontColor=#TextColor#
-Text="Master"
+X=(#PvX# + (30) * #PvU#)
+Y=(#PvY# + 23 * #PvU#)
+W=(#SliderLength# * #PvU#)
+ClipString=1
 FontFace=#SDFont#
+FontSize=(8 * #PvU#)
+FontColor=#TextColor#,170
+StringAlign=LEFTCENTER
+StringCase=Upper
+AntiAlias=1
+Text=SPEAKERS
 DynamicVariables=1
 
-[PvDeckValue1]
+[PvDeckDeviceIcon]
+Meter=Image
+ImageName=#@#Sound Deck\Icons\speakers.png
+ImageTint=#TextColor#
+PreserveAspectRatio=1
+X=(#PvX# + (48 + #SliderLength#) * #PvU#)
+Y=(#PvY# + 14 * #PvU#)
+W=(18 * #PvU#)
+H=(18 * #PvU#)
+DynamicVariables=1
+
+[PvDeckDeviceArrow]
+Meter=Image
+ImageName=#@#Sound Deck\Icons\chevron.png
+ImageTint=#TextColor#
+PreserveAspectRatio=1
+X=(#PvX# + (70 + #SliderLength#) * #PvU#)
+Y=(#PvY# + 17 * #PvU#)
+W=(12 * #PvU#)
+H=(12 * #PvU#)
+DynamicVariables=1
+
+[PvDeckMasterIcon]
+Meter=Image
+ImageName=#@#Sound Deck\Icons\volume.png
+ImageTint=#TextColor#
+PreserveAspectRatio=1
+X=(#PvX# + (10) * #PvU#)
+Y=(#PvY# + 43 * #PvU#)
+W=(20 * #PvU#)
+H=(20 * #PvU#)
+DynamicVariables=1
+
+[PvDeckMasterSlider]
+Meter=Shape
+X=(#PvX# + (38) * #PvU#)
+Y=(#PvY# + 36 * #PvU#)
+Shape=Rectangle 0,(14 * #PvU#),(#SliderLength# * #PvU#),(6 * #PvU#),(3 * #PvU#) | Fill Color #TrackColor# | StrokeWidth 0
+Shape2=Rectangle 0,(14 * #PvU#),((7 + 0.64 * (#SliderLength# - 14)) * #PvU#),(6 * #PvU#),(3 * #PvU#) | Fill Color #AccentColor# | StrokeWidth 0
+Shape3=Rectangle 0,(23 * #PvU#),(0.52 * #SliderLength# * #PvU#),(2 * #PvU#),(1 * #PvU#) | Fill Color #LevelColor# | StrokeWidth 0
+Shape4=Ellipse ((7 + 0.64 * (#SliderLength# - 14)) * #PvU#),(17 * #PvU#),(7 * #PvU#) | Fill Color #AccentColor# | StrokeWidth (1 * #PvU#) | Stroke Color 0,0,0,120
+DynamicVariables=1
+
+[PvDeckMasterValue]
 Meter=String
-MeterStyle=UiText
-X=(820 * #SettingsScale#)
-Y=(112 * #SettingsScale#)
+X=(#PvX# + (84 + #SliderLength#) * #PvU#)
+Y=(#PvY# + 53 * #PvU#)
+FontFace=#SDFont#
+FontSize=(10 * #PvU#)
 FontColor=#TextColor#
 StringAlign=RIGHTCENTER
-Text="64"
-FontFace=#SDFont#
+AntiAlias=1
+Text=64
 DynamicVariables=1
 
-[PvDeckName2]
-Meter=String
-MeterStyle=UiText
-X=(474 * #SettingsScale#)
-Y=(155 * #SettingsScale#)
-FontColor=#TextColor#
-Text="Browser"
-FontFace=#SDFont#
+[PvDeckApp1Icon]
+Meter=Image
+ImageName=#@#Sound Deck\Icons\app.png
+ImageTint=#TextColor#
+PreserveAspectRatio=1
+X=(#PvX# + (10) * #PvU#)
+Y=(#PvY# + 86 * #PvU#)
+W=(20 * #PvU#)
+H=(20 * #PvU#)
 DynamicVariables=1
 
-[PvDeckValue2]
-Meter=String
-MeterStyle=UiText
-X=(820 * #SettingsScale#)
-Y=(155 * #SettingsScale#)
-FontColor=#TextColor#
-StringAlign=RIGHTCENTER
-Text="48"
-FontFace=#SDFont#
+[PvDeckApp1Slider]
+Meter=Shape
+X=(#PvX# + (38) * #PvU#)
+Y=(#PvY# + 79 * #PvU#)
+Shape=Rectangle 0,(14 * #PvU#),(#SliderLength# * #PvU#),(6 * #PvU#),(3 * #PvU#) | Fill Color #TrackColor# | StrokeWidth 0
+Shape2=Rectangle 0,(14 * #PvU#),((7 + 0.48 * (#SliderLength# - 14)) * #PvU#),(6 * #PvU#),(3 * #PvU#) | Fill Color #AccentColor# | StrokeWidth 0
+Shape3=Rectangle 0,(23 * #PvU#),(0.33 * #SliderLength# * #PvU#),(2 * #PvU#),(1 * #PvU#) | Fill Color #LevelColor# | StrokeWidth 0
+Shape4=Ellipse ((7 + 0.48 * (#SliderLength# - 14)) * #PvU#),(17 * #PvU#),(7 * #PvU#) | Fill Color #AccentColor# | StrokeWidth (1 * #PvU#) | Stroke Color 0,0,0,120
 DynamicVariables=1
 
-[PvDeckName3]
+[PvDeckApp1Value]
 Meter=String
-MeterStyle=UiText
-X=(474 * #SettingsScale#)
-Y=(198 * #SettingsScale#)
-FontColor=#TextColor#
-Text="Game"
+X=(#PvX# + (84 + #SliderLength#) * #PvU#)
+Y=(#PvY# + 96 * #PvU#)
 FontFace=#SDFont#
-DynamicVariables=1
-
-[PvDeckValue3]
-Meter=String
-MeterStyle=UiText
-X=(820 * #SettingsScale#)
-Y=(198 * #SettingsScale#)
+FontSize=(10 * #PvU#)
 FontColor=#TextColor#
 StringAlign=RIGHTCENTER
-Text="80"
+AntiAlias=1
+Text=48
+DynamicVariables=1
+
+[PvDeckApp2Icon]
+Meter=Image
+ImageName=#@#Sound Deck\Icons\app.png
+ImageTint=#TextColor#
+PreserveAspectRatio=1
+X=(#PvX# + (10) * #PvU#)
+Y=(#PvY# + 120 * #PvU#)
+W=(20 * #PvU#)
+H=(20 * #PvU#)
+DynamicVariables=1
+
+[PvDeckApp2Slider]
+Meter=Shape
+X=(#PvX# + (38) * #PvU#)
+Y=(#PvY# + 113 * #PvU#)
+Shape=Rectangle 0,(14 * #PvU#),(#SliderLength# * #PvU#),(6 * #PvU#),(3 * #PvU#) | Fill Color #TrackColor# | StrokeWidth 0
+Shape2=Rectangle 0,(14 * #PvU#),((7 + 0.8 * (#SliderLength# - 14)) * #PvU#),(6 * #PvU#),(3 * #PvU#) | Fill Color #AccentColor# | StrokeWidth 0
+Shape3=Rectangle 0,(23 * #PvU#),(0.7 * #SliderLength# * #PvU#),(2 * #PvU#),(1 * #PvU#) | Fill Color #LevelColor# | StrokeWidth 0
+Shape4=Ellipse ((7 + 0.8 * (#SliderLength# - 14)) * #PvU#),(17 * #PvU#),(7 * #PvU#) | Fill Color #AccentColor# | StrokeWidth (1 * #PvU#) | Stroke Color 0,0,0,120
+DynamicVariables=1
+
+[PvDeckApp2Value]
+Meter=String
+X=(#PvX# + (84 + #SliderLength#) * #PvU#)
+Y=(#PvY# + 130 * #PvU#)
 FontFace=#SDFont#
+FontSize=(10 * #PvU#)
+FontColor=#TextColor#
+StringAlign=RIGHTCENTER
+AntiAlias=1
+Text=80
+DynamicVariables=1
+
+[PvDeckDivider]
+Meter=Shape
+X=(#PvX# + (10) * #PvU#)
+Y=(#PvY# + 74 * #PvU#)
+Shape=Rectangle 0,0,((74 + #SliderLength#) * #PvU#),(1 * #PvU#) | Fill Color #DividerColor# | StrokeWidth 0
 DynamicVariables=1

@@ -584,7 +584,9 @@ AutoText1=PvPercent1|FontColorPerct|PercentLevel1
 AutoText2=PvPercent2|FontColorPerct|PercentLevel2
 AutoText3=PvPercent3|FontColorPerct|PercentLevel3
 AutoText4=PvPercent4|FontColorPerct|PercentLevel4
-AutoText5=PvTemp|FontColorTemp|TempLevel2
+AutoText5=PvPercent5|FontColorPerct|PercentLevel1
+AutoText6=PvTemp|FontColorTemp|TempLevel2
+AutoText7=PvNetPing|FontColorPing|TempLevel1|ActiveStyle|Honeycomb
 
 ;------------------------ Restore defaults -----------------------
 

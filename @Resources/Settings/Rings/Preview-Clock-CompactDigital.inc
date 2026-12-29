@@ -1,11 +1,8 @@
 ;=================================================================
 ;------------ Settings preview: Clock, CompactDigital ------------
 ;=================================================================
-; Live, in your colors. A copy of Clock\Styles\CompactDigital.inc, without its buttons.
-
-[Variables]
-PvIconWeather=32
-PvIconMeteocons=clear-day
+; Live, in your colors: a copy of Clock\Styles\CompactDigital.inc, without its buttons.
+; If you change how the real skins look, change this too.
 
 [MeasureAmPm]
 Measure=Time
@@ -152,4 +149,14 @@ Y=(((97 + #ClockTextY# * 1.9) * #SettingsScale#) + (([#FontDateY[#FontKeyCompact
 Text="%1"
 UpdateDivider=60
 FontFace=[#FontTextFace[#FontKeyCompactDigital]]
+DynamicVariables=1
+
+[CompactDigitalPrevGear]
+Meter=Image
+ImageName=#@#Clock\Icon\Gears.png
+GrayScale=1
+ImageTint=#AnalogSecondaryColor#
+X=((421 * #SettingsScale#) + (220 * 1.9 * #SettingsScale#))
+Y=((97 * #SettingsScale#) + (44 * 1.9 * #SettingsScale#))
+W=(14 * 1.9 * #SettingsScale#)
 DynamicVariables=1

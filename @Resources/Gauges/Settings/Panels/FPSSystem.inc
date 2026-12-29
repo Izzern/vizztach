@@ -119,10 +119,10 @@ ToolTipText="Size of the FPS overlay. 1 is normal, 0.5 is half, 2 is double. Pre
 Measure=Script
 ScriptFile=#@#Scripts\SettingsPage.lua
 UpdateDivider=-1
-AutoText1=PvFPS1|FontColorPerct|PercentLevel1FPS
-AutoText2=PvFPS2|FontColorPerct|PercentLevel2FPS
-AutoText3=PvFPS3|FontColorPerct|PercentLevel3FPS
-AutoText4=PvFPS4|FontColorPerct|PercentLevel4FPS
+AutoText1=PvFPS1|FontColorPerct|PercentLevel1FPS|ActiveStyle|Honeycomb
+AutoText2=PvFPS2|FontColorPerct|PercentLevel2FPS|ActiveStyle|Honeycomb
+AutoText3=PvFPS3|FontColorPerct|PercentLevel3FPS|ActiveStyle|Honeycomb
+AutoText4=PvFPS4|FontColorPerct|PercentLevel4FPS|ActiveStyle|Honeycomb
 
 ;------------------------ Restore defaults -----------------------
 

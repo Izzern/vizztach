@@ -1,32 +1,33 @@
 ;=================================================================
 ;----------- Settings preview: Monitor, Honeycomb style ----------
 ;=================================================================
-; Example readings, one for each level, in your colors and fonts.
+; The real gauges (Gauges\Styles) with example readings, one for each level.
+; If you change how the real skins look, change this too.
 
 [PvCPUBack]
 Meter=Image
 ImageName=#@#Gauges\Images\background.png
 ImageTint=#PercentLevel1#
-X=(286 * #SettingsScale#)
-Y=(101 * #SettingsScale#)
-H=(108 * #SettingsScale#)
+X=(265 * #SettingsScale#)
+Y=(104 * #SettingsScale#)
+H=(102 * #SettingsScale#)
 DynamicVariables=1
 
 [PvCPUIcon]
 Meter=Image
 ImageName=#@#Gauges\Icons\cpuicon.png
 ImageTint=#CPUIconTint#
-X=(313 * #SettingsScale#)
-Y=(158.01 * #SettingsScale#)
-H=(36 * #SettingsScale#)
+X=(290.5 * #SettingsScale#)
+Y=(157.84 * #SettingsScale#)
+H=(34 * #SettingsScale#)
 DynamicVariables=1
 
 [PvPercent1]
 Meter=String
-X=((286 + #TextGaugeX# * 1.8) * #SettingsScale#)
-Y=((101 + #TextGaugeY# * 1.8) * #SettingsScale#)
+X=((265 + #TextGaugeX# * 1.7) * #SettingsScale#)
+Y=((104 + #TextGaugeY# * 1.7) * #SettingsScale#)
 FontFace=#FontFacePerct#
-FontSize=(19.8 * #SettingsScale#)
+FontSize=(18.7 * #SettingsScale#)
 FontColor=#FontColorPerct#
 FontEffectColor=#FontEffectPerct#
 StringAlign=CENTERCENTER
@@ -40,26 +41,26 @@ DynamicVariables=1
 Meter=Image
 ImageName=#@#Gauges\Images\background.png
 ImageTint=#PercentLevel2#
-X=(408 * #SettingsScale#)
-Y=(101 * #SettingsScale#)
-H=(108 * #SettingsScale#)
+X=(378 * #SettingsScale#)
+Y=(104 * #SettingsScale#)
+H=(102 * #SettingsScale#)
 DynamicVariables=1
 
 [PvRAMIcon]
 Meter=Image
 ImageName=#@#Gauges\Icons\ramicon.png
 ImageTint=#RAMIconTint#
-X=(424.2 * #SettingsScale#)
-Y=(147.8 * #SettingsScale#)
-H=(59.4 * #SettingsScale#)
+X=(393.3 * #SettingsScale#)
+Y=(148.2 * #SettingsScale#)
+H=(56.1 * #SettingsScale#)
 DynamicVariables=1
 
 [PvPercent2]
 Meter=String
-X=((408 + #TextGaugeX# * 1.8) * #SettingsScale#)
-Y=((101 + #TextGaugeY# * 1.8) * #SettingsScale#)
+X=((378 + #TextGaugeX# * 1.7) * #SettingsScale#)
+Y=((104 + #TextGaugeY# * 1.7) * #SettingsScale#)
 FontFace=#FontFacePerct#
-FontSize=(19.8 * #SettingsScale#)
+FontSize=(18.7 * #SettingsScale#)
 FontColor=#FontColorPerct#
 FontEffectColor=#FontEffectPerct#
 StringAlign=CENTERCENTER
@@ -73,26 +74,26 @@ DynamicVariables=1
 Meter=Image
 ImageName=#@#Gauges\Images\background.png
 ImageTint=#PercentLevel3#
-X=(530 * #SettingsScale#)
-Y=(101 * #SettingsScale#)
-H=(108 * #SettingsScale#)
+X=(491 * #SettingsScale#)
+Y=(104 * #SettingsScale#)
+H=(102 * #SettingsScale#)
 DynamicVariables=1
 
 [PvGPUIcon]
 Meter=Image
 ImageName=#@#Gauges\Icons\gpuicon.png
 ImageTint=#GPUIconTint#
-X=(546.2 * #SettingsScale#)
-Y=(147.8 * #SettingsScale#)
-H=(59.4 * #SettingsScale#)
+X=(506.3 * #SettingsScale#)
+Y=(148.2 * #SettingsScale#)
+H=(56.1 * #SettingsScale#)
 DynamicVariables=1
 
 [PvPercent3]
 Meter=String
-X=((530 + #TextGaugeX# * 1.8) * #SettingsScale#)
-Y=((101 + #TextGaugeY# * 1.8) * #SettingsScale#)
+X=((491 + #TextGaugeX# * 1.7) * #SettingsScale#)
+Y=((104 + #TextGaugeY# * 1.7) * #SettingsScale#)
 FontFace=#FontFacePerct#
-FontSize=(19.8 * #SettingsScale#)
+FontSize=(18.7 * #SettingsScale#)
 FontColor=#FontColorPerct#
 FontEffectColor=#FontEffectPerct#
 StringAlign=CENTERCENTER
@@ -106,26 +107,26 @@ DynamicVariables=1
 Meter=Image
 ImageName=#@#Gauges\Images\background.png
 ImageTint=#PercentLevel4#
-X=(652 * #SettingsScale#)
-Y=(101 * #SettingsScale#)
-H=(108 * #SettingsScale#)
+X=(604 * #SettingsScale#)
+Y=(104 * #SettingsScale#)
+H=(102 * #SettingsScale#)
 DynamicVariables=1
 
 [PvDiskIcon]
 Meter=Image
 ImageName=#@#Gauges\Icons\diskicon.png
 ImageTint=#DiskIconTint#
-X=(679 * #SettingsScale#)
-Y=(158.01 * #SettingsScale#)
-H=(36 * #SettingsScale#)
+X=(629.5 * #SettingsScale#)
+Y=(157.84 * #SettingsScale#)
+H=(34 * #SettingsScale#)
 DynamicVariables=1
 
 [PvPercent4]
 Meter=String
-X=((652 + #TextGaugeX# * 1.8) * #SettingsScale#)
-Y=((101 + #TextGaugeY# * 1.8) * #SettingsScale#)
+X=((604 + #TextGaugeX# * 1.7) * #SettingsScale#)
+Y=((104 + #TextGaugeY# * 1.7) * #SettingsScale#)
 FontFace=#FontFacePerct#
-FontSize=(19.8 * #SettingsScale#)
+FontSize=(18.7 * #SettingsScale#)
 FontColor=#FontColorPerct#
 FontEffectColor=#FontEffectPerct#
 StringAlign=CENTERCENTER
@@ -135,46 +136,79 @@ AntiAlias=1
 Text="97%"
 DynamicVariables=1
 
+[PvBatteryBack]
+Meter=Image
+ImageName=#@#Gauges\Images\background.png
+ImageTint=#PercentLevel1#
+X=(717 * #SettingsScale#)
+Y=(104 * #SettingsScale#)
+H=(102 * #SettingsScale#)
+DynamicVariables=1
+
+[PvBatteryIcon]
+Meter=Image
+ImageName=#@#Gauges\Icons\batteryicon.png
+ImageTint=#BatteryIconTint#
+X=(732.3 * #SettingsScale#)
+Y=(148.2 * #SettingsScale#)
+H=(56.1 * #SettingsScale#)
+DynamicVariables=1
+
+[PvPercent5]
+Meter=String
+X=((717 + #TextGaugeX# * 1.7) * #SettingsScale#)
+Y=((104 + #TextGaugeY# * 1.7) * #SettingsScale#)
+FontFace=#FontFacePerct#
+FontSize=(18.7 * #SettingsScale#)
+FontColor=#FontColorPerct#
+FontEffectColor=#FontEffectPerct#
+StringAlign=CENTERCENTER
+StringStyle=BOLD
+StringEffect=BORDER
+AntiAlias=1
+Text="76%"
+DynamicVariables=1
+
 [PvCPUTempBack]
 Meter=Image
 ImageName=#@#Gauges\Images\background.png
 ImageTint=#TempLevel2#
-X=(774 * #SettingsScale#)
-Y=(101 * #SettingsScale#)
-H=(108 * #SettingsScale#)
+X=(830 * #SettingsScale#)
+Y=(104 * #SettingsScale#)
+H=(102 * #SettingsScale#)
 DynamicVariables=1
 
 [PvCPUTempIcon]
 Meter=Image
 ImageName=#@#Gauges\Icons\cpuicon.png
 ImageTint=#CPUIconTint#
-X=(801 * #SettingsScale#)
-Y=(158.01 * #SettingsScale#)
-H=(36 * #SettingsScale#)
+X=(855.5 * #SettingsScale#)
+Y=(157.84 * #SettingsScale#)
+H=(34 * #SettingsScale#)
 DynamicVariables=1
 
 [PvTemp]
 Meter=String
-X=((774 + #TextGaugeX# * 1.8) * #SettingsScale#)
-Y=((101 + #TextGaugeY# * 1.8) * #SettingsScale#)
+X=((830 + #TextGaugeX# * 1.7) * #SettingsScale#)
+Y=((104 + #TextGaugeY# * 1.7) * #SettingsScale#)
 FontFace=#FontFaceTemp#
-FontSize=(19.8 * #SettingsScale#)
+FontSize=(18.7 * #SettingsScale#)
 FontColor=#FontColorTemp#
 FontEffectColor=#FontEffectTemp#
 StringAlign=CENTERCENTER
 StringStyle=BOLD
 StringEffect=BORDER
 AntiAlias=1
-Text="70[\x00B0]"
+Text="70[\x00B0]C"
 DynamicVariables=1
 
 [PvNetBack]
 Meter=Image
 ImageName=#@#Gauges\Images\background.png
 ImageTint=#TempLevel1#
-X=(896 * #SettingsScale#)
-Y=(101 * #SettingsScale#)
-H=(108 * #SettingsScale#)
+X=(943 * #SettingsScale#)
+Y=(104 * #SettingsScale#)
+H=(102 * #SettingsScale#)
 DynamicVariables=1
 
 [PvNetIcon]
@@ -182,37 +216,52 @@ Meter=Image
 ImageName=#@#Gauges\Icons\interneticon.png
 Grayscale=1
 ImageTint=#NetIconTint#
-X=(903.2 * #SettingsScale#)
-Y=(119 * #SettingsScale#)
-H=(72 * #SettingsScale#)
+X=(949.8 * #SettingsScale#)
+Y=(121 * #SettingsScale#)
+H=(68 * #SettingsScale#)
 DynamicVariables=1
 
 [PvNetUp]
 Meter=String
-X=(982.4 * #SettingsScale#)
-Y=(135.2 * #SettingsScale#)
+X=(1024.6 * #SettingsScale#)
+Y=(136.3 * #SettingsScale#)
 FontFace=#FontFaceTemp#
-FontSize=(15.3 * #SettingsScale#)
+FontSize=(14.45 * #SettingsScale#)
 FontColor=#FontColorUp#
 FontEffectColor=#FontEffectTemp#
 StringAlign=RIGHTCENTER
 StringStyle=BOLD
 StringEffect=BORDER
 AntiAlias=1
-Text=8.1M
+Text="8.1 MB"
+DynamicVariables=1
+
+[PvNetPing]
+Meter=String
+X=(985.5 * #SettingsScale#)
+Y=(157.55 * #SettingsScale#)
+FontFace=#FontFaceTemp#
+FontSize=(13.6 * #SettingsScale#)
+FontColor=#FontColorPing#
+FontEffectColor=#FontEffectTemp#
+StringAlign=CENTERCENTER
+StringStyle=BOLD
+StringEffect=BORDER
+AntiAlias=1
+Text="18ms"
 DynamicVariables=1
 
 [PvNetDown]
 Meter=String
-X=(982.4 * #SettingsScale#)
-Y=(180.2 * #SettingsScale#)
+X=(1024.6 * #SettingsScale#)
+Y=(178.8 * #SettingsScale#)
 FontFace=#FontFaceTemp#
-FontSize=(15.3 * #SettingsScale#)
+FontSize=(14.45 * #SettingsScale#)
 FontColor=#FontColorDn#
 FontEffectColor=#FontEffectTemp#
 StringAlign=RIGHTCENTER
 StringStyle=BOLD
 StringEffect=BORDER
 AntiAlias=1
-Text=43M
+Text="42.6 MB"
 DynamicVariables=1
