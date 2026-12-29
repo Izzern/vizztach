@@ -3,7 +3,7 @@
 All notable changes to this skin suite. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [2.1.0] - 2026-12-29
 
 ### Changed
 - **New Settings window.** A gauge ring for each skin on the left replaces the
@@ -24,7 +24,8 @@ All notable changes to this skin suite. The format follows
 - **Show on desktop** switches at the top of each System page turn every meter
   on or off. Skins that are off have a dimmed ring.
 - **VRAM** is its own skin (`VRAM Usage\vram usage.ini`), so it can show beside
-  GPU Usage. If you had it on, turn it on again and put it back in place.
+  GPU Usage. If you had it on, it moves to the new skin by itself and keeps its
+  place on your desktop.
 - **Resize the window** by dragging the grip in its bottom right corner.
 - The window can use **your own color**: under Window, pick one with sliders or
   type R,G,B.
@@ -36,6 +37,7 @@ All notable changes to this skin suite. The format follows
   color instead of Auto.
 - The FPS overlay's gear has its gray color before you pick one.
 - The Visualizer's **bar width** setting works. It always drew 12 pixels wide.
+  If you had typed another width, your bars change to it.
 
 ## [2.0.3] - 2026-12-24
 
