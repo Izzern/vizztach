@@ -1,151 +1,166 @@
+;=================================================================
+;----------------- Settings > Visualizer > System ----------------
+;=================================================================
+; Included by Settings\Rings\Window.inc. The window frame, colors and
+; shared text styles are there. SettingsPage.lua marks the picked options.
+
 [Variables]
 @includeHardware=#@#Gauges\Settings\VariablesHardware.inc
 @includeUserVars=#@#Visualizer\Settings\VariablesUser.inc
-@includeSettingsVars=#@#Settings\SettingsVariables.inc
-@includeDefaults=#SKINSPATH##ROOTCONFIG#\Settings\Defaults\Default.inc
+UiSkin=Visualizer
+UiTab=System
+UiSkinAccent=177,133,240
+@includeUiAccent=#@#Settings\Rings\Accent-#UiTheme#.inc
+UiSystemPage=Visualizer\Settings\Panels\VisualizerSystem
+UiStylePage=Visualizer\Settings\Panels\VisualizerStyle
+UiResetText=The style, colors, size and pictures go back to how they shipped.
+UiResetAction=[!CommandMeasure ResetVisualizer "Reset()"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh]
 
-[SelectionFrame]
-Meter=Image
-ImageName=#@#Visualizer\Settings\Panels\Index_4-1.png
-GrayScale=1
-ImageTint=#ColorTint#,#FrameAlpha#
-Y=#SelectionFrameY#
-H=#SelectionFrameH#
-W=#SelectionFrameW#
-AntiAlias=1
+;------------------------- Title and tabs ------------------------
 
-[TabSystem] 
+[PageTitle]
+Meter=String
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(38 * #SettingsScale#)
+FontSize=(18.75 * #SettingsScale#)
+StringStyle=BOLD
+Text="Visualizer"
+
+[TabSystem]
 Meter=Shape
-Shape=Rectangle 0,0,#SideTabW#,#SideTabH# | Extend SideTab
-X=#SideTabX#
-Y=#SideTabY#
-;LeftMouseUpAction=[!WriteKeyValue Variables Selection "Visualizer\Settings\Panels\VisualizerSystem" "#@#Settings\Selection.user.inc"][!Refresh]
+X=(382 * #SettingsScale#)
+Y=(18 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(98 * #SettingsScale#),(40 * #SettingsScale#),(20 * #SettingsScale#) | Extend Look
+Look=Fill Color #UiAccent# | StrokeWidth 0
 
-SideTab=#SideTab#
+[TabSystemText]
+Meter=String
+MeterStyle=UiText
+X=(431 * #SettingsScale#)
+Y=(38 * #SettingsScale#)
+FontSize=(12 * #SettingsScale#)
+FontColor=#UiOnAccent#
+StringAlign=CENTERCENTER
+StringStyle=BOLD
+Text="System"
 
 [TabStyle]
 Meter=Shape
-Shape=Rectangle 0,0,#SideTabW#,#SideTabH# | Extend SideTab
-X=0r
-Y=#SideTabH#r
-LeftMouseUpAction=[!WriteKeyValue Variables Selection "Visualizer\Settings\Panels\VisualizerStyle" "#@#Settings\Selection.user.inc"][!Refresh]
+X=(484 * #SettingsScale#)
+Y=(18 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(80 * #SettingsScale#),(40 * #SettingsScale#),(20 * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!WriteKeyValue Variables Selection "#UiStylePage#" "#@#Settings\Selection.user.inc"][!Refresh]
 
-SideTab=#SideTab#
-
-[];===============================================================
-;----------------------------- Scale -----------------------------
-;=================================================================
-; Same place and layout as the Scale row on the Gauges, FPS and Clock pages.
-[ScaleContainer]
-Meter=Shape
-Container=ContainerSelection
-Shape=Rectangle 0,0,#ContainerSelectionW#,#ContainerScaleH# | Fill Color 255,100,100,255 | Stroke Color 0,0,0,0 | Extend Odd
-X=0
-Y=0
-
-Odd=#Odd#
-
-[ScaleText] ;Scale Title
+[TabStyleText]
 Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=#TitleX#
-Y=#TitleY#r
-Text="Scale:"
-AntiAlias=1
-
-[InstructionScale] ;Instruction Text
-Meter=String
-Container=ContainerSelection
-MeterStyle=TextStyle
-X=(55 * #SettingsScale#)r
-Y=#Spacing3#r
-Text="Type a value and press Enter. Use a leading zero#CRLF#for values under 1, e.g. 0.5."
-AntiAlias=1
-
-[MeterScale] ;Input Box
-Meter=Shape
-Container=ContainerSelection
-X=(480 * #SettingsScale#)r
-Y=#BoxValueMdSpacingY#r
-Shape=Rectangle 0,0,#BoxValueMdW#,#BoxValueMdH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterScaleValue]
-
-[MeterScaleValue] ;Current Scale
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(31 * #SettingsScale#)r
-Y=#BoxValueMdSpacingY#r
-InitialText=#ScaleVis#
-W=#TextEditMdW#
-InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables ScaleVis "[$Input]" "#@#\Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\visualizer"]
-OnDismissAction=[!TextEdit:Reset MeterScaleValue]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Size of the Visualizer. 1 is normal. Click to edit. Press Enter to save, or click away to cancel."
-
-[];===============================================================
-;---------------------- Visualizer Selection ---------------------
-;=================================================================
-[VisualizerContainer]
-Meter=Shape
-Container=ContainerSelection
-Shape=Rectangle 0,0,#ContainerSelectionW#,#ContainerScaleH# | Fill Color 100,100,255,255 | Stroke Color 0,0,0,0 | Extend Even
-Y=#ContainerScaleH#
-Even=#Even#
-
-[VisualizerSelectionText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=#TitleX#
-Y=(#ContainerScaleH# + (24 * #SettingsScale#))
-Text="Visualizer Selection:"
-AntiAlias=1
-
-[VisDropDown]
-Meter=Shape
-Group=Tips
-Shape=Rectangle 0,0,(180 * #SettingsScale#),(30 * #SettingsScale#),#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-X=([VisualizerSelectionText:X] + (200 * #SettingsScale#))
-Y=[VisualizerSelectionText:Y]
-DynamicVariables=1
-LeftMouseUpAction=#HideTips#[!ToggleMeterGroup "VisDrop"][!UpdateMeter *][!Redraw]
-ToolTipType=1
-ToolTipText="How the music is drawn. Hover an option to see what it looks like."
-
-[VisDropDownText]
-Meter=String
-Group=Tips
-MeterStyle=DisplayStyle
-X=([VisualizerSelectionText:X] + (280 * #SettingsScale#))
-Y=(15 * #SettingsScale#)r
-W=(130 * #SettingsScale#)
+MeterStyle=UiText
+X=(524 * #SettingsScale#)
+Y=(38 * #SettingsScale#)
+FontSize=(12 * #SettingsScale#)
+FontColor=#UiDim#
 StringAlign=CENTERCENTER
-Text="#Selection#"
-ClipString=1
-AntiAlias=1
-DynamicVariables=1
-LeftMouseUpAction=#HideTips#[!ToggleMeterGroup "VisDrop"][!UpdateMeter *][!Redraw]
-ToolTipType=1
-ToolTipText="How the music is drawn. Hover an option to see what it looks like."
+Text="Style"
 
-[VisDropDownCarrot]
+;---------------------------- Preview ----------------------------
+
+[PreviewStrip]
+Meter=Shape
+X=(238 * #SettingsScale#)
+Y=(76 * #SettingsScale#)
+Shape=Rectangle 0,0,(816 * #SettingsScale#),(158 * #SettingsScale#),(20 * #SettingsScale#) | Fill Color #UiStrip# | StrokeWidth 0
+
+[PagePreview]
+@includePreview=#@#Settings\Rings\Preview-Visualizer-#Selection#.inc
+
+;----------------------------- Style -----------------------------
+
+[LabelStyle]
 Meter=String
-Group=Tips
-MeterStyle=DisplayStyle
-StringAlign=RIGHTCENTER
-Text="[\x25BE]"
-AntiAlias=1
-X=([VisDropDown:X] + (168 * #SettingsScale#))
-Y=([VisDropDown:Y] + (15 * #SettingsScale#))
-DynamicVariables=1
-LeftMouseUpAction=#HideTips#[!ToggleMeterGroup "VisDrop"][!UpdateMeter *][!Redraw]
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+Text="Style"
+
+[SegStyleTrack]
+Meter=Shape
+X=(714 * #SettingsScale#)
+Y=(255 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(340 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+
+[SegStyle1]
+Meter=Shape
+X=(716 * #SettingsScale#)
+Y=(257 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(92 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure SpectrumScript "Initialize()"][!WriteKeyValue Variables Selection "Spectrum" "#@#Visualizer\Settings\VariablesUser.user.inc"][!ActivateConfig "#ROOTCONFIG#\Visualizer" "Visualizer.ini"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh]
 ToolTipType=1
-ToolTipText="How the music is drawn. Hover an option to see what it looks like."
+ToolTipText="Bars that rise with each frequency band."
+
+[SegStyle1Text]
+Meter=String
+MeterStyle=UiText
+X=(762 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Spectrum"
+
+[SegStyle2]
+Meter=Shape
+X=(808 * #SettingsScale#)
+Y=(257 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(117 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!WriteKeyValue Variables Selection "Spectrogram" "#@#Visualizer\Settings\VariablesUser.user.inc"][!ActivateConfig "#ROOTCONFIG#\Visualizer" "Visualizer.ini"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh]
+ToolTipType=1
+ToolTipText="A scrolling picture of the music: color shows loudness."
+
+[SegStyle2Text]
+Meter=String
+MeterStyle=UiText
+X=(866.5 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Spectrogram"
+
+[SegStyle3]
+Meter=Shape
+X=(925 * #SettingsScale#)
+Y=(257 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(59 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!WriteKeyValue Variables Selection "Wave" "#@#Visualizer\Settings\VariablesUser.user.inc"][!ActivateConfig "#ROOTCONFIG#\Visualizer" "Visualizer.ini"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh]
+ToolTipType=1
+ToolTipText="A line that follows the sound wave."
+
+[SegStyle3Text]
+Meter=String
+MeterStyle=UiText
+X=(954.5 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Wave"
+
+[SegStyle4]
+Meter=Shape
+X=(984 * #SettingsScale#)
+Y=(257 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(68 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure PeaksScript "Initialize()"][!WriteKeyValue Variables Selection "Peaks" "#@#Visualizer\Settings\VariablesUser.user.inc"][!ActivateConfig "#ROOTCONFIG#\Visualizer" "Visualizer.ini"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh]
+ToolTipType=1
+ToolTipText="A filled line through the top of each band."
+
+[SegStyle4Text]
+Meter=String
+MeterStyle=UiText
+X=(1018 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Peaks"
 
 [SpectrumScript]
 Measure=Script
@@ -162,507 +177,206 @@ UpdateDivider=-1
 DynamicVariables=1
 
 [];===============================================================
+
 ;----------------------------- Bands -----------------------------
-;=================================================================
-[BandsContainer]
-Meter=Shape
-Container=ContainerSelection
-Shape=Rectangle 0,0,#ContainerSelectionW#,#ContainerScaleH# | Fill Color 255,100,100,255 | Stroke Color 0,0,0,0 | Extend Odd
-X=0
-Y=(#ContainerScaleH# * 2)
 
-Odd=#Odd#
-
-[BandsText] ;Bands Title
+[LabelBands]
 Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=#TitleX#
-Y=((#ContainerScaleH# * 2) + (24 * #SettingsScale#))
-Text="Bands (1-64):"
-AntiAlias=1
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(319 * #SettingsScale#)
+Text="Bands"
 
-[MeterBands] ;Input Box
+[UnitBands]
+Meter=String
+MeterStyle=UiText
+X=(968 * #SettingsScale#)
+Y=(319 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=RIGHTCENTER
+Text="1 to 64"
+
+[BoxBands]
 Meter=Shape
-Container=ContainerSelection
-X=(200 * #SettingsScale#)r
-Y=(-5 * #SettingsScale#)r
-Shape=Rectangle 0,0,#BoxValueMdW#,#BoxValueMdH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterBandsValue]
+X=(978 * #SettingsScale#)
+Y=(301 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+LeftMouseUpAction=[!TextEdit:Focus InputBands]
 
-[MeterBandsValue] ;Current Bands
+[InputBands]
 Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(31 * #SettingsScale#)r
-Y=#BoxValueMdSpacingY#r
+MeterStyle=UiInput
+X=(1016 * #SettingsScale#)
+Y=(309 * #SettingsScale#)
+W=(56 * #SettingsScale#)
 InitialText=#Bands#
-W=#TextEditMdW#
 InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables Bands "[$Input]" "#@#\Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\visualizer"]
-OnDismissAction=[!TextEdit:Reset MeterBandsValue]
-AntiAlias=1
+OnSubmitAction=[!WriteKeyValue Variables Bands "[$Input]" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
+OnDismissAction=[!TextEdit:Reset InputBands]
 ToolTipType=1
-ToolTipText="How many bars or points to draw, 1 to 64. Click to edit. Press Enter to save, or click away to cancel."
+ToolTipText="How many bars or points to draw, 1 to 64. Press Enter to save, or click away to cancel."
 
-[];===============================================================
-;----------------------------- FqMin -----------------------------
-;=================================================================
-[FreqMinContainer]
-Meter=Shape
-Container=ContainerSelection
-Shape=Rectangle 0,0,#ContainerSelectionW#,#ContainerScaleH# | Fill Color 255,100,100,255 | Stroke Color 0,0,0,0 | Extend Even
-X=0
-Y=(#ContainerScaleH# * 3)
+;--------------------------- Frequency ---------------------------
 
-Even=#Even#
-
-[FreqMinText] ;FreqMin Title
+[LabelFreq]
 Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=#TitleX#
-Y=((#ContainerScaleH# * 3) + (24 * #SettingsScale#))
-Text="Min Frequency (Hz):"
-AntiAlias=1
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(365 * #SettingsScale#)
+Text="Frequency"
 
-[MeterFreqMin] ;Input Box
+[UnitFreqMin]
+Meter=String
+MeterStyle=UiText
+X=(828.52 * #SettingsScale#)
+Y=(365 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=RIGHTCENTER
+Text="Min"
+
+[BoxFreqMin]
 Meter=Shape
-Container=ContainerSelection
-X=(200 * #SettingsScale#)r
-Y=(-5 * #SettingsScale#)r
-Shape=Rectangle 0,0,#BoxValueMdW#,#BoxValueMdH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterFreqMinValue]
+X=(838.52 * #SettingsScale#)
+Y=(347 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(84 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+LeftMouseUpAction=[!TextEdit:Focus InputFreqMin]
 
-[MeterFreqMinValue] ;Current FreqMin
+[InputFreqMin]
 Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(31 * #SettingsScale#)r
-Y=#BoxValueMdSpacingY#r
+MeterStyle=UiInput
+X=(880.52 * #SettingsScale#)
+Y=(355 * #SettingsScale#)
+W=(64 * #SettingsScale#)
 InitialText=#FreqMin#
-W=#TextEditMdW#
 InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables FreqMin "[$Input]" "#@#\Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\visualizer"]
-OnDismissAction=[!TextEdit:Reset MeterFreqMinValue]
-AntiAlias=1
+OnSubmitAction=[!WriteKeyValue Variables FreqMin "[$Input]" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
+OnDismissAction=[!TextEdit:Reset InputFreqMin]
 ToolTipType=1
-ToolTipText="Lowest pitch shown, in Hz. 20 is the deepest bass you can hear. Click to edit. Press Enter to save, or click away to cancel."
+ToolTipText="Lowest pitch shown, in Hz. 20 is the deepest bass you can hear. Press Enter to save, or click away to cancel."
 
-[];===============================================================
-;----------------------------- FqMax -----------------------------
-;=================================================================
-[FreqMaxContainer]
-Meter=Shape
-Container=ContainerSelection
-Shape=Rectangle 0,0,#ContainerSelectionW#,#ContainerScaleH# | Fill Color 255,100,100,255 | Stroke Color 0,0,0,0 | Extend Odd
-X=0
-Y=(#ContainerScaleH# * 4)
-
-Odd=#Odd#
-
-[FreqMaxText] ;FreqMax Title
+[UnitFreqMax]
 Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=#TitleX#
-Y=((#ContainerScaleH# * 4) + (24 * #SettingsScale#))
-Text="Max Frequency (Hz):"
-AntiAlias=1
+MeterStyle=UiText
+X=(960 * #SettingsScale#)
+Y=(365 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=RIGHTCENTER
+Text="Max"
 
-[MeterFreqMax] ;Input Box
+[BoxFreqMax]
 Meter=Shape
-Container=ContainerSelection
-X=(200 * #SettingsScale#)r
-Y=(-5 * #SettingsScale#)r
-Shape=Rectangle 0,0,#BoxValueMdW#,#BoxValueMdH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterFreqMaxValue]
+X=(970 * #SettingsScale#)
+Y=(347 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(84 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+LeftMouseUpAction=[!TextEdit:Focus InputFreqMax]
 
-[MeterFreqMaxValue] ;Current FreqMax
+[InputFreqMax]
 Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(31 * #SettingsScale#)r
-Y=#BoxValueMdSpacingY#r
+MeterStyle=UiInput
+X=(1012 * #SettingsScale#)
+Y=(355 * #SettingsScale#)
+W=(64 * #SettingsScale#)
 InitialText=#FreqMax#
-W=#TextEditMdW#
 InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables FreqMax "[$Input]" "#@#\Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\visualizer"]
-OnDismissAction=[!TextEdit:Reset MeterFreqMaxValue]
-AntiAlias=1
+OnSubmitAction=[!WriteKeyValue Variables FreqMax "[$Input]" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
+OnDismissAction=[!TextEdit:Reset InputFreqMax]
 ToolTipType=1
-ToolTipText="Highest pitch shown, in Hz. 20000 is the top of human hearing. Click to edit. Press Enter to save, or click away to cancel."
+ToolTipText="Highest pitch shown, in Hz. 20000 is the top of human hearing. Press Enter to save, or click away to cancel."
 
-[];===============================================================
-;----------------------------- Gain ------------------------------
-;=================================================================
-[GainUserContainer]
-Meter=Shape
-Container=ContainerSelection
-Shape=Rectangle 0,0,#ContainerSelectionW#,#ContainerScaleH# | Fill Color 255,100,100,255 | Stroke Color 0,0,0,0 | Extend Even
-X=0
-Y=(#ContainerScaleH# * 5)
+;------------------------------ Gain -----------------------------
 
-Even=#Even#
-
-[GainUserText] ;GainUser Title
+[LabelGain]
 Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=#TitleX#
-Y=((#ContainerScaleH# * 5) + (24 * #SettingsScale#))
-Text="Gain (1-10):"
-AntiAlias=1
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(411 * #SettingsScale#)
+Text="Gain"
 
-[MeterGainUser] ;Input Box
+[UnitGain]
+Meter=String
+MeterStyle=UiText
+X=(968 * #SettingsScale#)
+Y=(411 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=RIGHTCENTER
+Text="1 to 10"
+
+[BoxGain]
 Meter=Shape
-Container=ContainerSelection
-X=(200 * #SettingsScale#)r
-Y=(-5 * #SettingsScale#)r
-Shape=Rectangle 0,0,#BoxValueMdW#,#BoxValueMdH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterGainUserValue]
+X=(978 * #SettingsScale#)
+Y=(393 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+LeftMouseUpAction=[!TextEdit:Focus InputGain]
 
-[MeterGainUserValue] ;Current GainUser
+[InputGain]
 Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(31 * #SettingsScale#)r
-Y=#BoxValueMdSpacingY#r
+MeterStyle=UiInput
+X=(1016 * #SettingsScale#)
+Y=(401 * #SettingsScale#)
+W=(56 * #SettingsScale#)
 InitialText=#GainUser#
-W=#TextEditMdW#
 InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables GainUser "[$Input]" "#@#\Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\visualizer"]
-OnDismissAction=[!TextEdit:Reset MeterGainUserValue]
-AntiAlias=1
+OnSubmitAction=[!WriteKeyValue Variables GainUser "[$Input]" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
+OnDismissAction=[!TextEdit:Reset InputGain]
 ToolTipType=1
-ToolTipText="How strongly bars react to sound, 1 to 10. Raise it if bars stay low. Click to edit. Press Enter to save, or click away to cancel."
+ToolTipText="How strongly bars react to sound, 1 to 10. Raise it if bars stay low. Press Enter to save, or click away to cancel."
 
-[];===============================================================
-;----------------------- Button Container ------------------------
-;=================================================================
-[ButtonContainer]
-Meter=Image
-SolidColor=#ColorTint#,12
-X=#ContainerSelectionX#
-Y=(685 * #SettingsScale#)
-W=#ContainerSelectionW#
-H=#ContainerScaleH#
+;----------------------------- Scale -----------------------------
 
-;------------------------ Default Button -------------------------
-[ContainerDefault]
+[LabelScale]
+Meter=String
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(457 * #SettingsScale#)
+Text="Scale"
+
+[BoxScale]
 Meter=Shape
-Shape=Rectangle 0,0,#ButtonBottomW#,#ButtonBottomH#,#BoxValueMdR# | Fill Color 204,0,0,255 | Stroke Color 0,0,0,0
-X=((#ContainerSelectionW# - #ButtonBottomW#) / 2)r
-Y=(([ButtonContainer:H] - #ButtonBottomH#) / 2)r
+X=(978 * #SettingsScale#)
+Y=(439 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+LeftMouseUpAction=[!TextEdit:Focus InputScale]
 
-[DefaultButton]
-Meter=String
-Container=ContainerDefault
-FontColor=255,255,255
-FontEffectColor=0,0,0
-FontSize=#FontSizeTitle#
-StringAlign=CENTERCENTER
-StringEffect=BORDER
-SolidColor=204,0,0
-X=(#ButtonBottomW# / 2)r
-Y=#Spacing15#r
-W=#ButtonBottomW#
-H=#ButtonBottomH#
-Text="Restore Default Settings"
-AntiAlias=1
-MouseOverAction=[!ShowMeter DefaultButtonActive][!HideMeter DefaultButton][!Redraw]
-
-[DefaultButtonActive]
-Meter=String
-Group=Tips
-Container=ContainerDefault
-FontColor=255,255,255
-FontEffectColor=0,0,0
-FontSize=#FontSizeButton#
-StringAlign=CENTERCENTER
-StringStyle=BOLD
-StringEffect=BORDER
-SolidColor=204,0,0
-X=r
-Y=r
-W=#ButtonBottomW#
-H=(33 * #SettingsScale#)
-Text="Restore Default Settings"
-AntiAlias=1
-Hidden=1
+[InputScale]
+Meter=TextEdit
+MeterStyle=UiInput
+X=(1016 * #SettingsScale#)
+Y=(447 * #SettingsScale#)
+W=(56 * #SettingsScale#)
+InitialText=#ScaleVis#
+InputFilter=Decimal
+OnSubmitAction=[!WriteKeyValue Variables ScaleVis "[$Input]" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
+OnDismissAction=[!TextEdit:Reset InputScale]
 ToolTipType=1
-ToolTipText="Reset all Visualizer settings (style, colors, scale, bands) to their defaults."
+ToolTipText="Size of the Visualizer. 1 is normal. Press Enter to save, or click away to cancel."
 
-LeftMouseDownAction=#HideTips#[!ToggleMeterGroup Reset][!ShowMeter ResetButton][!UpdateMeterGroup Reset][!Redraw]
-LeftMouseUpAction=[!ShowMeter "DefaultButton"][!HideMeter "DefaultButtonActive"][!Redraw]
-MouseLeaveAction=[!ShowMeter "DefaultButton"][!HideMeter "DefaultButtonActive"][!Redraw]
+;------------------------ The page script ------------------------
 
-;------------------------- Reset Window --------------------------
-;=================================================================
-[ContainerResetBG]
-Meter=Shape
-Group=Reset
-Shape=Rectangle 0,1,#BGW#,#BGH#,(25 * #SettingsScale#) | FillColor 0,0,0,255
-X=0
-Y=0
-Hidden=1
+; Choice: control|variable|values. Color: variable|name|skins to refresh|file|Auto kind.
+[SettingsPage]
+Measure=Script
+ScriptFile=#@#Scripts\SettingsPage.lua
+UpdateDivider=-1
+Choice1=Style|Selection|Spectrum|Spectrogram|Wave|Peaks
+Show1=PvBackColor|BGType|Color
+Show2=PvBackImage|BGType|Image
+Show3=PvPicture|FillType|Picture
+Show4=PvBars|FillType|!Picture
+Show5=PvReflection|Reflection|1
 
-[ResetBG]
-Meter=Image
-Group=Reset
-ImageName=#@#\Settings\Images\ResetBG.png
-W=(500 * #SettingsScale#)
-H=(215 * #SettingsScale#)
-X=((#BGW#-(500 * #SettingsScale#)) / 2)
-Y=((#BGH#-(215 * #SettingsScale#)) / 2)
-Hidden=1
+;------------------------ Restore defaults -----------------------
 
-[InstructionReset] ;Instruction Text
-Meter=String
-Group=Reset
-StringAlign=CENTER
-StringStyle=BOLD
-StringEffect=BORDER
-StringEffectColor=255,0,0,255
-StringCase=UPPER
-FontFace=#FontFace#
-FontColor=#fff
-FontSize=(11 * #SettingsScale#)
-X=((#BGW#-[ResetBG:W]) / 2)
-Y=(80 * #SettingsScale#)r
-Text="You are about to reset the Visualizer to its default settings.#CRLF#TO ACCEPT CLICK RESET."
-AntiAlias=1
-Hidden=1
-
-;------------------------- Reset Button --------------------------
-[ContainerResetButton]
-Meter=Shape
-Group=Reset
-Shape=Rectangle 0,0,#ButtonBottomW#,(#ButtonBottomH# * 2),#BoxValueMdR# | StrokeWidth 0 | FillColor 204,0,0
-X=(((#BGW# - #ButtonBottomW#) / 2))
-Y=(60 * #SettingsScale#)r
-Hidden=1
-
-[ResetButton]
-Meter=String
-Container=ContainerResetButton
-FontColor=255,255,255
-FontSize=(24 * #SettingsScale#)
-StringAlign=CENTERCENTER
-StringEffect=BORDER
-StringEffectColor=0,0,0,255
-SolidColor=204,0,0
-X=(#ButtonBottomW# / 2)r
-Y=(#Spacing15# * 2)r
-W=#ButtonBottomW#
-H=(#ButtonBottomH# * 2)
-Text="Reset"
-AntiAlias=1
-MouseOverAction=[!ShowMeter ResetButtonActive][!HideMeter ResetButton][!Redraw]
-Hidden=1
-
-[ResetButtonActive]
-Meter=String
-Container=ContainerResetButton
-FontColor=255,255,255
-FontSize=(30 * #SettingsScale#)
-StringAlign=CENTERCENTER
-StringEffect=BORDER
-StringEffectColor=0,0,0,255
-StringStyle=BOLD
-SolidColor=204,0,0
-X=r
-Y=#ButtonBottomH#
-W=#ButtonBottomW#
-H=(#ButtonBottomH# * 2)
-Text="Reset"
-AntiAlias=1
-Hidden=1
-LeftMouseDownAction=[!CommandMeasure ResetVisualizer "Reset()"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh]
-LeftMouseUpAction=#ShowTips#[!HideMeterGroup Reset][!UpdateMeterGroup Reset][!Redraw]
-MouseLeaveAction=[!ShowMeter ResetButton][!HideMeter ResetButtonActive][!Redraw]
-
-[ResetVisualizer] ;Empties the Visualizer's user.inc file so the shipped defaults apply
+[ResetVisualizer]
 Measure=Script
 ScriptFile=#@#Scripts\ResetUserFiles.lua
 Files=Visualizer\Settings\VariablesUser.user.inc
 UpdateDivider=-1
-
-;------------------------- Close Button --------------------------
-[ContainerResetClose]
-Meter=Shape
-Group=Reset
-Shape=Rectangle 0,0,#ButtonCloseSize#,#ButtonCloseSize#,#ButtonCloseR# | StrokeWidth 0 | FillColor 204,0,0
-X=(615 * #SettingsScale#)
-Y=(280 * #SettingsScale#)
-Hidden=1
-
-[CloseButtonReset]
-Meter=String
-Container=ContainerResetClose
-StringAlign=Centercenter
-FontColor=#fff
-FontSize=#FontSizeText#
-X=#Spacing10#r
-Y=#Spacing10#r
-W=#ButtonCloseSize#
-H=#ButtonCloseSize#
-Text="X"
-SolidColor=204,0,0
-AntiAlias=1
-MouseOverAction=[!ShowMeter CloseButtonResetActive][!HideMeter CloseButtonReset][!Redraw]
-
-[CloseButtonResetActive]
-Meter=String
-Group=Tips
-Container=ContainerResetClose
-StringAlign=CenterTop
-FontColor=255,255,255
-FontSize=#FontSizeButton#
-StringStyle=BOLD
-StringAlign=CENTERCENTER
-X=0r
-Y=#Spacing-10#r
-W=#ButtonCloseSize#
-H=#ButtonCloseSize#
-Text="X"
-SolidColor=204,0,0
-AntiAlias=1
-Hidden=1
-ToolTipText="Close"
-LeftMouseUpAction=#ShowTips#[!HideMeterGroup Reset][!UpdateMeterGroup Reset][!Redraw]
-MouseLeaveAction=[!ShowMeter CloseButtonReset][!HideMeter CloseButtonResetActive][!Redraw]
-
-;------------------------ Vis drop-down list ------------------------
-; Kept at the end so the open list draws on top of the rows below it.
-[VisDropDownBox]
-Meter=Shape
-Group=VisDrop
-X=([VisualizerSelectionText:X] + (200 * #SettingsScale#))
-Y=([VisualizerSelectionText:Y] + (32 * #SettingsScale#))
-Shape=Rectangle 0,0,(250 * #SettingsScale#),(120 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
-Hidden=1
-DynamicVariables=1
-
-[VisDropSpectrum]
-Meter=String
-MeterStyle=DropDownItemStyle
-Group=VisDrop
-W=(180 * #SettingsScale#)
-X=([VisDropDownBox:X])
-Y=([VisDropDownBox:Y] + (15 * #SettingsScale#))
-Text="Spectrum"
-ClipString=1
-AntiAlias=1
-DynamicVariables=1
-Hidden=1
-LeftMouseUpAction=[!CommandMeasure SpectrumScript "Initialize()"][!WriteKeyValue Variables Selection "Spectrum" "#@#Visualizer\Settings\VariablesUser.user.inc"][!ActivateConfig "#ROOTCONFIG#\Visualizer" "Visualizer.ini"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh][!HideMeterGroup "VisDrop"][!UpdateMeter *][!Redraw]
-ToolTipType=1
-ToolTipText="Bars that rise with each frequency band."
-
-[VisDropSpectrogram]
-Meter=String
-MeterStyle=DropDownItemStyle
-Group=VisDrop
-W=(180 * #SettingsScale#)
-X=0r
-Y=(30 * #SettingsScale#)r
-Text="Spectrogram"
-ClipString=1
-AntiAlias=1
-DynamicVariables=1
-Hidden=1
-LeftMouseUpAction=[!WriteKeyValue Variables Selection "Spectrogram" "#@#Visualizer\Settings\VariablesUser.user.inc"][!ActivateConfig "#ROOTCONFIG#\Visualizer" "Visualizer.ini"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh][!HideMeterGroup "VisDrop"][!UpdateMeter *][!Redraw]
-ToolTipType=1
-ToolTipText="A scrolling picture of the music: color shows loudness."
-
-[VisDropWave]
-Meter=String
-MeterStyle=DropDownItemStyle
-Group=VisDrop
-W=(180 * #SettingsScale#)
-X=0r
-Y=(30 * #SettingsScale#)r
-Text="Wave"
-ClipString=1
-AntiAlias=1
-DynamicVariables=1
-Hidden=1
-LeftMouseUpAction=[!WriteKeyValue Variables Selection "Wave" "#@#Visualizer\Settings\VariablesUser.user.inc"][!ActivateConfig "#ROOTCONFIG#\Visualizer" "Visualizer.ini"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh][!HideMeterGroup "VisDrop"][!UpdateMeter *][!Redraw]
-ToolTipType=1
-ToolTipText="A line that follows the sound wave."
-
-[VisDropPeaks]
-Meter=String
-MeterStyle=DropDownItemStyle
-Group=VisDrop
-W=(180 * #SettingsScale#)
-X=0r
-Y=(30 * #SettingsScale#)r
-Text="Peaks"
-ClipString=1
-AntiAlias=1
-DynamicVariables=1
-Hidden=1
-LeftMouseUpAction=[!CommandMeasure PeaksScript "Initialize()"][!WriteKeyValue Variables Selection "Peaks" "#@#Visualizer\Settings\VariablesUser.user.inc"][!ActivateConfig "#ROOTCONFIG#\Visualizer" "Visualizer.ini"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh][!HideMeterGroup "VisDrop"][!UpdateMeter *][!Redraw]
-
-;=================================================================
-;------------------------ Loading Window -------------------------
-;=================================================================
-ToolTipType=1
-ToolTipText="A filled line through the top of each band."
-[MeasureCountdown]
-Measure=Loop
-StartValue=9
-EndValue=360
-Increment=9
-LoopCount=1
-DynamicVariables=1
-Disabled=1
-;UpdateRate=25
-
-[MeasureVisibility]
-Measure=Calc
-Formula=MeasureCountdown
-IfEqualValue=360
-IfEqualAction=[!HideMeterGroup LoadingAnimation][!Refresh "#ROOTCONFIG#\visualizer"][!Refresh]
-DynamicVariables=1
-
-[ContainerLoadingBG]
-Meter=Shape
-Group=LoadingAnimation
-Shape=Rectangle 0,1,#BGW#,#BGH#,(25 * #SettingsScale#) | FillColor 0,0,0,255
-X=0
-Y=0
-DynamicVariables=1
-Hidden=1
-
-[LoadingBG]
-Meter=Image
-Group=LoadingAnimation
-Container=ContainerLoadingBG
-H=#BGH#
-W=#BGW#
-SolidColor=0,0,0,250
-X=0r
-Y=0r
-
-[MeterRoundline]
-Meter=Roundline
-Container=ContainerLoadingBG
-X=0
-Y=0
-W=#BGW#
-H=#BGH#
-LineColor=196,218,135,255
-Solid=1
-LineStart=15
-LineLength=30
-StartAngle=(Rad(0))
-RotationAngle=(Rad([MeasureCountdown]))
-AntiAlias=1
-DynamicVariables=1

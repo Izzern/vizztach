@@ -3,6 +3,23 @@
 All notable changes to this skin suite. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+- **New Settings window.** A gauge ring for each skin on the left replaces the
+  tabs, and each skin's pages use its own color (or one color everywhere, picked
+  under Window at the bottom left). Every setting is still there and is saved in
+  the same place, so your own settings carry over.
+- A **live preview** at the top of every page shows your colors, fonts and
+  layout.
+- **Colors** are round swatches with one editor beside them: Red, Green and Blue
+  sliders you can drag or scroll, 12 ready-made colors, or type R,G,B.
+- Most drop-down lists are now buttons you can see at once.
+- **Restore defaults** is on the Style pages too.
+
+### Fixed
+- Settings > FPS > Style shows the Gear color you saved. It always showed gray.
+
 ## [2.0.3] - 2026-12-24
 
 2.0.1 and 2.0.2 never came out with an installer, so their changes are listed

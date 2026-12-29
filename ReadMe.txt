@@ -59,17 +59,19 @@ System.
 =================================================================
 
 Click any skin's icon (CPU, GPU, RAM, FPS, Clock, Visualizer, or the
-Sound Deck's gear) to open Settings. It has a tab for each part of
-the suite (Monitor, FPS, Clock, Visualizer, Sound Deck) and a System
-and a Style page. Position
-settings (text offsets, the FPS overlay) are at the bottom of Style.
+Sound Deck's gear) to open Settings. The rings on the left pick the
+skin, and each skin has a System and a Style page. The strip at the
+top shows your colors, fonts and layout as you change them.
 
-  - Hover any box or dropdown for a tooltip.
-  - Colors: click the chip in a color box for presets, or type R,G,B
-    (each 0-255) and press Enter. Gauge text colors can be Auto,
-    which follows the gauge level.
-  - Each System page has Restore Default Settings.
-  - Light or Dark mode and an accent color: the gear at the bottom left.
+  - Hover any button or box for a tooltip.
+  - Colors, on each Style page: click a round swatch, then change it on
+    the right. Drag or scroll the Red, Green and Blue sliders, click a
+    ready-made color, or type R,G,B (each 0-255) and press Enter.
+    Gauge text colors can be Auto, which follows the gauge level.
+  - Restore defaults, at the top, puts that skin's settings back. It
+    asks first.
+  - Window, at the bottom left: the size of the window, Light or Dark,
+    and its color. Match each skin gives each page its own color.
 
 Your settings are saved in *.user.inc files next to the shipped
 *.defaults.inc files, so updating the skins never overwrites them.

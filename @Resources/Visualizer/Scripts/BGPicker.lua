@@ -82,10 +82,8 @@ local function Show(path)
   SKIN:Bang('!SetOption', 'BGPreview', 'ImageName', path)
   local name = ShortName(FileName(path))
   if name == '' then name = 'No picture' end
-  SKIN:Bang('!SetOption', 'BGPictureName', 'Text', name)
-  SKIN:Bang('!SetOption', 'BGPictureName', 'ToolTipText', path)
+  SKIN:Bang('!SetOption', 'BGPreview', 'ToolTipText', name .. '. Click to browse for another.')
   SKIN:Bang('!UpdateMeter', 'BGPreview')
-  SKIN:Bang('!UpdateMeter', 'BGPictureName')
   SKIN:Bang('!Redraw')
 end
 
@@ -109,15 +107,14 @@ end
 
 -- Marks the picked side of the Background | Fill switch with the accent color.
 function Highlight()
-  local on = (SKIN:GetVariable('ColorTint') or '0,187,249') .. ',120'
-  local off = SKIN:GetVariable('InputFill') or '0,0,0,90'
-  local border = SKIN:GetVariable('InputBorder') or '255,255,255'
   for _, side in ipairs({ 'BG', 'Fill' }) do
     local meter = 'PicTarget' .. side
-    local w = (side == 'BG') and 84 or 50
-    SKIN:Bang('!SetOption', meter, 'Shape', SKIN:ReplaceVariables('Rectangle 0,0,(' .. w .. ' * #SettingsScale#),#BoxValueLgH#,#BoxValueMdR# | Fill Color ' ..
-      ((target == side) and on or off) .. ' | Stroke Color ' .. border))
+    local picked = (target == side)
+    SKIN:Bang('!SetOption', meter, 'Look', SKIN:ReplaceVariables(
+      picked and 'Fill Color #UiAccent# | StrokeWidth 0' or 'Fill Color 0,0,0,1 | StrokeWidth 0'))
+    SKIN:Bang('!SetOption', meter .. 'Text', 'FontColor', SKIN:ReplaceVariables(picked and '#UiOnAccent#' or '#UiText#'))
     SKIN:Bang('!UpdateMeter', meter)
+    SKIN:Bang('!UpdateMeter', meter .. 'Text')
   end
 end
 
@@ -144,12 +141,12 @@ function ApplyStates()
   SKIN:Bang(bgPic and fillPic and '!ShowMeterGroup' or '!HideMeterGroup', 'PicSwitch')
   Highlight()
   -- The Picture fill only works for Spectrum and Peaks.
-  if bars then
-    SKIN:Bang('!SetOption', 'FillDropPicture', 'FontColor', SKIN:ReplaceVariables(SKIN:GetVariable('ListText') or '255,255,255'))
-  else
-    SKIN:Bang('!SetOption', 'FillDropPicture', 'FontColor', (SKIN:ReplaceVariables(SKIN:GetVariable('ListText') or '255,255,255')) .. ',90')
-    SKIN:Bang('!SetOption', 'FillDropPicture', 'LeftMouseUpAction', '[!HideMeterGroup "FillDrop"][!UpdateMeter *][!Redraw]')
-    SKIN:Bang('!SetOption', 'FillDropPicture', 'ToolTipText', 'The Picture fill is for Spectrum and Peaks only.')
+  if not bars then
+    SKIN:Bang('!SetOption', 'SegFill3Text', 'FontColor', SKIN:ReplaceVariables('#UiDim#,110'))
+    SKIN:Bang('!SetOption', 'SegFill3', 'LeftMouseUpAction', '[!Redraw]')
+    SKIN:Bang('!SetOption', 'SegFill3', 'ToolTipText', 'The Picture fill is for Spectrum and Peaks only.')
+    SKIN:Bang('!UpdateMeter', 'SegFill3')
+    SKIN:Bang('!UpdateMeter', 'SegFill3Text')
   end
   Dim('OffOpacity', bg ~= 'Color' and bg ~= 'Image')
   Dim('OffSolidColor', bg ~= 'Color')

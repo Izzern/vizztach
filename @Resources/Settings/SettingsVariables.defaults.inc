@@ -156,14 +156,6 @@ SideTabY=(115 * #SettingsScale#)
 Odd=Fill Color #FontColor#,1 | StrokeWidth 0 | Stroke Color 0,0,0,1
 Even=Fill Color #BandColor# | StrokeWidth 0 | Stroke Color 0,0,0,1
 
-; Closes every Settings dropdown list (used by clicks on the background
-; and outside the window). Add a new list's Group here.
-;While a dropdown list or pop-up is open, the tooltips of the items under it
-;(the Tips group) are turned off, so only the list's own tooltips show.
-HideTips=[!SetOptionGroup Tips ToolTipHidden 1][!UpdateMeterGroup Tips]
-ShowTips=[!SetOptionGroup Tips ToolTipHidden 0][!UpdateMeterGroup Tips]
-CloseDropDowns=[!HideMeterGroup "DropDown"][!HideMeterGroup "GPUDrop"][!HideMeterGroup "NetDrop"][!HideMeterGroup "DSDrop"][!HideMeterGroup "VisDrop"][!HideMeterGroup "BGDrop"][!HideMeterGroup "FillDrop"][!HideMeterGroup "FontDrop"][!HideMeterGroup "FontPerctDrop"][!HideMeterGroup "FontTempDrop"][!HideMeterGroup "FontFPSDrop"][!HideMeterGroup "SDRowsDrop"][!HideMeterGroup "SDFontDrop"][!HideMeterGroup "ColorPop"]#ShowTips#[!UpdateMeter *][!Redraw]
-
 TopTab=Fill Color 0,0,0,0 | StrokeWidth 0 | Stroke Color 255,255,255
 SideTab=Fill Color 0,0,0,0 | StrokeWidth 0
 
@@ -171,6 +163,21 @@ SideTab=Fill Color 0,0,0,0 | StrokeWidth 0
 ;--------------- Colors ---------------
 ;======================================
 GearTint=155,155,155
+
+;======================================
+;---------- The Rings window ----------
+;======================================
+; Everything the Settings window uses is named Ui..., so the skins' own
+; variables never replace it. Its colors are in Settings\Rings\Palette-*.inc.
+; UiTheme: Skin gives each skin its own color, Theme uses ColorTint everywhere.
+UiTheme=Skin
+UiFont=Segoe UI
+UiImages=#@#Settings\Images\Rings\
+UiOnAccent=16,24,29
+UiSegLight0=16,24,29
+UiSegLight1=168,174,178
+UiSegDark0=84,92,97
+UiSegDark1=16,24,29
 
 ;======================================
 ;------------- Text Styles ------------
