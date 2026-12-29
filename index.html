@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Vizztal Console</title>
+<meta name="description" content="Free desktop gauges, a clock with weather, a music visualizer and a volume mixer for Rainmeter 5.0.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://izzern.github.io/vizztal-console/">
+<meta property="og:title" content="Vizztal Console"><meta property="og:type" content="website"><meta property="og:url" content="https://izzern.github.io/vizztal-console/"><meta property="og:description" content="You built the setup. Then you left the desktop bare. Free gauges, clock, visualizer and volume mixer for Rainmeter 5.0.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Saira:wdth,wght@112,600..800&display=swap">
+<style>
+:root{--l1:#00f5d4;--l2:#00bbf9;--l3:#b083f0;--l4:#f15bb5;--ink:#121417;--panel:#1c1f23;--soft:#b9c0c7;--buy:#ff6a00}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{color-scheme:light;margin:0;background:var(--ink);color:var(--ink);font:17px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Saira,"Arial Black",sans-serif;font-stretch:112%;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.3vw,52px);font-weight:800}
+h2{font-size:clamp(32px,4vw,48px);font-weight:750;max-width:20ch}
+h3{font-size:clamp(22px,2.2vw,28px);font-weight:700}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:3px}img{max-width:100%}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+section,header,footer{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto;display:grid;gap:clamp(24px,3.5vw,48px)}
+.t{background:var(--l1)}.b{background:var(--l2)}.v{background:var(--l3)}.p{background:var(--l4)}.d{background:var(--ink);color:#fff}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5}
+.two{display:grid;gap:clamp(20px,3.5vw,48px);grid-template-columns:repeat(2,minmax(0,1fr))}
+.stack{display:grid;gap:14px;align-content:start}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:12px 28px;border-radius:99px;background:var(--buy);color:#000;font-weight:700;font-size:19px;text-decoration:none;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+.btn:hover{background:#ff8126}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}nav .btn{min-height:44px;padding:6px 20px;font-size:16px;font-weight:700;box-shadow:none}nav .btn:hover{text-decoration:none}
+.row{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.fine{font-size:15px}
+
+header{padding-top:0}
+nav{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;padding:14px 0;max-width:1240px;margin:0 auto clamp(12px,2vw,32px)}
+nav img{height:19px;width:auto;display:block;filter:brightness(0);margin-right:auto}
+nav>a:first-child{margin-right:auto}nav a{text-decoration:none;font-weight:500;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline}
+.hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;padding-block:clamp(16px,5vw,72px)}.hero h1{font-size:clamp(40px,7vw,92px);line-height:1}
+.strip{height:clamp(14px,2vw,26px);background:linear-gradient(90deg,var(--l2) 40%,var(--l3) 0 70%,var(--l4) 0)}header{padding-bottom:clamp(24px,4vw,48px)}.feats{gap:clamp(28px,4vw,56px)}.feats p{font-size:18px}
+.hero .copy{display:grid;gap:22px}
+
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}.pains p{color:#d5dade;margin-top:10px}
+.levels{display:grid;grid-template-columns:60fr 20fr 15fr 12fr;border-radius:12px;overflow:hidden}
+.levels div{padding:14px 12px;background:var(--c);line-height:1.25}.levels b{display:block;font:700 clamp(17px,2vw,26px)/1.1 Saira,sans-serif}
+.levwrap{background:var(--ink);color:#fff;border-radius:18px;padding:clamp(18px,2.5vw,32px);display:grid;gap:16px}.levels{color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.facts h3{font-size:20px;margin-bottom:8px;line-height:1.15}
+.src{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.src>div{background:var(--panel);border-radius:18px;padding:clamp(20px,2.4vw,32px);display:grid;gap:14px;align-content:start}.src p{color:#d5dade}
+.src strong{color:#fff}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px);counter-reset:s}
+ol li{counter-increment:s;display:grid;gap:12px;align-content:start}ol li::before{content:counter(s);font:800 72px/.9 Saira,sans-serif}
+.warn{background:var(--ink);color:#fff;border-radius:18px;padding:clamp(20px,2.5vw,32px);display:grid;gap:10px}.warn p{max-width:80ch}
+.story{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.story .stack{gap:20px}.story p{font-size:clamp(18px,1.7vw,21px)}
+dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(24px,4vw,64px)}dt{font:700 20px/1.2 Saira,sans-serif;margin-bottom:8px}dd{margin:0;max-width:60ch}
+.w{background:#fff}.soon{background:var(--ink);color:#fff;border-radius:12px;padding:14px 20px;justify-self:start}
+.end .in{justify-items:start}
+footer{padding-block:40px;font-size:15px;color:var(--soft)}footer .in{gap:16px}footer p{max-width:100ch}footer strong{color:#fff}
+@media(max-width:900px){nav .btn{display:none}.hero,.story{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.src{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.two,.pains,ol,dl{grid-template-columns:minmax(0,1fr)}nav a:not(:first-child){font-size:15px}nav{column-gap:20px}nav>a:first-child{width:100%}ol li::before{font-size:56px}.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<header class="t">
+<nav aria-label="Main"><a href="#top" aria-label="Vizztal Console"><img src="img/logo.png" alt="Vizztal Console" width="215" height="19"></a><a href="#inside">What’s inside</a><a href="#settings">Settings</a><a href="#install">Install</a><a href="#questions">Questions</a><a class="btn" href="https://github.com/Izzern/vizztal-console/releases/latest">Download</a></nav>
+<div class="in hero" id="top">
+<h1>You built the setup. Then you left the desktop bare.</h1>
+<div class="copy">
+<p class="lead">You picked the case, the keyboard and the lights. The screen you look at all day still has a wallpaper and a row of icons. Vizztal Console fills it with live gauges, a clock with weather, a music visualizer and a volume mixer that share one look.</p>
+<div class="row"><a class="btn" href="https://github.com/Izzern/vizztal-console/releases/latest">Download free</a></div>
+<p class="fine">For Rainmeter 5.0 or later on 64-bit Windows 10 (1903 or later) or Windows 11.</p>
+</div>
+</div>
+</header>
+<div class="strip" aria-hidden="true"></div>
+
+<section class="d"><div class="in">
+<h2>Your PC has plenty to tell you. Your desktop says none of it.</h2>
+<div class="pains">
+<div><h3>The stutter you can’t explain</h3><p>Your game hitches. You switch out, open Task Manager and find everything calm again. Was it heat, memory or the GPU? You’re guessing.</p></div>
+<div><h3>The app that’s too loud</h3><p>One app drowns out the rest, so you stop what you’re doing and go digging through Windows for its slider.</p></div>
+<div><h3>The gauges that spoil the look</h3><p>You looked for something to put on the desktop. The numbers were there, but nothing you’d want to look at all day.</p></div>
+</div>
+<p class="lead">Now picture sitting down to a desktop where you can see how hot, how full and how loud everything is, and it looks like part of the build.</p>
+</div></section>
+
+<section class="b" id="inside"><div class="in">
+<div class="stack"><h2>Four skins that look like they belong together</h2><p class="lead">Run all of them, or only the ones you want.</p></div>
+<div class="two feats">
+<div class="stack"><h3>Gauges you read by color</h3><p>CPU, GPU, RAM, VRAM, disk, battery, network, temperatures and FPS. Each one fills and changes color as the number climbs, so you know something’s working hard before you read the digits. Pick rings or honeycombs.</p></div>
+<div class="stack"><h3>A clock that knows the weather</h3><p>Analog, Compact, or Compact with the forecast. Search for your city and the weather comes in from Open-Meteo, with no account and no key. Moon phase, moonrise and moonset are worked out on your PC.</p></div>
+<div class="stack"><h3>Music you can see</h3><p>Spectrum, Spectrogram, Wave or Peaks, moving with whatever you’re playing. Fill it with one color, a gradient or a picture, and put your own artwork behind it.</p></div>
+<div class="stack"><h3>A slider for every app</h3><p>Sound Deck gives each app that’s playing sound its own row, up to six. Drag to set it, scroll to fine-tune, or click the icon to mute. Switch between speakers and headset from the same place.</p></div>
+</div>
+<div class="levwrap"><p>The four levels, in % or °C. Every color is yours to change, and these are the usage gauge defaults. Battery runs the other way, because full is good.</p>
+<div class="levels"><div style="--c:var(--l1)"><b>Low</b>Under 60</div><div style="--c:var(--l2)"><b>Mid</b>60 to 80</div><div style="--c:#9b5de5;color:#000"><b>High</b>80 to 95</div><div style="--c:var(--l4)"><b>Max</b>Over 95</div></div></div>
+</div></section>
+
+<section class="v" id="settings"><div class="in">
+<div class="stack"><h2>Make it yours without opening a config file</h2><p class="lead">Click any skin’s icon and one Settings window opens for all of it. A live preview shows your colors, fonts and layout as you change them.</p><p class="soon"><strong>Coming in version 2.1.0.</strong> Until it’s released, the download is 2.0.3, with the earlier Settings window. You can choose styles, colors and fonts there too.</p></div>
+<div class="facts">
+<div><h3>It matches your gauges</h3><p>Pick rings or honeycombs and the Settings window changes with them.</p></div>
+<div><h3>Color without codes</h3><p>Drag a slider, click one of 12 ready-made colors, or type exact RGB values.</p></div>
+<div><h3>Only what you want</h3><p>Turn each meter on or off with a switch. GPU usage and VRAM can sit side by side.</p></div>
+<div><h3>Your work stays put</h3><p>Updating never overwrites your settings. If you go too far, Restore defaults puts a skin back.</p></div>
+</div>
+</div></section>
+
+<section class="d" id="sources"><div class="in">
+<div class="stack"><h2>Start with nothing extra. Add more when you want it.</h2><p class="lead">Windows doesn’t give Rainmeter every reading, so you choose where the gauges get theirs. A reading your source can’t give shows “--” instead of a wrong number.</p></div>
+<div class="src">
+<div><h3>Built-in</h3><p><strong>Best for getting started.</strong> CPU, RAM, disk, battery, network, GPU load and VRAM.</p><p>Nothing to install. CPU temperature needs the free Core Temp app running. No GPU temperature or FPS.</p></div>
+<div><h3>HWiNFO</h3><p><strong>Best for full readings with no plugin.</strong> Adds CPU and GPU temperature, and FPS.</p><p>Works with the free version. You tick the readings once, then keep its Sensors window open or minimized.</p></div>
+<div><h3>MSI Afterburner</h3><p><strong>Best if you already run it.</strong> Adds CPU and GPU temperature, and FPS.</p><p>Needs the 64-bit MSIAfterburner plugin for Rainmeter, plus RivaTuner Statistics Server for FPS.</p></div>
+</div></div></section>
+
+<section class="p" id="install"><div class="in">
+<h2>Three steps and the bare desktop is gone</h2>
+<ol>
+<li><h3>Get Rainmeter 5.0</h3><p>Install version 5.0 or later from <a href="https://www.rainmeter.net">rainmeter.net</a>. Vizztal Console won’t run on 4.5.</p></li>
+<li><h3>Install the suite</h3><p>Download the .rmskin file from the <a href="https://github.com/Izzern/vizztal-console/releases/latest">latest release</a>, open it and click Install.</p></li>
+<li><h3>Make it yours</h3><p>Click any skin’s icon to open Settings. Pick your data source, your colors and your city.</p></li>
+</ol>
+<div class="warn"><h3>Already using other skins?</h3><p>Untick “Apply included layout” when you install, then load the Vizztal skins yourself. Leave it ticked and the installer closes the skins you have open. Saving your layout first in Manage, Layouts gives you a way back.</p></div>
+<a class="btn" style="justify-self:start" href="https://github.com/Izzern/vizztal-console/releases/latest">Download free</a>
+</div></section>
+
+<section class="d"><div class="in story">
+<h2>I couldn’t find elegant gauges, so I made them</h2>
+<div class="stack">
+<p>I’m a graphic designer. When I made the first version, lots of people were asking about gauges and there were no real options. I couldn’t find anything similar that was elegant.</p>
+<p>So I made MSIA Dashboard Gauges myself. For 2.0 I had Claude, an AI assistant, add features and upgrade it to Rainmeter 5.0. It’s now called Vizztal Console.</p>
+<p>It’s a personal project, it’s free, and all the code is <a href="https://github.com/Izzern/vizztal-console">published on GitHub</a> so you can look through it.</p>
+<p><strong>Izzern</strong></p>
+</div></div></section>
+
+<section class="w" id="questions"><div class="in">
+<h2>Before you download</h2>
+<dl>
+<div><dt>GPU temperature or FPS shows “--”. Is it broken?</dt><dd>No. Your data source can’t read it. Pick HWiNFO or MSI Afterburner in Settings, Monitor, System. The ReadMe has the setup steps for both.</dd></div>
+<div><dt>Does it show over my game?</dt><dd>Not over most full-screen games. The FPS overlay can show in some borderless-window games with its position set to Stay topmost. A second screen is the dependable way.</dd></div>
+<div><dt>The Visualizer or Sound Deck is empty. What now?</dt><dd>Click the line of text it shows. That copies the plugin that comes with the suite into Rainmeter’s Plugins folder.</dd></div>
+<div><dt>Why does the download include .dll files?</dt><dd>They’re the AudioAnalyzer and AppVolume plugins, unchanged from their official releases. The ReadMe links to the source for both.</dd></div>
+<div><dt>Why is the weather for New York?</dt><dd>That’s the starting city. Set yours in Settings, Clock, Search City.</dd></div>
+<div><dt>Something else isn’t working. Where do I ask?</dt><dd><a href="https://github.com/Izzern/vizztal-console/issues">Open an issue on GitHub</a> with your Windows version, your data source and what the Rainmeter log says.</dd></div>
+</dl></div></section>
+
+<section class="t end"><div class="in">
+<h2>You’ll see your desktop again today. Give it something to show you.</h2>
+<div class="row"><a class="btn" href="https://github.com/Izzern/vizztal-console/releases/latest">Download Vizztal Console free</a><p class="fine">Needs Rainmeter 5.0 or later.</p></div>
+</div></section>
+
+<footer class="d"><div class="in">
+<p><strong>Credits.</strong> AudioAnalyzer by rxtd. AppVolume by khanhas. Meteocons by Bas Milius. Weather data by <a href="https://open-meteo.com">Open-Meteo.com</a> (CC BY 4.0). DSEG fonts by keshikan. Square Sans Serif 7 by Sizenko Alexander, <a href="http://www.styleseven.com">Style-7</a>. Thanks to jsmorley for all the forum posts. Licenses are in the download.</p>
+<p><a href="https://github.com/Izzern/vizztal-console">Source on GitHub</a></p>
+</div></footer>
+
+</body></html>
