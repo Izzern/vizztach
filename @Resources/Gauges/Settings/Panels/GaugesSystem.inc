@@ -142,7 +142,7 @@ KnobOff=Fill Color 255,255,255 | StrokeWidth 0
 KnobOn=Fill Color 0,0,0,0 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure MeterSwitches "Toggle('GPU')"]
 ToolTipType=1
-ToolTipText="Turn GPU usage on or off. Off only hides it: it keeps its settings and its place. GPU usage and VRAM take turns: turning one on turns the other off."
+ToolTipText="Turn GPU usage on or off. Off only hides it: it keeps its settings and its place."
 
 [ShowGPUText]
 Meter=String
@@ -164,7 +164,7 @@ KnobOff=Fill Color 255,255,255 | StrokeWidth 0
 KnobOn=Fill Color 0,0,0,0 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure MeterSwitches "Toggle('VRAM')"]
 ToolTipType=1
-ToolTipText="Turn VRAM on or off. Off only hides it: it keeps its settings and its place. GPU usage and VRAM take turns: turning one on turns the other off."
+ToolTipText="Turn VRAM on or off. Off only hides it: it keeps its settings and its place."
 
 [ShowVRAMText]
 Meter=String
@@ -311,7 +311,7 @@ X=(883 * #SettingsScale#)
 Y=(341 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(68 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
-LeftMouseUpAction=[!WriteKeyValue Variables ActiveStyle "Gauge" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeX "30" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeY "24" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorPerct "[*MeasureColor*]" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorTemp "[*MeasureColor*]" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"][!UpdateMeter *][!Redraw]
+LeftMouseUpAction=[!WriteKeyValue Variables ActiveStyle "Gauge" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeX "30" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeY "24" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorPerct "[*MeasureColor*]" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorTemp "[*MeasureColor*]" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\vram usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"][!UpdateMeter *][!Redraw]
 ToolTipType=1
 ToolTipText="Round gauges with a filling arc."
 
@@ -329,7 +329,7 @@ X=(951 * #SettingsScale#)
 Y=(341 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(101 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
-LeftMouseUpAction=[!WriteKeyValue Variables ActiveStyle "Honeycomb" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeX "25" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeY "20" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorPerct "255,255,255,240" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorTemp "255,255,255,240" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"][!UpdateMeter *][!Redraw]
+LeftMouseUpAction=[!WriteKeyValue Variables ActiveStyle "Honeycomb" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeX "25" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeY "20" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorPerct "255,255,255,240" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorTemp "255,255,255,240" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\vram usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"][!UpdateMeter *][!Redraw]
 ToolTipType=1
 ToolTipText="Hexagon tiles that fill with color."
 
@@ -363,7 +363,7 @@ X=(767 * #SettingsScale#)
 Y=(383 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(92 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
-LeftMouseUpAction=[!WriteKeyValue Variables DataSource "BuiltIn" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"]
+LeftMouseUpAction=[!WriteKeyValue Variables DataSource "BuiltIn" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\vram usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"]
 ToolTipType=1
 ToolTipTitle=Built-in
 ToolTipText="Rainmeter only. No extra apps.#CRLF#No GPU temperature, clock, power, fan or FPS."
@@ -382,7 +382,7 @@ X=(859 * #SettingsScale#)
 Y=(383 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(117 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
-LeftMouseUpAction=[!WriteKeyValue Variables DataSource "Afterburner" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"]
+LeftMouseUpAction=[!WriteKeyValue Variables DataSource "Afterburner" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\vram usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"]
 ToolTipType=1
 ToolTipTitle=Afterburner
 ToolTipText="MSI Afterburner + RivaTuner (for FPS)#CRLF#and the 64-bit MSIAfterburner plugin."
@@ -663,7 +663,7 @@ Y=(599 * #SettingsScale#)
 W=(56 * #SettingsScale#)
 InitialText=#ScaleGauge#
 InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables ScaleGauge "[$Input]" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"]
+OnSubmitAction=[!WriteKeyValue Variables ScaleGauge "[$Input]" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\vram usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"]
 OnDismissAction=[!TextEdit:Reset InputScale]
 ToolTipType=1
 ToolTipText="Size of every gauge. 1 is normal, 0.5 is half, 2 is double. Press Enter to save, or click away to cancel."
@@ -716,15 +716,15 @@ DynamicVariables=1
 [GPUPick]
 Measure=ActionTimer
 ActionList1=Pick1
-Pick1=[!WriteKeyValue Variables GPUState "0" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables GPUSelection "Combined GPUs" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables VRAMSelection "#TotalVRAM#" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\FPS Counter"]
+Pick1=[!WriteKeyValue Variables GPUState "0" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables GPUSelection "Combined GPUs" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables VRAMSelection "#TotalVRAM#" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\vram usage"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\FPS Counter"]
 ActionList2=Pick2
-Pick2=[!WriteKeyValue Variables GPUState "1" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables GPUSelection "#GPU1Name#" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables VRAMSelection "#VRAM1#" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\FPS Counter"]
+Pick2=[!WriteKeyValue Variables GPUState "1" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables GPUSelection "#GPU1Name#" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables VRAMSelection "#VRAM1#" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\vram usage"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\FPS Counter"]
 ActionList3=Pick3
-Pick3=[!WriteKeyValue Variables GPUState "2" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables GPUSelection "#GPU2Name#" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables VRAMSelection "#VRAM2#" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\FPS Counter"]
+Pick3=[!WriteKeyValue Variables GPUState "2" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables GPUSelection "#GPU2Name#" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables VRAMSelection "#VRAM2#" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\vram usage"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\FPS Counter"]
 ActionList4=Pick4
-Pick4=[!WriteKeyValue Variables GPUState "3" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables GPUSelection "#GPU3Name#" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables VRAMSelection "#VRAM3#" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\FPS Counter"]
+Pick4=[!WriteKeyValue Variables GPUState "3" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables GPUSelection "#GPU3Name#" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables VRAMSelection "#VRAM3#" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\vram usage"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\FPS Counter"]
 ActionList5=Pick5
-Pick5=[!WriteKeyValue Variables GPUState "4" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables GPUSelection "#GPU4Name#" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables VRAMSelection "#VRAM4#" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\FPS Counter"]
+Pick5=[!WriteKeyValue Variables GPUState "4" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables GPUSelection "#GPU4Name#" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables VRAMSelection "#VRAM4#" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\vram usage"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\FPS Counter"]
 DynamicVariables=1
 
 ;------- Shown while Set Variables looks for your hardware -------
@@ -743,7 +743,7 @@ Disabled=1
 Measure=Calc
 Formula=MeasureCountdown
 IfEqualValue=360
-IfEqualAction=[!HideMeterGroup LoadingAnimation][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"][!Refresh]
+IfEqualAction=[!HideMeterGroup LoadingAnimation][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\vram usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"][!Refresh]
 DynamicVariables=1
 
 [LoadingCard]

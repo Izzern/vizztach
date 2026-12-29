@@ -20,6 +20,8 @@ All notable changes to this skin suite. The format follows
 - Most drop-down lists are now buttons you can see at once.
 - **Show on desktop** switches at the top of each System page turn every meter
   on or off. Skins that are off have a dimmed ring.
+- **VRAM** is its own skin (`VRAM Usage\vram usage.ini`), so it can show beside
+  GPU Usage. If you had it on, turn it on again and put it back in place.
 - **Resize the window** by dragging the grip in its bottom right corner.
 - The window can use **your own color**: under Window, pick one with sliders or
   type R,G,B.

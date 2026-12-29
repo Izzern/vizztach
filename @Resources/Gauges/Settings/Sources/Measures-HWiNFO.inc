@@ -53,7 +53,7 @@ UpdateDivider=-1
 DynamicVariables=1
 FinishAction=[!UpdateMeasure HWiNFOAutoSearch]
 IfMatch=Saved
-IfMatchAction=[!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\fps Counter"]
+IfMatchAction=[!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\vram usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\fps Counter"]
 
 [HWiNFOFound] ;1 once any CPU or GPU load or temperature was found. Settings > System shows a hint at 0.
 Measure=Calc

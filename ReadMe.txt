@@ -70,9 +70,8 @@ top shows your colors, fonts and layout as you change them.
     Default puts that color back. Gauge text and bars can each be Auto,
     which follows the gauge level, or One color.
   - Show on desktop, at the top of each System page, turns the meters on
-    and off. GPU usage and VRAM take turns, and so do the FPS gauge and
-    the FPS overlay. If every meter is off, open Settings from the
-    Rainmeter icon by the clock.
+    and off. The FPS gauge and the FPS overlay take turns. If every
+    meter is off, open Settings from the Rainmeter icon by the clock.
   - Drag the bottom right corner to resize the window.
   - Restore defaults, at the top, puts that skin's settings back. It
     asks first.
