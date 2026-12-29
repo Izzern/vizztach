@@ -28,7 +28,7 @@ ImageName=#@#Gauges\Images\background.png
 H=#BGSize#
 AutoScale=1
 AntiAlias=1
-ImageTint=[MeasureColor]
+ImageTint=#RingColor#
 DynamicVariables=1
 
 [Icon]

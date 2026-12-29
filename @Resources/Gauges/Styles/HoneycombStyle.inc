@@ -17,7 +17,7 @@ FPSTextOffsetX=(-5 * #ScaleGauge#)
 FPSTextOffsetY=(-1 * #ScaleGauge#)
 
 [StyleFPS] ;Text options
-FontColor=#FontColorPerct#
+FontColor=#FontColorFPS#
 FontEffectColor=#BorderColorFPS#
 FontFace=#FontFaceFPS#
 FontSize=(#FontSizeLg# * #ScaleGauge#)
@@ -31,5 +31,5 @@ ImageName=#@#Gauges\Images\background.png
 H=#BGSize#
 AutoScale=1
 AntiAlias=1
-ImageTint=[MeasureColor]
+ImageTint=#RingColor#
 DynamicVariables=1

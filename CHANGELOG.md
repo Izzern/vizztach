@@ -3,6 +3,40 @@
 All notable changes to this skin suite. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+- **New Settings window.** A gauge ring for each skin on the left replaces the
+  tabs, and each skin's pages use its own color (or one color everywhere, picked
+  under Window at the bottom left). Every setting is still there and is saved in
+  the same place, so your own settings carry over.
+- A **live preview** at the top of every page shows your colors, fonts and
+  layout, drawn to the same measurements as the real skins.
+- **The window follows the Gauge style.** With Honeycomb picked, it has honeycomb
+  buttons, swatches and switches, and its own Light and Dark colors.
+- **Auto or One color** has its own switch for the text and for the bar (the ring
+  or honeycomb) on the Style pages of Monitor and FPS. Auto is the default. In
+  Honeycomb style, the FPS number no longer uses the Monitor text color.
+- **Default**, in the color editors, puts one color back to how it shipped.
+- **Colors** are round swatches with one editor beside them: Red, Green and Blue
+  sliders you can drag or scroll, 12 ready-made colors, or type R,G,B.
+- Most drop-down lists are now buttons you can see at once.
+- **Show on desktop** switches at the top of each System page turn every meter
+  on or off. Skins that are off have a dimmed ring.
+- **VRAM** is its own skin (`VRAM Usage\vram usage.ini`), so it can show beside
+  GPU Usage. If you had it on, turn it on again and put it back in place.
+- **Resize the window** by dragging the grip in its bottom right corner.
+- The window can use **your own color**: under Window, pick one with sliders or
+  type R,G,B.
+- **Restore defaults** is on the Style pages too.
+
+### Fixed
+- Settings > FPS > Style shows the Gear color you saved. It always showed gray.
+- Restore defaults and the Gauge style button saved the text color as a plain
+  color instead of Auto.
+- The FPS overlay's gear has its gray color before you pick one.
+- The Visualizer's **bar width** setting works. It always drew 12 pixels wide.
+
 ## [2.0.3] - 2026-12-24
 
 2.0.1 and 2.0.2 never came out with an installer, so their changes are listed

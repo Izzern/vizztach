@@ -11,7 +11,6 @@ Attack=10
 
 ;BarsGab=0.2
 BarSpacingY=5
-BarWidth=12
 BinWidth=15
 BlurRadius=2
 

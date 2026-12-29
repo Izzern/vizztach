@@ -6,8 +6,8 @@
 -- turn sensors off or on. This notices a changed list and runs HWiNFO.ps1
 -- again, so the gauges keep pointing at the right readings.
 --
--- Cheap on purpose: only the CPU, GPU and FPS gauges look, each one every 10
--- seconds and at a different moment. The first to see a change searches and
+-- Cheap on purpose: only the CPU, GPU, VRAM and FPS gauges look, each one every
+-- 12 seconds and at a different moment. The first to see a change searches and
 -- refreshes the rest. PowerShell only runs when the list really changed.
 --
 -- 2. The numbers stopped. HWiNFO can leave the last value behind when you disable
@@ -21,10 +21,11 @@
 -- Raise this when HWiNFO.ps1 or the readings it looks for change, so that
 -- everyone's saved numbers are looked up again after an update.
 local VERSION = 3
-local SLOTS = { ['cpu usage'] = 0, ['gpu usage'] = 1, ['cpu temp'] = 2, ['gpu temp'] = 3, ['fps counter'] = 4 }
+local SLOTS = { ['cpu usage'] = 0, ['gpu usage'] = 1, ['cpu temp'] = 2, ['gpu temp'] = 3, ['fps counter'] = 4, ['vram usage'] = 5 }
+local TURNS = 6 -- how many gauges take a turn
 
 -- Which readings each gauge depends on
-local PART = { ['cpu usage'] = 'CPU', ['cpu temp'] = 'CPU', ['gpu usage'] = 'GPU', ['gpu temp'] = 'GPU' }
+local PART = { ['cpu usage'] = 'CPU', ['cpu temp'] = 'CPU', ['gpu usage'] = 'GPU', ['gpu temp'] = 'GPU', ['vram usage'] = 'GPU' }
 -- Looks in a row without a change before the numbers count as frozen. They are 2 seconds apart.
 local FROZEN_SOON = 5 -- the usual limit
 local FROZEN_LATE = 30 -- until HWiNFO's pace is known, and the most it can ever be
@@ -265,8 +266,8 @@ function Update()
 
   CheckFrozen(turn)
 
-  -- The list only needs a look every 10 seconds. Each gauge takes one of the five turns.
-  if turn % 5 ~= slot then return 0 end
+  -- The list only needs a look every 12 seconds. Each gauge takes one of the six turns.
+  if turn % TURNS ~= slot then return 0 end
   local list, fps = ReadList()
   local now = list and (list .. '/' .. (fps or ''))
   -- Wait until two looks in a row agree: HWiNFO fills the list bit by bit.

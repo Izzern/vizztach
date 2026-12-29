@@ -17,7 +17,7 @@ FPSTextOffsetX=(0 * #ScaleGauge#)
 FPSTextOffsetY=(0 * #ScaleGauge#)
 
 [StyleFPS] ;Text options
-FontColor=[MeasureColor]
+FontColor=#FontColorFPS#
 FontEffectColor=#BorderColorFPS#
 FontFace=#FontFaceFPS#
 FontSize=(#FontSizeLg# * #ScaleGauge#)
@@ -55,7 +55,7 @@ AntiAlias=1
 Meter=Image
 Container=RoundlineMeter
 ImageName=#@#Gauges\Images\ArcLight.png
-ImageTint="[MeasureColor],255"
+ImageTint=#RingColor#
 W=#RoundLineID#
 H=#RoundLineID#
 X=#Spacing1#

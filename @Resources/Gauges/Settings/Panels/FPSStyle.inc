@@ -1,749 +1,738 @@
+;=================================================================
+;--------------------- Settings > FPS > Style --------------------
+;=================================================================
+; Included by Settings\Rings\Window.inc. The window frame, colors and
+; shared text styles are there. SettingsPage.lua marks the picked options.
+
 [Variables]
-; Shared preset color pop-up (Settings\ColorPopup.inc): which setting it
-; writes (set by the color chips), where it saves and what it refreshes.
-PickVar=PercentLevel1FPS
-PickFile=#@#Gauges\Settings\VariablesUser.user.inc
-PickRefresh=[!Refresh][!Refresh "#ROOTCONFIG#\fps Counter"]
 @includeGaugeVars=#@#Gauges\Settings\VariablesGauges.inc
 @includeHardware=#@#Gauges\Settings\VariablesHardware.inc
 @includeUserVars=#@#Gauges\Settings\VariablesUser.inc
 @includeMeasures=#@#Gauges\Settings\Measures.inc
-@includeSettingsStyle=#@#Gauges\Styles\DefaultStyle.inc
-@includeSettingsVars=#@#Settings\SettingsVariables.inc
+UiSkin=FPS
+UiTab=Style
+UiSkinAccent=245,135,200
+@includeUiAccent=#@#Settings\Rings\Accent-#UiTheme#.inc
+UiSystemPage=Gauges\Settings\Panels\FPSSystem
+UiStylePage=Gauges\Settings\Panels\FPSStyle
+UiResetText=Every FPS setting goes back to how it shipped.
+UiResetAction=[!CommandMeasure Defaults "Execute 2"]
 
-[SelectionFrame]
-Meter=Image
-ImageName=#@#\Gauges\Settings\Panels\Index_2-3.png
-GrayScale=1
-ImageTint=#ColorTint#,#FrameAlpha#
-Y=#SelectionFrameY#
-H=#SelectionFrameH#
-W=#SelectionFrameW#
+;------------------------- Title and tabs ------------------------
 
-[TabSystem] 
+[PageTitle]
+Meter=String
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(38 * #SettingsScale#)
+FontSize=(18.75 * #SettingsScale#)
+StringStyle=BOLD
+Text="FPS"
+
+[TabSystem]
 Meter=Shape
-Shape=Rectangle 0,0,#SideTabW#,#SideTabH# | Extend SideTab
-X=#SideTabX#
-Y=#SideTabY#
-LeftMouseUpAction=[!WriteKeyValue Variables Selection "Gauges\Settings\Panels\FPSSystem" "#@#Settings\Selection.user.inc"][!Refresh]
+X=(312 * #SettingsScale#)
+Y=(18 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(98 * #SettingsScale#),(40 * #SettingsScale#),(Min(20, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!WriteKeyValue Variables Selection "#UiSystemPage#" "#@#Settings\Selection.user.inc"][!Refresh]
 
-SideTab=#SideTab#
+[TabSystemText]
+Meter=String
+MeterStyle=UiText
+X=(361 * #SettingsScale#)
+Y=(38 * #SettingsScale#)
+FontSize=(12 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=CENTERCENTER
+Text="System"
 
 [TabStyle]
 Meter=Shape
-Shape=Rectangle 0,0,#SideTabW#,#SideTabH# | Extend SideTab
-X=0r
-Y=#SideTabH#r
-;LeftMouseUpAction=[!WriteKeyValue Variables Selection "Gauges\Settings\Panels\FPSStyle" "#@#Settings\Selection.user.inc"][!Refresh]
+X=(414 * #SettingsScale#)
+Y=(18 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(80 * #SettingsScale#),(40 * #SettingsScale#),(Min(20, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color #UiAccent# | StrokeWidth 0
 
-SideTab=#SideTab#
-
-[];===============================================================
-;--------------------------- Font Face ---------------------------
-;=================================================================
-[FontContainer]
-Meter=Shape
-Container=ContainerSelection
-Shape=Rectangle 0,0,#ContainerSelectionW#,(80 * #SettingsScale#) | Fill Color 180,180,50,255 | Stroke Color 0,0,0,0 | Extend Odd
-
-Odd=#Odd#
-
-[FontFaceFPSText]
+[TabStyleText]
 Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=#TitleX#
-Y=#TitleY#
-Text="Font:"
-AntiAlias=1
+MeterStyle=UiText
+X=(454 * #SettingsScale#)
+Y=(38 * #SettingsScale#)
+FontSize=(12 * #SettingsScale#)
+FontColor=#UiOnAccent#
+StringAlign=CENTERCENTER
+StringStyle=BOLD
+Text="Style"
 
-[InstructionFont]
+;---------------------------- Preview ----------------------------
+
+[PreviewStrip]
+Meter=Shape
+X=(238 * #SettingsScale#)
+Y=(76 * #SettingsScale#)
+Shape=Rectangle 0,0,(816 * #SettingsScale#),(158 * #SettingsScale#),(Min(20, #UiRoundCard#) * #SettingsScale#) | Fill Color #UiStrip# | StrokeWidth 0
+
+[PagePreview]
+@includePreview=#@#Settings\Rings\Preview-FPS-#ActiveStyle#.inc
+
+; Auto text colors point here
+[MeasureColor]
+Measure=String
+String=#UiText#
+UpdateDivider=-1
+
+;------------------------------ Font -----------------------------
+
+[LabelFont]
 Meter=String
-Container=ContainerSelection
-MeterStyle=TextStyle
-X=#TitleTextGap#R
-Y=(13 * #SettingsScale#)
-Text="Pick a font from the list."
-AntiAlias=1
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+Text="Font"
 
-[FontFaceFPSRowText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=#Column1X#
-Y=(50 * #SettingsScale#)
-Text="Font Face"
-AntiAlias=1
-
-[MeterFontFaceFPS]
+[SegFontTrack]
 Meter=Shape
-Container=ContainerSelection
-X=(190 * #SettingsScale#)
-Y=(45 * #SettingsScale#)
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=[!HideMeterGroup "ColorPop"]#HideTips#[!ToggleMeterGroup "FontFPSDrop"][!UpdateMeter *][!Redraw]
+X=(496 * #SettingsScale#)
+Y=(255 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(240 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 
-[MeterFontFaceFPSCarrot]
-Meter=String
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle
-StringAlign=RIGHTCENTER
-Text="[\x25BE]"
-X=(105 * #SettingsScale#)r
-Y=(15 * #SettingsScale#)r
-AntiAlias=1
-LeftMouseUpAction=[!HideMeterGroup "ColorPop"]#HideTips#[!ToggleMeterGroup "FontFPSDrop"][!UpdateMeter *][!Redraw]
-ToolTipType=1
-ToolTipText="Pick the font. These fonts have numbers about the same size, so the text stays in place."
-
-[MeterFontFaceFPSValue]
-Meter=String
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle
-StringAlign=LEFT
-X=(-93 * #SettingsScale#)r
-Y=(-10 * #SettingsScale#)r
-W=(85 * #SettingsScale#)
-ClipString=1
-Text="#FontFaceFPS#"
-AntiAlias=1
-LeftMouseUpAction=[!HideMeterGroup "ColorPop"]#HideTips#[!ToggleMeterGroup "FontFPSDrop"][!UpdateMeter *][!Redraw]
-ToolTipType=1
-ToolTipText="Pick the font. These fonts have numbers about the same size, so the text stays in place."
-
-[];===============================================================
-;---------------------------- Colors -----------------------------
-;=================================================================
-[ColorContainer]
+[SegFont1]
 Meter=Shape
-Container=ContainerSelection
-Shape=Rectangle #Spacing1#,0,#ContainerSelectionW#,(200 * #SettingsScale#) | Fill Color 255,100,100,255 | Stroke Color 0,0,0,0 | Extend Even
-Y=(80 * #SettingsScale#)
-
-Even=#Even#
-
-[ColorText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=#TitleX#
-Y=#TitleY#r
-Text="Colors:"
-AntiAlias=1
-
-[InstructionColor]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TextStyle
-X=#TitleTextGap#R
-Y=#Spacing3#r
-Text="Type R,G,B (each 0-255) and press Enter, or click the chip for presets."
-AntiAlias=1
-
-[];========================= Column 1 ============================
-
-;----------------------------- %1 --------------------------------
-[Percent1Text]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-FontColor=#PercentLevel1FPS#
-X=#Column1X#
-Y=#ColumnY#
-Text="Percent Level 1"
-AntiAlias=1
-
-[MeterPercent1]
-Meter=Shape
-Container=ContainerSelection
-X=#MeterInputLgSpacingX#r
-Y=#MeterInputLgSpacingY#r
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterPercent1Value]
-
-[MeterPercent1Value]
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(#BoxValueLgSpacingX# + (12 * #SettingsScale#))r
-Y=#BoxValueLgSpacingY#r
-InitialText=#PercentLevel1FPS#
-W=(80 * #SettingsScale#)
-OnSubmitAction=[!WriteKeyValue Variables PercentLevel1FPS "[$Input]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\fps Counter"]
-OnDismissAction=[!TextEdit:Reset MeterPercent1Value]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Click to edit. Press Enter to save, or click away to cancel."
-
-[ChipPercentLevel1FPS] ;Current color; click for preset colors
-Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(#Column1X# + #MeterInputLgSpacingX# + (6 * #SettingsScale#))
-Y=0r
-Shape=Rectangle 0,0,(20 * #SettingsScale#),(20 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color #PercentLevel1FPS# | StrokeWidth 1 | Stroke Color #InputBorder#
-DynamicVariables=1
-LeftMouseUpAction=#CloseDropDowns#[!SetVariable PickVar "PercentLevel1FPS"][!SetOption ColorPopBG X "([ChipPercentLevel1FPS:X] - (6 * #SettingsScale#))"][!SetOption ColorPopBG Y "([ChipPercentLevel1FPS:Y] > (560 * #SettingsScale#) ? ([ChipPercentLevel1FPS:Y] - (62 * #SettingsScale#)) : ([ChipPercentLevel1FPS:Y] + (26 * #SettingsScale#)))"][!SetOption ColorPopBG Shape "Rectangle 0,0,(104 * #SettingsScale#),(56 * #SettingsScale#),#BoxValueMdR# | Fill Color #ListRow# | Stroke Color #InputBorder#"]#HideTips#[!ShowMeterGroup ColorPop][!HideMeterGroup ColorPopAuto][!UpdateMeterGroup ColorPop][!Redraw]
-ToolTipType=1
-ToolTipText="Click for preset colors, or type R,G,B in the box."
-
-;----------------------------- %2 --------------------------------
-[Percent2Text]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-FontColor=#PercentLevel2FPS#
-X=#Column1X#
-Y=(40 * #SettingsScale#)r
-Text="Percent Level 2"
-AntiAlias=1
-
-[MeterPercent2]
-Meter=Shape
-Container=ContainerSelection
-X=#MeterInputLgSpacingX#r
-Y=#MeterInputLgSpacingY#r
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterPercent2Value]
-
-[MeterPercent2Value]
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(#BoxValueLgSpacingX# + (12 * #SettingsScale#))r
-Y=#BoxValueLgSpacingY#r
-InitialText=#PercentLevel2FPS#
-W=(80 * #SettingsScale#)
-OnSubmitAction=[!WriteKeyValue Variables PercentLevel2FPS "[$Input]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\fps Counter"]
-OnDismissAction=[!TextEdit:Reset MeterPercent2Value]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Click to edit. Press Enter to save, or click away to cancel."
-
-[ChipPercentLevel2FPS] ;Current color; click for preset colors
-Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(#Column1X# + #MeterInputLgSpacingX# + (6 * #SettingsScale#))
-Y=0r
-Shape=Rectangle 0,0,(20 * #SettingsScale#),(20 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color #PercentLevel2FPS# | StrokeWidth 1 | Stroke Color #InputBorder#
-DynamicVariables=1
-LeftMouseUpAction=#CloseDropDowns#[!SetVariable PickVar "PercentLevel2FPS"][!SetOption ColorPopBG X "([ChipPercentLevel2FPS:X] - (6 * #SettingsScale#))"][!SetOption ColorPopBG Y "([ChipPercentLevel2FPS:Y] > (560 * #SettingsScale#) ? ([ChipPercentLevel2FPS:Y] - (62 * #SettingsScale#)) : ([ChipPercentLevel2FPS:Y] + (26 * #SettingsScale#)))"][!SetOption ColorPopBG Shape "Rectangle 0,0,(104 * #SettingsScale#),(56 * #SettingsScale#),#BoxValueMdR# | Fill Color #ListRow# | Stroke Color #InputBorder#"]#HideTips#[!ShowMeterGroup ColorPop][!HideMeterGroup ColorPopAuto][!UpdateMeterGroup ColorPop][!Redraw]
-ToolTipType=1
-ToolTipText="Click for preset colors, or type R,G,B in the box."
-
-;----------------------------- %3 --------------------------------
-[Percent3Text]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-FontColor=#PercentLevel3FPS#
-;StringStyle=Bold
-X=#Column1X#
-Y=(40 * #SettingsScale#)r
-Text="Percent Level 3"
-AntiAlias=1
-
-[MeterPercent3]
-Meter=Shape
-Container=ContainerSelection
-X=#MeterInputLgSpacingX#r
-Y=#MeterInputLgSpacingY#r
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterPercent3Value]
-
-[MeterPercent3Value]
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(#BoxValueLgSpacingX# + (12 * #SettingsScale#))r
-Y=#BoxValueLgSpacingY#r
-InitialText=#PercentLevel3FPS#
-W=(80 * #SettingsScale#)
-OnSubmitAction=[!WriteKeyValue Variables PercentLevel3FPS "[$Input]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\fps Counter"]
-OnDismissAction=[!TextEdit:Reset MeterPercent3Value]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Click to edit. Press Enter to save, or click away to cancel."
-
-[ChipPercentLevel3FPS] ;Current color; click for preset colors
-Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(#Column1X# + #MeterInputLgSpacingX# + (6 * #SettingsScale#))
-Y=0r
-Shape=Rectangle 0,0,(20 * #SettingsScale#),(20 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color #PercentLevel3FPS# | StrokeWidth 1 | Stroke Color #InputBorder#
-DynamicVariables=1
-LeftMouseUpAction=#CloseDropDowns#[!SetVariable PickVar "PercentLevel3FPS"][!SetOption ColorPopBG X "([ChipPercentLevel3FPS:X] - (6 * #SettingsScale#))"][!SetOption ColorPopBG Y "([ChipPercentLevel3FPS:Y] > (560 * #SettingsScale#) ? ([ChipPercentLevel3FPS:Y] - (62 * #SettingsScale#)) : ([ChipPercentLevel3FPS:Y] + (26 * #SettingsScale#)))"][!SetOption ColorPopBG Shape "Rectangle 0,0,(104 * #SettingsScale#),(56 * #SettingsScale#),#BoxValueMdR# | Fill Color #ListRow# | Stroke Color #InputBorder#"]#HideTips#[!ShowMeterGroup ColorPop][!HideMeterGroup ColorPopAuto][!UpdateMeterGroup ColorPop][!Redraw]
-ToolTipType=1
-ToolTipText="Click for preset colors, or type R,G,B in the box."
-
-;----------------------------- %4 --------------------------------
-[Percent4Text]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-FontColor=#PercentLevel4FPS#
-;StringStyle=Bold
-X=#Column1X#
-Y=(40 * #SettingsScale#)r
-Text="Percent Level 4"
-AntiAlias=1
-
-[MeterPercent4]
-Meter=Shape
-Container=ContainerSelection
-X=#MeterInputLgSpacingX#r
-Y=#MeterInputLgSpacingY#r
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterPercent4Value]
-
-[MeterPercent4Value]
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(#BoxValueLgSpacingX# + (12 * #SettingsScale#))r
-Y=#BoxValueLgSpacingY#r
-InitialText=#PercentLevel4FPS#
-W=(80 * #SettingsScale#)
-OnSubmitAction=[!WriteKeyValue Variables PercentLevel4FPS "[$Input]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\fps Counter"]
-OnDismissAction=[!TextEdit:Reset MeterPercent4Value]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Click to edit. Press Enter to save, or click away to cancel."
-
-[ChipPercentLevel4FPS] ;Current color; click for preset colors
-Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(#Column1X# + #MeterInputLgSpacingX# + (6 * #SettingsScale#))
-Y=0r
-Shape=Rectangle 0,0,(20 * #SettingsScale#),(20 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color #PercentLevel4FPS# | StrokeWidth 1 | Stroke Color #InputBorder#
-DynamicVariables=1
-LeftMouseUpAction=#CloseDropDowns#[!SetVariable PickVar "PercentLevel4FPS"][!SetOption ColorPopBG X "([ChipPercentLevel4FPS:X] - (6 * #SettingsScale#))"][!SetOption ColorPopBG Y "([ChipPercentLevel4FPS:Y] > (560 * #SettingsScale#) ? ([ChipPercentLevel4FPS:Y] - (62 * #SettingsScale#)) : ([ChipPercentLevel4FPS:Y] + (26 * #SettingsScale#)))"][!SetOption ColorPopBG Shape "Rectangle 0,0,(104 * #SettingsScale#),(56 * #SettingsScale#),#BoxValueMdR# | Fill Color #ListRow# | Stroke Color #InputBorder#"]#HideTips#[!ShowMeterGroup ColorPop][!HideMeterGroup ColorPopAuto][!UpdateMeterGroup ColorPop][!Redraw]
-ToolTipType=1
-ToolTipText="Click for preset colors, or type R,G,B in the box."
-
-[];========================= Column 2 ============================
-;----------------------- Background Color ------------------------
-[BackgroundColorText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-FontColor=#BGColorFPS#
-X=#Column2X#
-Y=#ColumnY#
-Text="Background Color"
-AntiAlias=1
-
-[MeterBackgroundColor]
-Meter=Shape
-Container=ContainerSelection
-X=#MeterInputLgSpacingX#r
-Y=#MeterInputLgSpacingY#r
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterBackgroundColorValue]
-
-[MeterBackgroundColorValue]
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(#BoxValueLgSpacingX# + (12 * #SettingsScale#))r
-Y=(5 * #SettingsScale#)r
-InitialText=#BGColorFPS#
-W=(80 * #SettingsScale#)
-OnSubmitAction=[!WriteKeyValue Variables BGColorFPS "[$Input]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\fps Counter"]
-OnDismissAction=[!TextEdit:Reset MeterBackgroundColorValue]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Click to edit. Press Enter to save, or click away to cancel."
-
-[ChipBGColorFPS] ;Current color; click for preset colors
-Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(#Column2X# + #MeterInputLgSpacingX# + (6 * #SettingsScale#))
-Y=0r
-Shape=Rectangle 0,0,(20 * #SettingsScale#),(20 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color #BGColorFPS# | StrokeWidth 1 | Stroke Color #InputBorder#
-DynamicVariables=1
-LeftMouseUpAction=#CloseDropDowns#[!SetVariable PickVar "BGColorFPS"][!SetOption ColorPopBG X "([ChipBGColorFPS:X] - (6 * #SettingsScale#))"][!SetOption ColorPopBG Y "([ChipBGColorFPS:Y] > (560 * #SettingsScale#) ? ([ChipBGColorFPS:Y] - (62 * #SettingsScale#)) : ([ChipBGColorFPS:Y] + (26 * #SettingsScale#)))"][!SetOption ColorPopBG Shape "Rectangle 0,0,(104 * #SettingsScale#),(56 * #SettingsScale#),#BoxValueMdR# | Fill Color #ListRow# | Stroke Color #InputBorder#"]#HideTips#[!ShowMeterGroup ColorPop][!HideMeterGroup ColorPopAuto][!UpdateMeterGroup ColorPop][!Redraw]
-ToolTipType=1
-ToolTipText="Click for preset colors, or type R,G,B in the box."
-
-;--------------------------- Gear Tint ---------------------------
-[GearTintText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-FontColor=#GearTint#
-;StringStyle=Bold
-X=#Column2X#
-Y=(40 * #SettingsScale#)r
-Text="Gear"
-AntiAlias=1
-
-[MeterGearTint]
-Meter=Shape
-Container=ContainerSelection
-X=#MeterInputLgSpacingX#r
-Y=#MeterInputLgSpacingY#r
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterGearTintValue]
-
-[MeterGearTintValue]
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(#BoxValueLgSpacingX# + (12 * #SettingsScale#))r
-Y=#BoxValueLgSpacingY#r
-InitialText=#GearTint#
-W=(80 * #SettingsScale#)
-OnSubmitAction=[!WriteKeyValue Variables GearTint "[$Input]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\fps Counter"]
-OnDismissAction=[!TextEdit:Reset MeterGearTintValue]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Click to edit. Press Enter to save, or click away to cancel."
-
-[ChipGearTint] ;Current color; click for preset colors
-Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(#Column2X# + #MeterInputLgSpacingX# + (6 * #SettingsScale#))
-Y=0r
-Shape=Rectangle 0,0,(20 * #SettingsScale#),(20 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color #GearTint# | StrokeWidth 1 | Stroke Color #InputBorder#
-DynamicVariables=1
-LeftMouseUpAction=#CloseDropDowns#[!SetVariable PickVar "GearTint"][!SetOption ColorPopBG X "([ChipGearTint:X] - (6 * #SettingsScale#))"][!SetOption ColorPopBG Y "([ChipGearTint:Y] > (560 * #SettingsScale#) ? ([ChipGearTint:Y] - (62 * #SettingsScale#)) : ([ChipGearTint:Y] + (26 * #SettingsScale#)))"][!SetOption ColorPopBG Shape "Rectangle 0,0,(104 * #SettingsScale#),(56 * #SettingsScale#),#BoxValueMdR# | Fill Color #ListRow# | Stroke Color #InputBorder#"]#HideTips#[!ShowMeterGroup ColorPop][!HideMeterGroup ColorPopAuto][!UpdateMeterGroup ColorPop][!Redraw]
-ToolTipType=1
-ToolTipText="Click for preset colors, or type R,G,B in the box."
-
-;-------------------------- Icon Color ---------------------------
-[IconColorText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-FontColor=#FPSIconTint#
-;StringStyle=Bold
-X=#Column2X#
-Y=(40 * #SettingsScale#)r
-Text="Icon"
-AntiAlias=1
-
-[MeterIconColor]
-Meter=Shape
-Container=ContainerSelection
-X=#MeterInputLgSpacingX#r
-Y=#MeterInputLgSpacingY#r
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterIconColorValue]
-
-[MeterIconColorValue]
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(#BoxValueLgSpacingX# + (12 * #SettingsScale#))r
-Y=#BoxValueLgSpacingY#r
-InitialText=#FPSIconTint#
-W=(80 * #SettingsScale#)
-OnSubmitAction=[!WriteKeyValue Variables FPSIconTint "[$Input]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\fps Counter"]
-OnDismissAction=[!TextEdit:Reset MeterIconColorValue]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Click to edit. Press Enter to save, or click away to cancel."
-
-[ChipFPSIconTint] ;Current color; click for preset colors
-Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(#Column2X# + #MeterInputLgSpacingX# + (6 * #SettingsScale#))
-Y=0r
-Shape=Rectangle 0,0,(20 * #SettingsScale#),(20 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color #FPSIconTint# | StrokeWidth 1 | Stroke Color #InputBorder#
-DynamicVariables=1
-LeftMouseUpAction=#CloseDropDowns#[!SetVariable PickVar "FPSIconTint"][!SetOption ColorPopBG X "([ChipFPSIconTint:X] - (6 * #SettingsScale#))"][!SetOption ColorPopBG Y "([ChipFPSIconTint:Y] > (560 * #SettingsScale#) ? ([ChipFPSIconTint:Y] - (62 * #SettingsScale#)) : ([ChipFPSIconTint:Y] + (26 * #SettingsScale#)))"][!SetOption ColorPopBG Shape "Rectangle 0,0,(104 * #SettingsScale#),(56 * #SettingsScale#),#BoxValueMdR# | Fill Color #ListRow# | Stroke Color #InputBorder#"]#HideTips#[!ShowMeterGroup ColorPop][!HideMeterGroup ColorPopAuto][!UpdateMeterGroup ColorPop][!Redraw]
-ToolTipType=1
-ToolTipText="Click for preset colors, or type R,G,B in the box."
-
-;----------------------- FPS Border Color ------------------------
-[FPSBorderColorText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-FontColor=#BorderColorFPS#
-X=#Column2X#
-Y=(40 * #SettingsScale#)r
-Text="Text Border Color"
-AntiAlias=1
-
-[FPSBorderColor]
-Meter=Shape
-Container=ContainerSelection
-X=#MeterInputLgSpacingX#r
-Y=#MeterInputLgSpacingY#r
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #BorderColorFPS#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterFPSBorderColorValue]
-
-[MeterFPSBorderColorValue]
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(#BoxValueLgSpacingX# + (12 * #SettingsScale#))r
-Y=#BoxValueLgSpacingY#r
-InitialText=#BorderColorFPS#
-W=(80 * #SettingsScale#)
-OnSubmitAction=[!WriteKeyValue Variables BorderColorFPS "[$Input]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\fps Counter"]
-OnDismissAction=[!TextEdit:Reset MeterFPSBorderColorValue]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Click to edit. Press Enter to save, or click away to cancel."
-
-[ChipBorderColorFPS] ;Current color; click for preset colors
-Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(#Column2X# + #MeterInputLgSpacingX# + (6 * #SettingsScale#))
-Y=0r
-Shape=Rectangle 0,0,(20 * #SettingsScale#),(20 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color #BorderColorFPS# | StrokeWidth 1 | Stroke Color #InputBorder#
-DynamicVariables=1
-LeftMouseUpAction=#CloseDropDowns#[!SetVariable PickVar "BorderColorFPS"][!SetOption ColorPopBG X "([ChipBorderColorFPS:X] - (6 * #SettingsScale#))"][!SetOption ColorPopBG Y "([ChipBorderColorFPS:Y] > (560 * #SettingsScale#) ? ([ChipBorderColorFPS:Y] - (62 * #SettingsScale#)) : ([ChipBorderColorFPS:Y] + (26 * #SettingsScale#)))"][!SetOption ColorPopBG Shape "Rectangle 0,0,(104 * #SettingsScale#),(56 * #SettingsScale#),#BoxValueMdR# | Fill Color #ListRow# | Stroke Color #InputBorder#"]#HideTips#[!ShowMeterGroup ColorPop][!HideMeterGroup ColorPopAuto][!UpdateMeterGroup ColorPop][!Redraw]
-ToolTipType=1
-ToolTipText="Click for preset colors, or type R,G,B in the box."
-
-;=================================================================
-;--------------------------- Position ----------------------------
-;=================================================================
-;Moved here from the old Position tab. Same grid as the rest of the page:
-;labels at x 40 and 360, boxes at x 190 and 510, rows 40 apart.
-[PositionContainer]
-Meter=Shape
-Container=ContainerSelection
-Shape=Rectangle #Spacing1#,0,#ContainerSelectionW#,(120 * #SettingsScale#) | Fill Color 255,100,100,255 | Stroke Color 0,0,0,0 | Extend Odd
-Y=(280 * #SettingsScale#)
-
-Odd=#Odd#
-
-[PositionTitle]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=#TitleX#
-Y=(290 * #SettingsScale#)
-Text="Position:"
-AntiAlias=1
-
-[PositionInstruction]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TextStyle
-X=#TitleTextGap#R
-Y=(293 * #SettingsScale#)
-Text="The gauge number, and the overlay box size. Press Enter to save."
-AntiAlias=1
-
-;-------------------- Text Offset X ---------------------------
-[TextOffsetXText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=(40 * #SettingsScale#)
-Y=(330 * #SettingsScale#)
-Text="Text Offset X"
-AntiAlias=1
-
-[MeterTextOffsetX]
-Meter=Shape
-Container=ContainerSelection
-X=(190 * #SettingsScale#)
-Y=(325 * #SettingsScale#)
-Shape=Rectangle 0,0,#BoxValueMdW#,#BoxValueMdH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterTextOffsetXValue]
-
-[MeterTextOffsetXValue]
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(31 * #SettingsScale#)r
-Y=#BoxInputMdSpacingY#r
-InitialText=#TextFPSX#
-W=#TextEditMdW#
-InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables TextFPSX "[$Input]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"]
-OnDismissAction=[!TextEdit:Reset MeterTextOffsetXValue]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Click to edit. Press Enter to save, or click away to cancel."
-
-;-------------------- Text Offset Y ---------------------------
-[TextOffsetYText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=(360 * #SettingsScale#)
-Y=(330 * #SettingsScale#)
-Text="Text Offset Y"
-AntiAlias=1
-
-[MeterTextOffsetY]
-Meter=Shape
-Container=ContainerSelection
-X=(510 * #SettingsScale#)
-Y=(325 * #SettingsScale#)
-Shape=Rectangle 0,0,#BoxValueMdW#,#BoxValueMdH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterTextOffsetYValue]
-
-[MeterTextOffsetYValue]
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(31 * #SettingsScale#)r
-Y=#BoxInputMdSpacingY#r
-InitialText=#TextFPSY#
-W=#TextEditMdW#
-InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables TextFPSY "[$Input]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"]
-OnDismissAction=[!TextEdit:Reset MeterTextOffsetYValue]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Click to edit. Press Enter to save, or click away to cancel."
-
-;-------------------- Overlay Width ---------------------------
-[OverlayWText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=(40 * #SettingsScale#)
-Y=(370 * #SettingsScale#)
-Text="Overlay Width"
-AntiAlias=1
-
-[MeterOverlayW]
-Meter=Shape
-Container=ContainerSelection
-X=(190 * #SettingsScale#)
-Y=(365 * #SettingsScale#)
-Shape=Rectangle 0,0,#BoxValueMdW#,#BoxValueMdH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterOverlayWValue]
-
-[MeterOverlayWValue]
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(31 * #SettingsScale#)r
-Y=#BoxInputMdSpacingY#r
-InitialText=#OverlayW#
-W=#TextEditMdW#
-InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables OverlayW "[$Input]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"]
-OnDismissAction=[!TextEdit:Reset MeterOverlayWValue]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Click to edit. Press Enter to save, or click away to cancel."
-
-;-------------------- Overlay Height --------------------------
-[OverlayHText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=(360 * #SettingsScale#)
-Y=(370 * #SettingsScale#)
-Text="Overlay Height"
-AntiAlias=1
-
-[MeterOverlayH]
-Meter=Shape
-Container=ContainerSelection
-X=(510 * #SettingsScale#)
-Y=(365 * #SettingsScale#)
-Shape=Rectangle 0,0,#BoxValueMdW#,#BoxValueMdH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterOverlayHValue]
-
-[MeterOverlayHValue]
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(31 * #SettingsScale#)r
-Y=#BoxInputMdSpacingY#r
-InitialText=#OverlayH#
-W=#TextEditMdW#
-InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables OverlayH "[$Input]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"]
-OnDismissAction=[!TextEdit:Reset MeterOverlayHValue]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Click to edit. Press Enter to save, or click away to cancel."
-
-;------------------------ FontFaceFPS list ------------------------
-[FontFPSDropBox]
-Meter=Shape
-Group=FontFPSDrop
-X=([MeterFontFaceFPS:X])
-Y=([MeterFontFaceFPS:Y] + (32 * #SettingsScale#))
-Shape=Rectangle 0,0,#BoxValueLgW#,(90 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
-Hidden=1
-DynamicVariables=1
-
-[FontFPSDropSegoeUI]
-Meter=String
-MeterStyle=DropDownItemStyle
-Group=FontFPSDrop
-W=(91 * #SettingsScale#)
-X=([FontFPSDropBox:X])
-Y=([FontFPSDropBox:Y] + (15 * #SettingsScale#))
-Text="Segoe UI"
-FontFace=Segoe UI
-ClipString=1
-AntiAlias=1
-DynamicVariables=1
-Hidden=1
-LeftMouseUpAction=[!WriteKeyValue Variables FontFaceFPS "Segoe UI" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "FontFPSDrop"][!Refresh][!Refresh "#ROOTCONFIG#\fps Counter"]
+X=(498 * #SettingsScale#)
+Y=(257 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(92 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!WriteKeyValue Variables FontFaceFPS "Segoe UI" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\fps Counter"]
 ToolTipType=1
 ToolTipText="The Windows font. Even, bold numbers."
 
-[FontFPSDropRoboto]
+[SegFont1Text]
 Meter=String
-MeterStyle=DropDownItemStyle
-Group=FontFPSDrop
-W=(91 * #SettingsScale#)
-X=0r
-Y=(30 * #SettingsScale#)r
-Text="Roboto"
-FontFace=Roboto
-ClipString=1
-AntiAlias=1
-DynamicVariables=1
-Hidden=1
-LeftMouseUpAction=[!WriteKeyValue Variables FontFaceFPS "Roboto" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "FontFPSDrop"][!Refresh][!Refresh "#ROOTCONFIG#\fps Counter"]
+MeterStyle=UiText
+X=(544 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Segoe UI"
+
+[SegFont2]
+Meter=Shape
+X=(590 * #SettingsScale#)
+Y=(257 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!WriteKeyValue Variables FontFaceFPS "Roboto" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\fps Counter"]
 ToolTipType=1
 ToolTipText="Clean and modern. Bundled with the skins."
 
-[FontFPSDropArial]
+[SegFont2Text]
 Meter=String
-MeterStyle=DropDownItemStyle
-Group=FontFPSDrop
-W=(91 * #SettingsScale#)
-X=0r
-Y=(30 * #SettingsScale#)r
-Text="Arial"
-FontFace=Arial
-ClipString=1
-AntiAlias=1
-DynamicVariables=1
-Hidden=1
-LeftMouseUpAction=[!WriteKeyValue Variables FontFaceFPS "Arial" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "FontFPSDrop"][!Refresh][!Refresh "#ROOTCONFIG#\fps Counter"]
+MeterStyle=UiText
+X=(628 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Roboto"
+
+[SegFont3]
+Meter=Shape
+X=(666 * #SettingsScale#)
+Y=(257 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(68 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!WriteKeyValue Variables FontFaceFPS "Arial" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\fps Counter"]
 ToolTipType=1
 ToolTipText="Simple and familiar."
 
-[ColorPopupInclude]
-@IncludeColorPopup=#@#Settings\ColorPopup.inc
+[SegFont3Text]
+Meter=String
+MeterStyle=UiText
+X=(700 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Arial"
+
+;-------------------------- Text offset --------------------------
+
+[LabelOffset]
+Meter=String
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(319 * #SettingsScale#)
+Text="Text offset"
+
+[UnitOffsetX]
+Meter=String
+MeterStyle=UiText
+X=(552.84 * #SettingsScale#)
+Y=(319 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=RIGHTCENTER
+Text="X"
+
+[BoxOffsetX]
+Meter=Shape
+X=(562.84 * #SettingsScale#)
+Y=(301 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(70 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+LeftMouseUpAction=[!TextEdit:Focus InputOffsetX]
+
+[InputOffsetX]
+Meter=TextEdit
+MeterStyle=UiInput
+X=(597.84 * #SettingsScale#)
+Y=(309 * #SettingsScale#)
+W=(50 * #SettingsScale#)
+InitialText=#TextFPSX#
+InputFilter=Decimal
+OnSubmitAction=[!WriteKeyValue Variables TextFPSX "[$Input]" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\vram usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"]
+OnDismissAction=[!TextEdit:Reset InputOffsetX]
+ToolTipType=1
+ToolTipText="Moves the number inside the FPS gauge left or right. Press Enter to save, or click away to cancel."
+
+[UnitOffsetY]
+Meter=String
+MeterStyle=UiText
+X=(656 * #SettingsScale#)
+Y=(319 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=RIGHTCENTER
+Text="Y"
+
+[BoxOffsetY]
+Meter=Shape
+X=(666 * #SettingsScale#)
+Y=(301 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(70 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+LeftMouseUpAction=[!TextEdit:Focus InputOffsetY]
+
+[InputOffsetY]
+Meter=TextEdit
+MeterStyle=UiInput
+X=(701 * #SettingsScale#)
+Y=(309 * #SettingsScale#)
+W=(50 * #SettingsScale#)
+InitialText=#TextFPSY#
+InputFilter=Decimal
+OnSubmitAction=[!WriteKeyValue Variables TextFPSY "[$Input]" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\vram usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"]
+OnDismissAction=[!TextEdit:Reset InputOffsetY]
+ToolTipType=1
+ToolTipText="Moves the number inside the FPS gauge up or down. Press Enter to save, or click away to cancel."
+
+;-------------------------- Overlay size -------------------------
+
+[LabelOverlay]
+Meter=String
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(365 * #SettingsScale#)
+Text="Overlay size"
+
+[UnitOverlayW]
+Meter=String
+MeterStyle=UiText
+X=(552.84 * #SettingsScale#)
+Y=(365 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=RIGHTCENTER
+Text="W"
+
+[BoxOverlayW]
+Meter=Shape
+X=(562.84 * #SettingsScale#)
+Y=(347 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(70 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+LeftMouseUpAction=[!TextEdit:Focus InputOverlayW]
+
+[InputOverlayW]
+Meter=TextEdit
+MeterStyle=UiInput
+X=(597.84 * #SettingsScale#)
+Y=(355 * #SettingsScale#)
+W=(50 * #SettingsScale#)
+InitialText=#OverlayW#
+InputFilter=Decimal
+OnSubmitAction=[!WriteKeyValue Variables OverlayW "[$Input]" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\vram usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"]
+OnDismissAction=[!TextEdit:Reset InputOverlayW]
+ToolTipType=1
+ToolTipText="Width of the FPS overlay box. Press Enter to save, or click away to cancel."
+
+[UnitOverlayH]
+Meter=String
+MeterStyle=UiText
+X=(656 * #SettingsScale#)
+Y=(365 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=RIGHTCENTER
+Text="H"
+
+[BoxOverlayH]
+Meter=Shape
+X=(666 * #SettingsScale#)
+Y=(347 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(70 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+LeftMouseUpAction=[!TextEdit:Focus InputOverlayH]
+
+[InputOverlayH]
+Meter=TextEdit
+MeterStyle=UiInput
+X=(701 * #SettingsScale#)
+Y=(355 * #SettingsScale#)
+W=(50 * #SettingsScale#)
+InitialText=#OverlayH#
+InputFilter=Decimal
+OnSubmitAction=[!WriteKeyValue Variables OverlayH "[$Input]" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\vram usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"]
+OnDismissAction=[!TextEdit:Reset InputOverlayH]
+ToolTipType=1
+ToolTipText="Height of the FPS overlay box. Press Enter to save, or click away to cancel."
+
+;-------- Auto or one color, for the text and for the bar --------
+
+[LabelFPS]
+Meter=String
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(411 * #SettingsScale#)
+Text="FPS color"
+
+[UnitFPSText]
+Meter=String
+MeterStyle=UiText
+X=(386 * #SettingsScale#)
+Y=(411 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=RIGHTCENTER
+Text="Text"
+
+[SegFPSTextTrack]
+Meter=Shape
+X=(396 * #SettingsScale#)
+Y=(393 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(140 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+
+[SegFPSText1]
+Meter=Shape
+X=(398 * #SettingsScale#)
+Y=(395 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(50 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('FontColorFPS', 'auto')"]
+ToolTipType=1
+ToolTipText="Auto: the FPS numbers take the color of the level they are at."
+
+[SegFPSText1Text]
+Meter=String
+MeterStyle=UiText
+X=(423 * #SettingsScale#)
+Y=(411 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Auto"
+
+[SegFPSText2]
+Meter=Shape
+X=(448 * #SettingsScale#)
+Y=(395 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(86 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('FontColorFPS', 'one')"]
+ToolTipType=1
+ToolTipText="One color: the FPS numbers take the same color all the time. Pick it below."
+
+[SegFPSText2Text]
+Meter=String
+MeterStyle=UiText
+X=(491 * #SettingsScale#)
+Y=(411 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="One color"
+
+[UnitFPSBar]
+Meter=String
+MeterStyle=UiText
+X=(586 * #SettingsScale#)
+Y=(411 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=RIGHTCENTER
+Text="Bar"
+
+[SegFPSBarTrack]
+Meter=Shape
+X=(596 * #SettingsScale#)
+Y=(393 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(140 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+
+[SegFPSBar1]
+Meter=Shape
+X=(598 * #SettingsScale#)
+Y=(395 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(50 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('RingColorFPS', 'auto')"]
+ToolTipType=1
+ToolTipText="Auto: the ring or honeycomb of the FPS gauge takes the color of the level they are at."
+
+[SegFPSBar1Text]
+Meter=String
+MeterStyle=UiText
+X=(623 * #SettingsScale#)
+Y=(411 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Auto"
+
+[SegFPSBar2]
+Meter=Shape
+X=(648 * #SettingsScale#)
+Y=(395 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(86 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('RingColorFPS', 'one')"]
+ToolTipType=1
+ToolTipText="One color: the ring or honeycomb of the FPS gauge takes the same color all the time. Pick it below."
+
+[SegFPSBar2Text]
+Meter=String
+MeterStyle=UiText
+X=(691 * #SettingsScale#)
+Y=(411 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="One color"
+
+;--------------------------- FPS colors --------------------------
+
+[LabelFPSColors]
+Meter=String
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(465 * #SettingsScale#)
+Text="FPS"
+
+[SwatchPercentLevel1FPS]
+Meter=Shape
+X=(309 * #SettingsScale#)
+Y=(445 * #SettingsScale#)
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Ring=StrokeWidth 0
+Dot=Fill Color #PercentLevel1FPS#
+DynamicVariables=1
+LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('PercentLevel1FPS')"]
+ToolTipType=1
+ToolTipText="Up to 20 FPS."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
+
+[SwatchPercentLevel1FPSText]
+Meter=String
+MeterStyle=UiText
+X=(329 * #SettingsScale#)
+Y=(492 * #SettingsScale#)
+FontSize=(9.38 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Level 1"
+
+[SwatchPercentLevel2FPS]
+Meter=Shape
+X=(367 * #SettingsScale#)
+Y=(445 * #SettingsScale#)
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Ring=StrokeWidth 0
+Dot=Fill Color #PercentLevel2FPS#
+DynamicVariables=1
+LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('PercentLevel2FPS')"]
+ToolTipType=1
+ToolTipText="21 to 50 FPS."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
+
+[SwatchPercentLevel2FPSText]
+Meter=String
+MeterStyle=UiText
+X=(387 * #SettingsScale#)
+Y=(492 * #SettingsScale#)
+FontSize=(9.38 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Level 2"
+
+[SwatchPercentLevel3FPS]
+Meter=Shape
+X=(425 * #SettingsScale#)
+Y=(445 * #SettingsScale#)
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Ring=StrokeWidth 0
+Dot=Fill Color #PercentLevel3FPS#
+DynamicVariables=1
+LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('PercentLevel3FPS')"]
+ToolTipType=1
+ToolTipText="51 to 70 FPS."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
+
+[SwatchPercentLevel3FPSText]
+Meter=String
+MeterStyle=UiText
+X=(445 * #SettingsScale#)
+Y=(492 * #SettingsScale#)
+FontSize=(9.38 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Level 3"
+
+[SwatchPercentLevel4FPS]
+Meter=Shape
+X=(483 * #SettingsScale#)
+Y=(445 * #SettingsScale#)
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Ring=StrokeWidth 0
+Dot=Fill Color #PercentLevel4FPS#
+DynamicVariables=1
+LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('PercentLevel4FPS')"]
+ToolTipType=1
+ToolTipText="Above 70 FPS."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
+
+[SwatchPercentLevel4FPSText]
+Meter=String
+MeterStyle=UiText
+X=(503 * #SettingsScale#)
+Y=(492 * #SettingsScale#)
+FontSize=(9.38 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Level 4"
+
+[SwatchFontColorFPS]
+Meter=Shape
+X=(541 * #SettingsScale#)
+Y=(445 * #SettingsScale#)
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Ring=StrokeWidth 0
+Dot=Fill Color #FontColorFPS#
+DynamicVariables=1
+LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('FontColorFPS')"]
+ToolTipType=1
+ToolTipText="The number on the FPS gauge and the overlay. Auto follows the FPS level."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
+
+[SwatchFontColorFPSAuto]
+Meter=String
+MeterStyle=UiText
+X=(561 * #SettingsScale#)
+Y=(465 * #SettingsScale#)
+FontSize=(8.25 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Auto"
+Hidden=1
+
+[SwatchFontColorFPSText]
+Meter=String
+MeterStyle=UiText
+X=(561 * #SettingsScale#)
+Y=(492 * #SettingsScale#)
+FontSize=(9.38 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Text"
+
+[SwatchRingColorFPS]
+Meter=Shape
+X=(599 * #SettingsScale#)
+Y=(445 * #SettingsScale#)
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Ring=StrokeWidth 0
+Dot=Fill Color #RingColorFPS#
+DynamicVariables=1
+LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('RingColorFPS')"]
+ToolTipType=1
+ToolTipText="The ring or honeycomb of the FPS gauge. Auto follows the FPS level."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
+
+[SwatchRingColorFPSAuto]
+Meter=String
+MeterStyle=UiText
+X=(619 * #SettingsScale#)
+Y=(465 * #SettingsScale#)
+FontSize=(8.25 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Auto"
+Hidden=1
+
+[SwatchRingColorFPSText]
+Meter=String
+MeterStyle=UiText
+X=(619 * #SettingsScale#)
+Y=(492 * #SettingsScale#)
+FontSize=(9.38 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Bar"
+
+;-------------------------- Other colors -------------------------
+
+[LabelOtherColors]
+Meter=String
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(527 * #SettingsScale#)
+Text="Other"
+
+[SwatchBGColorFPS]
+Meter=Shape
+X=(309 * #SettingsScale#)
+Y=(507 * #SettingsScale#)
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Ring=StrokeWidth 0
+Dot=Fill Color #BGColorFPS#
+DynamicVariables=1
+LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('BGColorFPS')"]
+ToolTipType=1
+ToolTipText="The box behind the FPS overlay."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
+
+[SwatchBGColorFPSText]
+Meter=String
+MeterStyle=UiText
+X=(329 * #SettingsScale#)
+Y=(554 * #SettingsScale#)
+FontSize=(9.38 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Back"
+
+[SwatchGearTint]
+Meter=Shape
+X=(367 * #SettingsScale#)
+Y=(507 * #SettingsScale#)
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Ring=StrokeWidth 0
+Dot=Fill Color #GearTint#
+DynamicVariables=1
+LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('GearTint')"]
+ToolTipType=1
+ToolTipText="The gear on the FPS overlay."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
+
+[SwatchGearTintText]
+Meter=String
+MeterStyle=UiText
+X=(387 * #SettingsScale#)
+Y=(554 * #SettingsScale#)
+FontSize=(9.38 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Gear"
+
+[SwatchFPSIconTint]
+Meter=Shape
+X=(425 * #SettingsScale#)
+Y=(507 * #SettingsScale#)
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Ring=StrokeWidth 0
+Dot=Fill Color #FPSIconTint#
+DynamicVariables=1
+LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('FPSIconTint')"]
+ToolTipType=1
+ToolTipText="The icon on the FPS gauge."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
+
+[SwatchFPSIconTintText]
+Meter=String
+MeterStyle=UiText
+X=(445 * #SettingsScale#)
+Y=(554 * #SettingsScale#)
+FontSize=(9.38 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Icon"
+
+[SwatchBorderColorFPS]
+Meter=Shape
+X=(483 * #SettingsScale#)
+Y=(507 * #SettingsScale#)
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Ring=StrokeWidth 0
+Dot=Fill Color #BorderColorFPS#
+DynamicVariables=1
+LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('BorderColorFPS')"]
+ToolTipType=1
+ToolTipText="The outline around the FPS number."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
+
+[SwatchBorderColorFPSText]
+Meter=String
+MeterStyle=UiText
+X=(503 * #SettingsScale#)
+Y=(554 * #SettingsScale#)
+FontSize=(9.38 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Border"
+
+;------------------------ The page script ------------------------
+
+; Choice: control|variable|values. Color: variable|name|skins to refresh|file|Auto kind.
+[SettingsPage]
+Measure=Script
+ScriptFile=#@#Scripts\SettingsPage.lua
+UpdateDivider=-1
+Choice1=Font|FontFaceFPS|Segoe UI|Roboto|Arial
+AutoText1=PvFPS1|FontColorFPS|PercentLevel1FPS
+AutoText2=PvFPS2|FontColorFPS|PercentLevel2FPS
+AutoText3=PvFPS3|FontColorFPS|PercentLevel3FPS
+AutoText4=PvFPS4|FontColorFPS|PercentLevel4FPS
+AutoText5=PvOverlayText|FontColorFPS|PercentLevel4FPS
+AutoTint1=PvG1ArcImage|RingColorFPS|PercentLevel1FPS|ActiveStyle|Gauge
+AutoTint2=PvG1Back|RingColorFPS|PercentLevel1FPS|ActiveStyle|Honeycomb
+AutoTint3=PvG2ArcImage|RingColorFPS|PercentLevel2FPS|ActiveStyle|Gauge
+AutoTint4=PvG2Back|RingColorFPS|PercentLevel2FPS|ActiveStyle|Honeycomb
+AutoTint5=PvG3ArcImage|RingColorFPS|PercentLevel3FPS|ActiveStyle|Gauge
+AutoTint6=PvG3Back|RingColorFPS|PercentLevel3FPS|ActiveStyle|Honeycomb
+AutoTint7=PvG4ArcImage|RingColorFPS|PercentLevel4FPS|ActiveStyle|Gauge
+AutoTint8=PvG4Back|RingColorFPS|PercentLevel4FPS|ActiveStyle|Honeycomb
+Auto1=FPSText|FontColorFPS
+Auto2=FPSBar|RingColorFPS
+PickName=UiPickFPS
+Color1=PercentLevel1FPS|FPS level 1|F|Gauges\Settings\VariablesUser.user.inc|
+Color2=PercentLevel2FPS|FPS level 2|F|Gauges\Settings\VariablesUser.user.inc|
+Color3=PercentLevel3FPS|FPS level 3|F|Gauges\Settings\VariablesUser.user.inc|
+Color4=PercentLevel4FPS|FPS level 4|F|Gauges\Settings\VariablesUser.user.inc|
+Color5=FontColorFPS|FPS text|F|Gauges\Settings\VariablesUser.user.inc|level
+Color6=RingColorFPS|FPS bar|F|Gauges\Settings\VariablesUser.user.inc|level
+Color7=BGColorFPS|Background|F|Gauges\Settings\VariablesUser.user.inc|
+Color8=GearTint|Gear|F|Gauges\Settings\VariablesUser.user.inc|
+Color9=FPSIconTint|Icon|F|Gauges\Settings\VariablesUser.user.inc|
+Color10=BorderColorFPS|Text border|F|Gauges\Settings\VariablesUser.user.inc|
+RefreshF=fps Counter
+
+;-------------------------- Color editor -------------------------
+
+[PageColorEditor]
+@includeColorEditor=#@#Settings\Rings\ColorEditor.inc
+
+;------------------------ Restore defaults -----------------------
+
+[PageDefaults]
+@includeDefaults=#SKINSPATH##ROOTCONFIG#\Settings\Defaults\Default.inc

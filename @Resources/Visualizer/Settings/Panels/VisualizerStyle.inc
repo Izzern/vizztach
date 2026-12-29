@@ -1,240 +1,292 @@
+;=================================================================
+;----------------- Settings > Visualizer > Style -----------------
+;=================================================================
+; Included by Settings\Rings\Window.inc. The window frame, colors and
+; shared text styles are there. SettingsPage.lua marks the picked options.
+
 [Variables]
-; Shared preset color pop-up (Settings\ColorPopup.inc): which setting it
-; writes (set by the color chips), where it saves and what it refreshes.
-PickVar=BarColor
-PickFile=#@#Visualizer\Settings\VariablesUser.user.inc
-PickRefresh=[!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
-; Your own background pictures go in this folder (Open Folder button below)
-BGFolder=#@#Visualizer\Backgrounds\
-; Defaults for settings files written before these existed
-BGType=Image
-FillType=Classic
-; The wash over options that are not in use, for light (0) and dark (1) mode
-Wash0=255,255,255,160
-Wash1=20,20,20,150
 @includeHardware=#@#Gauges\Settings\VariablesHardware.inc
 @includeUserVars=#@#Visualizer\Settings\VariablesUser.inc
-@includeSettingsVars=#@#Settings\SettingsVariables.inc
-@includeDefaults=#SKINSPATH##ROOTCONFIG#\Settings\Defaults\Default.inc
+UiSkin=Visualizer
+UiTab=Style
+UiSkinAccent=177,133,240
+@includeUiAccent=#@#Settings\Rings\Accent-#UiTheme#.inc
+UiSystemPage=Visualizer\Settings\Panels\VisualizerSystem
+UiStylePage=Visualizer\Settings\Panels\VisualizerStyle
+UiResetText=The style, colors, size and pictures go back to how they shipped.
+UiResetAction=[!CommandMeasure ResetVisualizer "Reset()"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh]
+BGFolder=#@#Visualizer\Backgrounds\
 
-[SelectionFrame]
-Meter=Image
-ImageName=#@#Visualizer\Settings\Panels\Index_4-3.png
-GrayScale=1
-ImageTint=#ColorTint#,#FrameAlpha#
-Y=#SelectionFrameY#
-H=#SelectionFrameH#
-W=#SelectionFrameW#
-AntiAlias=1
+;------------------------- Title and tabs ------------------------
 
-[TabSystem] 
+[PageTitle]
+Meter=String
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(38 * #SettingsScale#)
+FontSize=(18.75 * #SettingsScale#)
+StringStyle=BOLD
+Text="Visualizer"
+
+[TabSystem]
 Meter=Shape
-Shape=Rectangle 0,0,#SideTabW#,#SideTabH# | Extend SideTab
-X=#SideTabX#
-Y=#SideTabY#
-LeftMouseUpAction=[!WriteKeyValue Variables Selection "Visualizer\Settings\Panels\VisualizerSystem" "#@#Settings\Selection.user.inc"][!Refresh]
+X=(382 * #SettingsScale#)
+Y=(18 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(98 * #SettingsScale#),(40 * #SettingsScale#),(Min(20, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!WriteKeyValue Variables Selection "#UiSystemPage#" "#@#Settings\Selection.user.inc"][!Refresh]
 
-SideTab=#SideTab#
+[TabSystemText]
+Meter=String
+MeterStyle=UiText
+X=(431 * #SettingsScale#)
+Y=(38 * #SettingsScale#)
+FontSize=(12 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=CENTERCENTER
+Text="System"
 
 [TabStyle]
 Meter=Shape
-Shape=Rectangle 0,0,#SideTabW#,#SideTabH# | Extend SideTab
-X=0r
-Y=#SideTabH#r
-;LeftMouseUpAction=[!WriteKeyValue Variables Selection "Visualizer\Settings\Panels\VisualizerStyle" "#@#Settings\Selection.user.inc"][!Refresh]
+X=(484 * #SettingsScale#)
+Y=(18 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(80 * #SettingsScale#),(40 * #SettingsScale#),(Min(20, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color #UiAccent# | StrokeWidth 0
 
-SideTab=#SideTab#
+[TabStyleText]
+Meter=String
+MeterStyle=UiText
+X=(524 * #SettingsScale#)
+Y=(38 * #SettingsScale#)
+FontSize=(12 * #SettingsScale#)
+FontColor=#UiOnAccent#
+StringAlign=CENTERCENTER
+StringStyle=BOLD
+Text="Style"
 
-;=================================================================
-; Three sections, each one band with a heading, like the other Style pages:
-; Background, Fill & Bars and Reflection. Everything saves to VariablesUser.user.inc.
-; Options that are not in use are dimmed by a wash (the Off group) that
-; BGPicker.lua shows; hover it to see why.
-;=================================================================
+;---------------------------- Preview ----------------------------
 
-[];===============================================================
-;-------------------------- Background ---------------------------
-;=================================================================
-
-[BackgroundContainer]
+[PreviewStrip]
 Meter=Shape
-Container=ContainerSelection
-Shape=Rectangle 0,0,#ContainerSelectionW#,(215 * #SettingsScale#) | Extend Odd
-X=0
-Y=(0 * #SettingsScale#)
-Odd=#Odd#
+X=(238 * #SettingsScale#)
+Y=(76 * #SettingsScale#)
+Shape=Rectangle 0,0,(816 * #SettingsScale#),(158 * #SettingsScale#),(Min(20, #UiRoundCard#) * #SettingsScale#) | Fill Color #UiStrip# | StrokeWidth 0
 
-[BackgroundTitle]
+[PagePreview]
+@includePreview=#@#Settings\Rings\Preview-Visualizer-#Selection#.inc
+
+;------------------------------ Fill -----------------------------
+
+[LabelFill]
 Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=#TitleX#
-Y=(10 * #SettingsScale#)
-Text="Background:"
-AntiAlias=1
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+Text="Fill"
 
-[BackgroundInstruction]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TextStyle
-X=#TitleTextGap#R
-Y=(13 * #SettingsScale#)
-Text="What sits behind the Visualizer, at the Opacity you set."
-AntiAlias=1
-
-[BGSelectionText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=(40 * #SettingsScale#)
-Y=(50 * #SettingsScale#)
-Text="Type"
-AntiAlias=1
-
-[BGTypeLabel] ;The background type as shown: Color reads Solid Color, Image reads Picture
-Measure=String
-String=#BGType#
-RegExpSubstitute=1
-Substitute="^Color$":"Solid Color","^Image$":"Picture"
-UpdateDivider=-1
-
-[BGDropDown]
+[SegFillTrack]
 Meter=Shape
-Group=Tips
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-X=(#ContainerSelectionX# + (190 * #SettingsScale#))
-Y=(#ContainerSelectionY# + (45 * #SettingsScale#))
-DynamicVariables=1
-LeftMouseUpAction=[!HideMeterGroup "ColorPop"][!HideMeterGroup "FillDrop"]#HideTips#[!ToggleMeterGroup "BGDrop"][!UpdateMeter *][!Redraw]
-ToolTipType=1
-ToolTipText="What sits behind the Visualizer: nothing, one color or a picture."
+X=(404 * #SettingsScale#)
+Y=(255 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(332 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 
-[BGDropDownText]
-Meter=String
-Group=Tips
-MeterStyle=DisplayStyle
-StringAlign=LEFTCENTER
-X=([BGDropDown:X] + (12 * #SettingsScale#))
-Y=([BGDropDown:Y] + (15 * #SettingsScale#))
-MeasureName=BGTypeLabel
-Text="%1"
-AntiAlias=1
-DynamicVariables=1
-LeftMouseUpAction=[!HideMeterGroup "ColorPop"][!HideMeterGroup "FillDrop"]#HideTips#[!ToggleMeterGroup "BGDrop"][!UpdateMeter *][!Redraw]
-ToolTipType=1
-ToolTipText="What sits behind the Visualizer: nothing, one color or a picture."
-
-[BGDropDownCarrot]
-Meter=String
-Group=Tips
-MeterStyle=DisplayStyle
-StringAlign=RIGHTCENTER
-Text="[\x25BE]"
-AntiAlias=1
-X=([BGDropDown:X] + (105 * #SettingsScale#))
-Y=([BGDropDown:Y] + (15 * #SettingsScale#))
-DynamicVariables=1
-LeftMouseUpAction=[!HideMeterGroup "ColorPop"][!HideMeterGroup "FillDrop"]#HideTips#[!ToggleMeterGroup "BGDrop"][!UpdateMeter *][!Redraw]
-ToolTipType=1
-ToolTipText="What sits behind the Visualizer: nothing, one color or a picture."
-
-[BGOpacityText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=(360 * #SettingsScale#)
-Y=(50 * #SettingsScale#)
-Text="Opacity (%)"
-AntiAlias=1
-
-[MeterBGOpacity]
+[SegFill1]
 Meter=Shape
-Container=ContainerSelection
-X=(510 * #SettingsScale#)
-Y=(45 * #SettingsScale#)
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterBGOpacityValue]
-
-[MeterBGOpacityValue]
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(567 * #SettingsScale#)
-Y=(50 * #SettingsScale#)
-InitialText=#BGOpacity#
-W=(80 * #SettingsScale#)
-InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables BGOpacity "[$Input]" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
-OnDismissAction=[!TextEdit:Reset MeterBGOpacityValue]
-AntiAlias=1
+X=(406 * #SettingsScale#)
+Y=(257 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(68 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!WriteKeyValue Variables FillType "Solid" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh]
 ToolTipType=1
-ToolTipText="How solid the background color or picture is: 0 is clear, 100 is solid. Click to edit. Press Enter to save, or click away to cancel."
+ToolTipText="The Main Color."
 
-[BGPictureText]
+[SegFill1Text]
 Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=(40 * #SettingsScale#)
-Y=(93 * #SettingsScale#)
+MeterStyle=UiText
+X=(440 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Solid"
+
+[SegFill2]
+Meter=Shape
+X=(474 * #SettingsScale#)
+Y=(257 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(92 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!WriteKeyValue Variables FillType "Gradient" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh]
+ToolTipType=1
+ToolTipText="The three gradient colors, bottom to top. The Spectrogram uses them from quiet to loud."
+
+[SegFill2Text]
+Meter=String
+MeterStyle=UiText
+X=(520 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Gradient"
+
+[SegFill3]
+Meter=Shape
+X=(566 * #SettingsScale#)
+Y=(257 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(84 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!WriteKeyValue Variables FillType "Picture" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh]
+ToolTipType=1
+ToolTipText="A picture shows through the bars. Spectrum and Peaks only."
+
+[SegFill3Text]
+Meter=String
+MeterStyle=UiText
+X=(608 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+StringAlign=CENTERCENTER
 Text="Picture"
-AntiAlias=1
+
+[SegFill4]
+Meter=Shape
+X=(650 * #SettingsScale#)
+Y=(257 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(84 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!WriteKeyValue Variables FillType "Classic" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh]
+ToolTipType=1
+ToolTipText="A rainbow, blue for quiet to red for loud."
+
+[SegFill4Text]
+Meter=String
+MeterStyle=UiText
+X=(692 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Classic"
+
+;--------------------------- Background --------------------------
+
+[LabelBack]
+Meter=String
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(319 * #SettingsScale#)
+Text="Background"
+
+[SegBackTrack]
+Meter=Shape
+X=(521 * #SettingsScale#)
+Y=(301 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(215 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+
+[SegBack1]
+Meter=Shape
+X=(523 * #SettingsScale#)
+Y=(303 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(59 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!WriteKeyValue Variables BGType "None" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh]
+ToolTipType=1
+ToolTipText="Nothing behind the Visualizer."
+
+[SegBack1Text]
+Meter=String
+MeterStyle=UiText
+X=(552.5 * #SettingsScale#)
+Y=(319 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="None"
+
+[SegBack2]
+Meter=Shape
+X=(582 * #SettingsScale#)
+Y=(303 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(68 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!WriteKeyValue Variables BGType "Color" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh]
+ToolTipType=1
+ToolTipText="One color behind the Visualizer, at the Opacity you set."
+
+[SegBack2Text]
+Meter=String
+MeterStyle=UiText
+X=(616 * #SettingsScale#)
+Y=(319 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Solid"
+
+[SegBack3]
+Meter=Shape
+X=(650 * #SettingsScale#)
+Y=(303 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(84 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!WriteKeyValue Variables BGType "Image" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh]
+ToolTipType=1
+ToolTipText="A picture behind the Visualizer, at the Opacity you set."
+
+[SegBack3Text]
+Meter=String
+MeterStyle=UiText
+X=(692 * #SettingsScale#)
+Y=(319 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Picture"
+
+;----- Picture: which one, the arrows, Browse and the folder -----
+
+[LabelPicture]
+Meter=String
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(365 * #SettingsScale#)
+Text="Picture"
 
 [PicTargetBG]
 Meter=Shape
-Container=ContainerSelection
-Group=PicSwitch | Tips
-X=(40 * #SettingsScale#)
-Y=(121 * #SettingsScale#)
-Shape=Rectangle 0,0,(84 * #SettingsScale#),#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
+X=(300 * #SettingsScale#)
+Y=(349 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(58 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+Group=PicSwitch
 Hidden=1
-LeftMouseUpAction=#CloseDropDowns#[!CommandMeasure BGPicker "Target('BG')"]
+LeftMouseUpAction=[!CommandMeasure BGPicker "Target('BG')"]
 ToolTipType=1
 ToolTipText="Edit the background picture. Both the background and the fill use a picture."
 
 [PicTargetBGText]
 Meter=String
-Container=ContainerSelection
-Group=PicSwitch | Tips
-MeterStyle=DisplayStyle
+MeterStyle=UiText
+X=(329 * #SettingsScale#)
+Y=(365 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
 StringAlign=CENTERCENTER
-X=(82.0 * #SettingsScale#)
-Y=(136 * #SettingsScale#)
-Text="Background"
+Text="Back"
+Group=PicSwitch
 Hidden=1
-AntiAlias=1
-LeftMouseUpAction=#CloseDropDowns#[!CommandMeasure BGPicker "Target('BG')"]
-ToolTipType=1
-ToolTipText="Edit the background picture. Both the background and the fill use a picture."
 
 [PicTargetFill]
 Meter=Shape
-Container=ContainerSelection
-Group=PicSwitch | Tips
-X=(128 * #SettingsScale#)
-Y=(121 * #SettingsScale#)
-Shape=Rectangle 0,0,(50 * #SettingsScale#),#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
+X=(360 * #SettingsScale#)
+Y=(349 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(48 * #SettingsScale#),(32 * #SettingsScale#),(Min(16, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+Group=PicSwitch
 Hidden=1
-LeftMouseUpAction=#CloseDropDowns#[!CommandMeasure BGPicker "Target('Fill')"]
+LeftMouseUpAction=[!CommandMeasure BGPicker "Target('Fill')"]
 ToolTipType=1
-ToolTipText="Edit the picture the bars show (Picture fill). Both the background and the fill use a picture."
+ToolTipText="Edit the picture the bars show. Both the background and the fill use a picture."
 
 [PicTargetFillText]
 Meter=String
-Container=ContainerSelection
-Group=PicSwitch | Tips
-MeterStyle=DisplayStyle
+MeterStyle=UiText
+X=(384 * #SettingsScale#)
+Y=(365 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
 StringAlign=CENTERCENTER
-X=(153.0 * #SettingsScale#)
-Y=(136 * #SettingsScale#)
 Text="Fill"
+Group=PicSwitch
 Hidden=1
-AntiAlias=1
-LeftMouseUpAction=#CloseDropDowns#[!CommandMeasure BGPicker "Target('Fill')"]
-ToolTipType=1
-ToolTipText="Edit the picture the bars show (Picture fill). Both the background and the fill use a picture."
-
-; Lists the Backgrounds folder, and shows the Windows file picker. RunCommand ships with Rainmeter.
 
 [BGListCmd]
 Measure=Plugin
@@ -262,1050 +314,642 @@ UpdateDivider=-1
 
 [BGPrev]
 Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(190 * #SettingsScale#)
-Y=(105 * #SettingsScale#)
-Shape=Rectangle 0,0,(24 * #SettingsScale#),#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!CommandMeasure BGPicker "Step(-1)"]
+X=(416 * #SettingsScale#)
+Y=(349 * #SettingsScale#)
+Shape=#UiDot16_16_15# | Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure BGPicker "Step(-1)"]
 ToolTipType=1
 ToolTipText="Previous picture in the Backgrounds folder"
+Hex16_16_15=(16 * #SettingsScale#),(-0.8 * #SettingsScale#) | LineTo (30.55 * #SettingsScale#),(7.6 * #SettingsScale#) | LineTo (30.55 * #SettingsScale#),(24.4 * #SettingsScale#) | LineTo (16 * #SettingsScale#),(32.8 * #SettingsScale#) | LineTo (1.45 * #SettingsScale#),(24.4 * #SettingsScale#) | LineTo (1.45 * #SettingsScale#),(7.6 * #SettingsScale#) | ClosePath 1
 
-[BGPrevText]
-Meter=String
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle
-StringAlign=CENTERCENTER
-X=(202.0 * #SettingsScale#)
-Y=(120 * #SettingsScale#)
-Text="[\x25C2]"
-LeftMouseUpAction=#CloseDropDowns#[!CommandMeasure BGPicker "Step(-1)"]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Previous picture in the Backgrounds folder"
-
-[BGPreview]
+[BGPrevIcon]
 Meter=Image
-Group=Tips
-Container=ContainerSelection
-ImageName=#BGImage#
-X=(218 * #SettingsScale#)
-Y=(88 * #SettingsScale#)
-W=(112 * #SettingsScale#)
-H=(63 * #SettingsScale#)
-PreserveAspectRatio=2
-DynamicVariables=1
-LeftMouseUpAction=#CloseDropDowns#[!CommandMeasure BGBrowseCmd "Run"]
-ToolTipType=1
-ToolTipText="The picture in use. Click to browse for another."
-
-[BGPreviewFrame]
-Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(218 * #SettingsScale#)
-Y=(88 * #SettingsScale#)
-Shape=Rectangle 0,0,(112 * #SettingsScale#),(63 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 1 | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!CommandMeasure BGBrowseCmd "Run"]
-ToolTipType=1
-ToolTipText="The picture in use. Click to browse for another."
+ImageName=#UiImages#left.png
+ImageTint=#UiText#
+X=(424 * #SettingsScale#)
+Y=(357 * #SettingsScale#)
+W=(16 * #SettingsScale#)
+H=(16 * #SettingsScale#)
 
 [BGNext]
 Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(334 * #SettingsScale#)
-Y=(105 * #SettingsScale#)
-Shape=Rectangle 0,0,(24 * #SettingsScale#),#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!CommandMeasure BGPicker "Step(1)"]
+X=(516 * #SettingsScale#)
+Y=(349 * #SettingsScale#)
+Shape=#UiDot16_16_15# | Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure BGPicker "Step(1)"]
 ToolTipType=1
 ToolTipText="Next picture in the Backgrounds folder"
+Hex16_16_15=(16 * #SettingsScale#),(-0.8 * #SettingsScale#) | LineTo (30.55 * #SettingsScale#),(7.6 * #SettingsScale#) | LineTo (30.55 * #SettingsScale#),(24.4 * #SettingsScale#) | LineTo (16 * #SettingsScale#),(32.8 * #SettingsScale#) | LineTo (1.45 * #SettingsScale#),(24.4 * #SettingsScale#) | LineTo (1.45 * #SettingsScale#),(7.6 * #SettingsScale#) | ClosePath 1
 
-[BGNextText]
-Meter=String
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle
-StringAlign=CENTERCENTER
-X=(346.0 * #SettingsScale#)
-Y=(120 * #SettingsScale#)
-Text="[\x25B8]"
-LeftMouseUpAction=#CloseDropDowns#[!CommandMeasure BGPicker "Step(1)"]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Next picture in the Backgrounds folder"
+[BGNextIcon]
+Meter=Image
+ImageName=#UiImages#right.png
+ImageTint=#UiText#
+X=(524 * #SettingsScale#)
+Y=(357 * #SettingsScale#)
+W=(16 * #SettingsScale#)
+H=(16 * #SettingsScale#)
 
-[BGPictureName] ;Up to 40 characters; the full path is in the tooltip
-Meter=String
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle
-StringAlign=LEFT
-X=(368 * #SettingsScale#)
-Y=(92 * #SettingsScale#)
-W=(272 * #SettingsScale#)
-ClipString=1
-Text=""
-AntiAlias=1
-DynamicVariables=1
+[BGPreview]
+Meter=Image
+ImageName=#BGImage#
+PreserveAspectRatio=2
+X=(450 * #SettingsScale#)
+Y=(347 * #SettingsScale#)
+W=(64 * #SettingsScale#)
+H=(36 * #SettingsScale#)
+LeftMouseUpAction=[!CommandMeasure BGBrowseCmd "Run"]
 ToolTipType=1
-ToolTipText=""
+ToolTipText="The picture in use. Click to browse for another."
 
 [BGBrowse]
 Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(368 * #SettingsScale#)
-Y=(121 * #SettingsScale#)
-Shape=Rectangle 0,0,(90 * #SettingsScale#),#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!CommandMeasure BGBrowseCmd "Run"]
+X=(556 * #SettingsScale#)
+Y=(347 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(96 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+LeftMouseUpAction=[!CommandMeasure BGBrowseCmd "Run"]
 ToolTipType=1
 ToolTipText="Pick a picture from anywhere on your PC."
 
 [BGBrowseText]
 Meter=String
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle
+MeterStyle=UiText
+X=(604 * #SettingsScale#)
+Y=(365 * #SettingsScale#)
 StringAlign=CENTERCENTER
-X=(413.0 * #SettingsScale#)
-Y=(136 * #SettingsScale#)
 Text="Browse..."
-LeftMouseUpAction=#CloseDropDowns#[!CommandMeasure BGBrowseCmd "Run"]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Pick a picture from anywhere on your PC."
 
 [BGOpenFolder]
 Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(464 * #SettingsScale#)
-Y=(121 * #SettingsScale#)
-Shape=Rectangle 0,0,(70 * #SettingsScale#),#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#["#BGFolder#"]
+X=(658 * #SettingsScale#)
+Y=(347 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(78 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+LeftMouseUpAction=["#BGFolder#"]
 ToolTipType=1
 ToolTipText="Open the Backgrounds folder. Pictures you add there show up with the arrows."
 
 [BGOpenFolderText]
 Meter=String
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle
+MeterStyle=UiText
+X=(697 * #SettingsScale#)
+Y=(365 * #SettingsScale#)
 StringAlign=CENTERCENTER
-X=(499.0 * #SettingsScale#)
-Y=(136 * #SettingsScale#)
 Text="Folder"
-LeftMouseUpAction=#CloseDropDowns#["#BGFolder#"]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Open the Backgrounds folder. Pictures you add there show up with the arrows."
 
-[BGColorRGBText]
+;---------------------------- Opacity ----------------------------
+
+[LabelOpacity]
 Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=(40 * #SettingsScale#)
-Y=(170 * #SettingsScale#)
-Text="Solid Color"
-AntiAlias=1
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(411 * #SettingsScale#)
+Text="Opacity"
 
-[MeterBGColorRGB]
-Meter=Shape
-Container=ContainerSelection
-X=(190 * #SettingsScale#)
-Y=(165 * #SettingsScale#)
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterBGColorRGBValue]
-
-[ChipBGColorRGB] ;Current color; click for preset colors
-Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(196 * #SettingsScale#)
-Y=(170 * #SettingsScale#)
-Shape=Rectangle 0,0,(20 * #SettingsScale#),(20 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color #BGColorRGB# | StrokeWidth 1 | Stroke Color #InputBorder#
-DynamicVariables=1
-LeftMouseUpAction=#CloseDropDowns#[!SetVariable PickVar "BGColorRGB"][!SetOption ColorPopBG X "(#ContainerSelectionX# + (190 * #SettingsScale#))"][!SetOption ColorPopBG Y "(#ContainerSelectionY# + (196 * #SettingsScale#))"][!SetOption ColorPopBG Shape "Rectangle 0,0,(104 * #SettingsScale#),(56 * #SettingsScale#),#BoxValueMdR# | Fill Color #ListRow# | Stroke Color #InputBorder#"][!UpdateMeter ColorPopBG]#HideTips#[!ShowMeterGroup ColorPop][!HideMeterGroup ColorPopAuto][!UpdateMeterGroup ColorPop][!Redraw]
-ToolTipType=1
-ToolTipText="Click for preset colors, or type R,G,B in the box."
-
-[MeterBGColorRGBValue]
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(262 * #SettingsScale#)
-Y=(170 * #SettingsScale#)
-InitialText=#BGColorRGB#
-W=(80 * #SettingsScale#)
-OnSubmitAction=[!WriteKeyValue Variables BGColorRGB "[$Input]" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
-OnDismissAction=[!TextEdit:Reset MeterBGColorRGBValue]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="The background color, when the Type is Solid Color. Type R,G,B (each 0-255) and press Enter, or click the chip for presets."
-
-[];===============================================================
-;-------------------------- Fill & Bars --------------------------
-;=================================================================
-
-[BarsContainer]
-Meter=Shape
-Container=ContainerSelection
-Shape=Rectangle 0,0,#ContainerSelectionW#,(255 * #SettingsScale#) | Extend Even
-X=0
-Y=(215 * #SettingsScale#)
-Even=#Even#
-
-[BarsTitle]
+[UnitBGOpacity]
 Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=#TitleX#
-Y=(225 * #SettingsScale#)
-Text="Fill & Bars:"
-AntiAlias=1
-
-[BarsInstruction]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TextStyle
-X=#TitleTextGap#R
-Y=(228 * #SettingsScale#)
-Text="How it is colored, and its size. Press Enter to save a value."
-AntiAlias=1
-
-[FillSelectionText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=(40 * #SettingsScale#)
-Y=(265 * #SettingsScale#)
-Text="Fill"
-AntiAlias=1
-
-[FillTypeLabel] ;The fill as shown
-Measure=String
-String=#FillType#
-UpdateDivider=-1
-
-[FillDropDown]
-Meter=Shape
-Group=Tips
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-X=(#ContainerSelectionX# + (190 * #SettingsScale#))
-Y=(#ContainerSelectionY# + (260 * #SettingsScale#))
-DynamicVariables=1
-LeftMouseUpAction=[!HideMeterGroup "ColorPop"][!HideMeterGroup "BGDrop"]#HideTips#[!ToggleMeterGroup "FillDrop"][!UpdateMeter *][!Redraw]
-ToolTipType=1
-ToolTipText="How the Visualizer is colored: one color, the gradient, the picture or a rainbow."
-
-[FillDropDownText]
-Meter=String
-Group=Tips
-MeterStyle=DisplayStyle
-StringAlign=LEFTCENTER
-X=([FillDropDown:X] + (12 * #SettingsScale#))
-Y=([FillDropDown:Y] + (15 * #SettingsScale#))
-MeasureName=FillTypeLabel
-Text="%1"
-AntiAlias=1
-DynamicVariables=1
-LeftMouseUpAction=[!HideMeterGroup "ColorPop"][!HideMeterGroup "BGDrop"]#HideTips#[!ToggleMeterGroup "FillDrop"][!UpdateMeter *][!Redraw]
-ToolTipType=1
-ToolTipText="How the Visualizer is colored: one color, the gradient, the picture or a rainbow."
-
-[FillDropDownCarrot]
-Meter=String
-Group=Tips
-MeterStyle=DisplayStyle
+MeterStyle=UiText
+X=(533.03 * #SettingsScale#)
+Y=(411 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
 StringAlign=RIGHTCENTER
-Text="[\x25BE]"
-AntiAlias=1
-X=([FillDropDown:X] + (105 * #SettingsScale#))
-Y=([FillDropDown:Y] + (15 * #SettingsScale#))
-DynamicVariables=1
-LeftMouseUpAction=[!HideMeterGroup "ColorPop"][!HideMeterGroup "BGDrop"]#HideTips#[!ToggleMeterGroup "FillDrop"][!UpdateMeter *][!Redraw]
-ToolTipType=1
-ToolTipText="How the Visualizer is colored: one color, the gradient, the picture or a rainbow."
+Text="Back %"
 
-[BarColorText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=(360 * #SettingsScale#)
-Y=(265 * #SettingsScale#)
-Text="Main Color"
-AntiAlias=1
-
-[MeterBarColor]
+[BoxBGOpacity]
 Meter=Shape
-Container=ContainerSelection
-X=(510 * #SettingsScale#)
-Y=(260 * #SettingsScale#)
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterBarColorValue]
+X=(543.03 * #SettingsScale#)
+Y=(393 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(62 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+LeftMouseUpAction=[!TextEdit:Focus InputBGOpacity]
 
-[ChipBarColor] ;Current color; click for preset colors
-Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(516 * #SettingsScale#)
-Y=(265 * #SettingsScale#)
-Shape=Rectangle 0,0,(20 * #SettingsScale#),(20 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color #BarColor# | StrokeWidth 1 | Stroke Color #InputBorder#
-DynamicVariables=1
-LeftMouseUpAction=#CloseDropDowns#[!SetVariable PickVar "BarColor"][!SetOption ColorPopBG X "(#ContainerSelectionX# + (510 * #SettingsScale#))"][!SetOption ColorPopBG Y "(#ContainerSelectionY# + (291 * #SettingsScale#))"][!SetOption ColorPopBG Shape "Rectangle 0,0,(104 * #SettingsScale#),(56 * #SettingsScale#),#BoxValueMdR# | Fill Color #ListRow# | Stroke Color #InputBorder#"][!UpdateMeter ColorPopBG]#HideTips#[!ShowMeterGroup ColorPop][!HideMeterGroup ColorPopAuto][!UpdateMeterGroup ColorPop][!Redraw]
-ToolTipType=1
-ToolTipText="Click for preset colors, or type R,G,B in the box."
-
-[MeterBarColorValue]
+[InputBGOpacity]
 Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(582 * #SettingsScale#)
-Y=(265 * #SettingsScale#)
-InitialText=#BarColor#
-W=(80 * #SettingsScale#)
-OnSubmitAction=[!WriteKeyValue Variables BarColor "[$Input]" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
-OnDismissAction=[!TextEdit:Reset MeterBarColorValue]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="The bars and the Peaks area with the Solid fill, and the Wave. Type R,G,B (each 0-255) and press Enter, or click the chip for presets."
-
-[GradientTopText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=(40 * #SettingsScale#)
-Y=(305 * #SettingsScale#)
-Text="Gradient Top"
-AntiAlias=1
-
-[MeterGradientTop]
-Meter=Shape
-Container=ContainerSelection
-X=(190 * #SettingsScale#)
-Y=(300 * #SettingsScale#)
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterGradientTopValue]
-
-[ChipGradientTop] ;Current color; click for preset colors
-Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(196 * #SettingsScale#)
-Y=(305 * #SettingsScale#)
-Shape=Rectangle 0,0,(20 * #SettingsScale#),(20 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color #GradientTop# | StrokeWidth 1 | Stroke Color #InputBorder#
-DynamicVariables=1
-LeftMouseUpAction=#CloseDropDowns#[!SetVariable PickVar "GradientTop"][!SetOption ColorPopBG X "(#ContainerSelectionX# + (190 * #SettingsScale#))"][!SetOption ColorPopBG Y "(#ContainerSelectionY# + (331 * #SettingsScale#))"][!SetOption ColorPopBG Shape "Rectangle 0,0,(104 * #SettingsScale#),(56 * #SettingsScale#),#BoxValueMdR# | Fill Color #ListRow# | Stroke Color #InputBorder#"][!UpdateMeter ColorPopBG]#HideTips#[!ShowMeterGroup ColorPop][!HideMeterGroup ColorPopAuto][!UpdateMeterGroup ColorPop][!Redraw]
-ToolTipType=1
-ToolTipText="Click for preset colors, or type R,G,B in the box."
-
-[MeterGradientTopValue]
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(262 * #SettingsScale#)
-Y=(305 * #SettingsScale#)
-InitialText=#GradientTop#
-W=(80 * #SettingsScale#)
-OnSubmitAction=[!WriteKeyValue Variables GradientTop "[$Input]" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
-OnDismissAction=[!TextEdit:Reset MeterGradientTopValue]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Top of the Gradient fill (loudest, on the Spectrogram). Type R,G,B (each 0-255) and press Enter, or click the chip for presets."
-
-[GradientMiddleText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=(360 * #SettingsScale#)
-Y=(305 * #SettingsScale#)
-Text="Gradient Middle"
-AntiAlias=1
-
-[MeterGradientMiddle]
-Meter=Shape
-Container=ContainerSelection
-X=(510 * #SettingsScale#)
-Y=(300 * #SettingsScale#)
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterGradientMiddleValue]
-
-[ChipGradientMiddle] ;Current color; click for preset colors
-Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(516 * #SettingsScale#)
-Y=(305 * #SettingsScale#)
-Shape=Rectangle 0,0,(20 * #SettingsScale#),(20 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color #GradientMiddle# | StrokeWidth 1 | Stroke Color #InputBorder#
-DynamicVariables=1
-LeftMouseUpAction=#CloseDropDowns#[!SetVariable PickVar "GradientMiddle"][!SetOption ColorPopBG X "(#ContainerSelectionX# + (510 * #SettingsScale#))"][!SetOption ColorPopBG Y "(#ContainerSelectionY# + (331 * #SettingsScale#))"][!SetOption ColorPopBG Shape "Rectangle 0,0,(104 * #SettingsScale#),(56 * #SettingsScale#),#BoxValueMdR# | Fill Color #ListRow# | Stroke Color #InputBorder#"][!UpdateMeter ColorPopBG]#HideTips#[!ShowMeterGroup ColorPop][!HideMeterGroup ColorPopAuto][!UpdateMeterGroup ColorPop][!Redraw]
-ToolTipType=1
-ToolTipText="Click for preset colors, or type R,G,B in the box."
-
-[MeterGradientMiddleValue]
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(582 * #SettingsScale#)
-Y=(305 * #SettingsScale#)
-InitialText=#GradientMiddle#
-W=(80 * #SettingsScale#)
-OnSubmitAction=[!WriteKeyValue Variables GradientMiddle "[$Input]" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
-OnDismissAction=[!TextEdit:Reset MeterGradientMiddleValue]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Middle of the Gradient fill. Type R,G,B (each 0-255) and press Enter, or click the chip for presets."
-
-[GradientBottomText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=(40 * #SettingsScale#)
-Y=(345 * #SettingsScale#)
-Text="Gradient Bottom"
-AntiAlias=1
-
-[MeterGradientBottom]
-Meter=Shape
-Container=ContainerSelection
-X=(190 * #SettingsScale#)
-Y=(340 * #SettingsScale#)
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterGradientBottomValue]
-
-[ChipGradientBottom] ;Current color; click for preset colors
-Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(196 * #SettingsScale#)
-Y=(345 * #SettingsScale#)
-Shape=Rectangle 0,0,(20 * #SettingsScale#),(20 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color #GradientBottom# | StrokeWidth 1 | Stroke Color #InputBorder#
-DynamicVariables=1
-LeftMouseUpAction=#CloseDropDowns#[!SetVariable PickVar "GradientBottom"][!SetOption ColorPopBG X "(#ContainerSelectionX# + (190 * #SettingsScale#))"][!SetOption ColorPopBG Y "(#ContainerSelectionY# + (371 * #SettingsScale#))"][!SetOption ColorPopBG Shape "Rectangle 0,0,(104 * #SettingsScale#),(56 * #SettingsScale#),#BoxValueMdR# | Fill Color #ListRow# | Stroke Color #InputBorder#"][!UpdateMeter ColorPopBG]#HideTips#[!ShowMeterGroup ColorPop][!HideMeterGroup ColorPopAuto][!UpdateMeterGroup ColorPop][!Redraw]
-ToolTipType=1
-ToolTipText="Click for preset colors, or type R,G,B in the box."
-
-[MeterGradientBottomValue]
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(262 * #SettingsScale#)
-Y=(345 * #SettingsScale#)
-InitialText=#GradientBottom#
-W=(80 * #SettingsScale#)
-OnSubmitAction=[!WriteKeyValue Variables GradientBottom "[$Input]" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
-OnDismissAction=[!TextEdit:Reset MeterGradientBottomValue]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Bottom of the Gradient fill (quietest, on the Spectrogram). Type R,G,B (each 0-255) and press Enter, or click the chip for presets."
-
-[StrokeColorText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=(360 * #SettingsScale#)
-Y=(345 * #SettingsScale#)
-Text="Peak Line"
-AntiAlias=1
-
-[MeterStrokeColor]
-Meter=Shape
-Container=ContainerSelection
-X=(510 * #SettingsScale#)
-Y=(340 * #SettingsScale#)
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterStrokeColorValue]
-
-[ChipStrokeColor] ;Current color; click for preset colors
-Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(516 * #SettingsScale#)
-Y=(345 * #SettingsScale#)
-Shape=Rectangle 0,0,(20 * #SettingsScale#),(20 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color #StrokeColor# | StrokeWidth 1 | Stroke Color #InputBorder#
-DynamicVariables=1
-LeftMouseUpAction=#CloseDropDowns#[!SetVariable PickVar "StrokeColor"][!SetOption ColorPopBG X "(#ContainerSelectionX# + (510 * #SettingsScale#))"][!SetOption ColorPopBG Y "(#ContainerSelectionY# + (371 * #SettingsScale#))"][!SetOption ColorPopBG Shape "Rectangle 0,0,(104 * #SettingsScale#),(56 * #SettingsScale#),#BoxValueMdR# | Fill Color #ListRow# | Stroke Color #InputBorder#"][!UpdateMeter ColorPopBG]#HideTips#[!ShowMeterGroup ColorPop][!HideMeterGroup ColorPopAuto][!UpdateMeterGroup ColorPop][!Redraw]
-ToolTipType=1
-ToolTipText="Click for preset colors, or type R,G,B in the box."
-
-[MeterStrokeColorValue]
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(582 * #SettingsScale#)
-Y=(345 * #SettingsScale#)
-InitialText=#StrokeColor#
-W=(80 * #SettingsScale#)
-OnSubmitAction=[!WriteKeyValue Variables StrokeColor "[$Input]" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
-OnDismissAction=[!TextEdit:Reset MeterStrokeColorValue]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="The line along the top of the Peaks style, and the settings gear. Type R,G,B (each 0-255) and press Enter, or click the chip for presets."
-
-[BarWidthText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=(40 * #SettingsScale#)
-Y=(385 * #SettingsScale#)
-Text="Width"
-AntiAlias=1
-
-[MeterBarWidth]
-Meter=Shape
-Container=ContainerSelection
-X=(190 * #SettingsScale#)
-Y=(380 * #SettingsScale#)
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterBarWidthValue]
-
-[MeterBarWidthValue]
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(247 * #SettingsScale#)
-Y=(385 * #SettingsScale#)
-InitialText=#BarWidth#
-W=(80 * #SettingsScale#)
+MeterStyle=UiInput
+X=(574.03 * #SettingsScale#)
+Y=(401 * #SettingsScale#)
+W=(42 * #SettingsScale#)
+InitialText=#BGOpacity#
 InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables BarWidth "[$Input]" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
-OnDismissAction=[!TextEdit:Reset MeterBarWidthValue]
-AntiAlias=1
+OnSubmitAction=[!WriteKeyValue Variables BGOpacity "[$Input]" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
+OnDismissAction=[!TextEdit:Reset InputBGOpacity]
 ToolTipType=1
-ToolTipText="Width of each bar. Click to edit. Press Enter to save, or click away to cancel."
+ToolTipText="How solid the background color or picture is: 0 is clear, 100 is solid. Press Enter to save, or click away to cancel."
 
-[BarHeightText]
+[UnitAlphaUser]
 Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=(360 * #SettingsScale#)
-Y=(385 * #SettingsScale#)
-Text="Height"
-AntiAlias=1
+MeterStyle=UiText
+X=(664 * #SettingsScale#)
+Y=(411 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=RIGHTCENTER
+Text="Bars %"
 
-[MeterBarHeight]
+[BoxAlphaUser]
 Meter=Shape
-Container=ContainerSelection
-X=(510 * #SettingsScale#)
-Y=(380 * #SettingsScale#)
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterBarHeightValue]
+X=(674 * #SettingsScale#)
+Y=(393 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(62 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+LeftMouseUpAction=[!TextEdit:Focus InputAlphaUser]
 
-[MeterBarHeightValue]
+[InputAlphaUser]
 Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(567 * #SettingsScale#)
-Y=(385 * #SettingsScale#)
-InitialText=#BarHeight#
-W=(80 * #SettingsScale#)
-InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables BarHeight "[$Input]" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
-OnDismissAction=[!TextEdit:Reset MeterBarHeightValue]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Height of the Visualizer. Click to edit. Press Enter to save, or click away to cancel."
-
-[BarSpacingXText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=(40 * #SettingsScale#)
-Y=(425 * #SettingsScale#)
-Text="Spacing"
-AntiAlias=1
-
-[MeterBarSpacingX]
-Meter=Shape
-Container=ContainerSelection
-X=(190 * #SettingsScale#)
-Y=(420 * #SettingsScale#)
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterBarSpacingXValue]
-
-[MeterBarSpacingXValue]
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(247 * #SettingsScale#)
-Y=(425 * #SettingsScale#)
-InitialText=#BarSpacingX#
-W=(80 * #SettingsScale#)
-InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables BarSpacingX "[$Input]" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
-OnDismissAction=[!TextEdit:Reset MeterBarSpacingXValue]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Gap between bars. Click to edit. Press Enter to save, or click away to cancel."
-
-[AlphaUserText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=(360 * #SettingsScale#)
-Y=(425 * #SettingsScale#)
-Text="Alpha (0-100)"
-AntiAlias=1
-
-[MeterAlphaUser]
-Meter=Shape
-Container=ContainerSelection
-X=(510 * #SettingsScale#)
-Y=(420 * #SettingsScale#)
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterAlphaUserValue]
-
-[MeterAlphaUserValue]
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(567 * #SettingsScale#)
-Y=(425 * #SettingsScale#)
+MeterStyle=UiInput
+X=(705 * #SettingsScale#)
+Y=(401 * #SettingsScale#)
+W=(42 * #SettingsScale#)
 InitialText=#AlphaUser#
-W=(80 * #SettingsScale#)
 InputFilter=Decimal
 OnSubmitAction=[!WriteKeyValue Variables AlphaUser "[$Input]" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
-OnDismissAction=[!TextEdit:Reset MeterAlphaUserValue]
-AntiAlias=1
+OnDismissAction=[!TextEdit:Reset InputAlphaUser]
 ToolTipType=1
-ToolTipText="How solid the reflection and the Wave are. Click to edit. Press Enter to save, or click away to cancel."
+ToolTipText="How solid the reflection and the Wave are. Press Enter to save, or click away to cancel."
 
-[];===============================================================
-;--------------------------- Reflection --------------------------
-;=================================================================
+;---------------------------- Bar size ---------------------------
 
-[ReflectionContainer]
+[LabelBar]
+Meter=String
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(457 * #SettingsScale#)
+Text="Bar size"
+
+[UnitBarWidth]
+Meter=String
+MeterStyle=UiText
+X=(459.36 * #SettingsScale#)
+Y=(457 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=RIGHTCENTER
+Text="W"
+
+[BoxBarWidth]
 Meter=Shape
-Container=ContainerSelection
-Shape=Rectangle 0,0,#ContainerSelectionW#,(135 * #SettingsScale#) | Extend Odd
-X=0
-Y=(470 * #SettingsScale#)
-Odd=#Odd#
+X=(469.36 * #SettingsScale#)
+Y=(439 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(62 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+LeftMouseUpAction=[!TextEdit:Focus InputBarWidth]
 
-[ReflectionTitle]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=#TitleX#
-Y=(480 * #SettingsScale#)
-Text="Reflection:"
-AntiAlias=1
-
-[ReflectionInstruction]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TextStyle
-X=#TitleTextGap#R
-Y=(483 * #SettingsScale#)
-Text="The mirror image under Spectrum and Peaks."
-AntiAlias=1
-
-[ReflectionShowText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=(40 * #SettingsScale#)
-Y=(520 * #SettingsScale#)
-Text="Show"
-AntiAlias=1
-
-[ReflectionBox]
-Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(190 * #SettingsScale#)
-Y=(515 * #SettingsScale#)
-Shape=Rectangle 0,0,#BoxValueLgH#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-ToolTipType=1
-ToolTipText="Show the mirror image under Spectrum and Peaks. Click to turn it on or off."
-
-[ReflectionOn] ;Shown when the reflection is on; click turns it off
-Meter=String
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle
-StringAlign=CENTERCENTER
-X=(205 * #SettingsScale#)
-Y=(530 * #SettingsScale#)
-Text="[\x2713]"
-W=#BoxValueLgH#
-H=#BoxValueLgH#
-Hidden=(1 - #Reflection#)
-AntiAlias=1
-LeftMouseUpAction=#CloseDropDowns#[!WriteKeyValue Variables Reflection "0" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
-ToolTipType=1
-ToolTipText="Show the mirror image under Spectrum and Peaks. Click to turn it on or off."
-
-[ReflectionOff] ;Shown when the reflection is off; click turns it on
-Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(190 * #SettingsScale#)
-Y=(515 * #SettingsScale#)
-Shape=Rectangle 0,0,#BoxValueLgH#,#BoxValueLgH# | Fill Color 0,0,0,1 | StrokeWidth 0
-Hidden=#Reflection#
-LeftMouseUpAction=#CloseDropDowns#[!WriteKeyValue Variables Reflection "1" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
-ToolTipType=1
-ToolTipText="Show the mirror image under Spectrum and Peaks. Click to turn it on or off."
-
-[PercentBottomText]
-Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=(360 * #SettingsScale#)
-Y=(520 * #SettingsScale#)
-Text="Amount (%)"
-AntiAlias=1
-
-[MeterPercentBottom]
-Meter=Shape
-Container=ContainerSelection
-X=(510 * #SettingsScale#)
-Y=(515 * #SettingsScale#)
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterPercentBottomValue]
-
-[MeterPercentBottomValue]
+[InputBarWidth]
 Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(567 * #SettingsScale#)
-Y=(520 * #SettingsScale#)
+MeterStyle=UiInput
+X=(500.36 * #SettingsScale#)
+Y=(447 * #SettingsScale#)
+W=(42 * #SettingsScale#)
+InitialText=#BarWidth#
+InputFilter=Decimal
+OnSubmitAction=[!WriteKeyValue Variables BarWidth "[$Input]" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
+OnDismissAction=[!TextEdit:Reset InputBarWidth]
+ToolTipType=1
+ToolTipText="Width of each bar. Press Enter to save, or click away to cancel."
+
+[UnitBarHeight]
+Meter=String
+MeterStyle=UiText
+X=(554.52 * #SettingsScale#)
+Y=(457 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=RIGHTCENTER
+Text="H"
+
+[BoxBarHeight]
+Meter=Shape
+X=(564.52 * #SettingsScale#)
+Y=(439 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(62 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+LeftMouseUpAction=[!TextEdit:Focus InputBarHeight]
+
+[InputBarHeight]
+Meter=TextEdit
+MeterStyle=UiInput
+X=(595.52 * #SettingsScale#)
+Y=(447 * #SettingsScale#)
+W=(42 * #SettingsScale#)
+InitialText=#BarHeight#
+InputFilter=Decimal
+OnSubmitAction=[!WriteKeyValue Variables BarHeight "[$Input]" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
+OnDismissAction=[!TextEdit:Reset InputBarHeight]
+ToolTipType=1
+ToolTipText="Height of the Visualizer. Press Enter to save, or click away to cancel."
+
+[UnitBarSpacingX]
+Meter=String
+MeterStyle=UiText
+X=(664 * #SettingsScale#)
+Y=(457 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=RIGHTCENTER
+Text="Gap"
+
+[BoxBarSpacingX]
+Meter=Shape
+X=(674 * #SettingsScale#)
+Y=(439 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(62 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+LeftMouseUpAction=[!TextEdit:Focus InputBarSpacingX]
+
+[InputBarSpacingX]
+Meter=TextEdit
+MeterStyle=UiInput
+X=(705 * #SettingsScale#)
+Y=(447 * #SettingsScale#)
+W=(42 * #SettingsScale#)
+InitialText=#BarSpacingX#
+InputFilter=Decimal
+OnSubmitAction=[!WriteKeyValue Variables BarSpacingX "[$Input]" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
+OnDismissAction=[!TextEdit:Reset InputBarSpacingX]
+ToolTipType=1
+ToolTipText="Gap between bars. Press Enter to save, or click away to cancel."
+
+;-------- Reflection: on or off, and how much of it shows --------
+
+[LabelReflection]
+Meter=String
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(503 * #SettingsScale#)
+Text="Reflection"
+
+[ReflectionOn]
+Meter=Shape
+Hidden=(1 - #Reflection#)
+X=(686 * #SettingsScale#)
+Y=(489 * #SettingsScale#)
+Shape=Rectangle 0,0,(50 * #SettingsScale#),(28 * #SettingsScale#),(Min(14, #UiRound#) * #SettingsScale#) | Fill Color #UiAccent# | StrokeWidth 0
+Shape2=#UiDot36_14_11# | Fill Color 255,255,255 | StrokeWidth 0
+LeftMouseUpAction=[!WriteKeyValue Variables Reflection "0" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
+ToolTipType=1
+ToolTipText="Show the mirror image under Spectrum and Peaks. Click to turn it on or off."
+Hex36_14_11=(36 * #SettingsScale#),(1.7 * #SettingsScale#) | LineTo (46.65 * #SettingsScale#),(7.85 * #SettingsScale#) | LineTo (46.65 * #SettingsScale#),(20.15 * #SettingsScale#) | LineTo (36 * #SettingsScale#),(26.3 * #SettingsScale#) | LineTo (25.35 * #SettingsScale#),(20.15 * #SettingsScale#) | LineTo (25.35 * #SettingsScale#),(7.85 * #SettingsScale#) | ClosePath 1
+
+[ReflectionOff]
+Meter=Shape
+Hidden=#Reflection#
+X=(686 * #SettingsScale#)
+Y=(489 * #SettingsScale#)
+Shape=Rectangle 0,0,(50 * #SettingsScale#),(28 * #SettingsScale#),(Min(14, #UiRound#) * #SettingsScale#) | Fill Color #UiTrack# | StrokeWidth 0
+Shape2=#UiDot14_14_11# | Fill Color 255,255,255 | StrokeWidth 0
+LeftMouseUpAction=[!WriteKeyValue Variables Reflection "1" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
+ToolTipType=1
+ToolTipText="Show the mirror image under Spectrum and Peaks. Click to turn it on or off."
+Hex14_14_11=(14 * #SettingsScale#),(1.7 * #SettingsScale#) | LineTo (24.65 * #SettingsScale#),(7.85 * #SettingsScale#) | LineTo (24.65 * #SettingsScale#),(20.15 * #SettingsScale#) | LineTo (14 * #SettingsScale#),(26.3 * #SettingsScale#) | LineTo (3.35 * #SettingsScale#),(20.15 * #SettingsScale#) | LineTo (3.35 * #SettingsScale#),(7.85 * #SettingsScale#) | ClosePath 1
+
+[UnitPercentBottom]
+Meter=String
+MeterStyle=UiText
+X=(600 * #SettingsScale#)
+Y=(503 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=RIGHTCENTER
+Text="Shows %"
+
+[BoxPercentBottom]
+Meter=Shape
+X=(610 * #SettingsScale#)
+Y=(485 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(62 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+LeftMouseUpAction=[!TextEdit:Focus InputPercentBottom]
+
+[InputPercentBottom]
+Meter=TextEdit
+MeterStyle=UiInput
+X=(641 * #SettingsScale#)
+Y=(493 * #SettingsScale#)
+W=(42 * #SettingsScale#)
 InitialText=#PercentBottom#
-W=(80 * #SettingsScale#)
 InputFilter=Decimal
 OnSubmitAction=[!WriteKeyValue Variables PercentBottom "[$Input]" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
-OnDismissAction=[!TextEdit:Reset MeterPercentBottomValue]
-AntiAlias=1
+OnDismissAction=[!TextEdit:Reset InputPercentBottom]
 ToolTipType=1
-ToolTipText="How much of the reflection shows. Click to edit. Press Enter to save, or click away to cancel."
+ToolTipText="How much of the reflection shows. Press Enter to save, or click away to cancel."
 
-[ReflectionColorText]
+;-------------------------- Bars colors --------------------------
+
+[LabelBarsColors]
 Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=(40 * #SettingsScale#)
-Y=(560 * #SettingsScale#)
-Text="Color"
-AntiAlias=1
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(557 * #SettingsScale#)
+Text="Bars"
 
-[MeterReflectionColor]
+[SwatchBarColor]
 Meter=Shape
-Container=ContainerSelection
-X=(190 * #SettingsScale#)
-Y=(555 * #SettingsScale#)
-Shape=Rectangle 0,0,#BoxValueLgW#,#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterReflectionColorValue]
-
-[ChipReflectionColor] ;Current color; click for preset colors
-Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(196 * #SettingsScale#)
-Y=(560 * #SettingsScale#)
-Shape=Rectangle 0,0,(20 * #SettingsScale#),(20 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color #ReflectionColor# | StrokeWidth 1 | Stroke Color #InputBorder#
+X=(309 * #SettingsScale#)
+Y=(537 * #SettingsScale#)
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Ring=StrokeWidth 0
+Dot=Fill Color #BarColor#
 DynamicVariables=1
-LeftMouseUpAction=#CloseDropDowns#[!SetVariable PickVar "ReflectionColor"][!SetOption ColorPopBG X "(#ContainerSelectionX# + (190 * #SettingsScale#))"][!SetOption ColorPopBG Y "(#ContainerSelectionY# + (498 * #SettingsScale#))"][!SetOption ColorPopBG Shape "Rectangle 0,0,(104 * #SettingsScale#),(56 * #SettingsScale#),#BoxValueMdR# | Fill Color #ListRow# | Stroke Color #InputBorder#"][!UpdateMeter ColorPopBG]#HideTips#[!ShowMeterGroup ColorPop][!HideMeterGroup ColorPopAuto][!UpdateMeterGroup ColorPop][!Redraw]
+LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('BarColor')"]
 ToolTipType=1
-ToolTipText="Click for preset colors, or type R,G,B in the box."
+ToolTipText="The bars and the Peaks area with the Solid fill, and the Wave."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
 
-[MeterReflectionColorValue]
-Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(262 * #SettingsScale#)
-Y=(560 * #SettingsScale#)
-InitialText=#ReflectionColor#
-W=(80 * #SettingsScale#)
-OnSubmitAction=[!WriteKeyValue Variables ReflectionColor "[$Input]" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
-OnDismissAction=[!TextEdit:Reset MeterReflectionColorValue]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="The reflection's color, with the Solid and Picture fills. Type R,G,B (each 0-255) and press Enter, or click the chip for presets."
-
-[ReflectionColorSame]
-Meter=Shape
-Group=Tips
-Container=ContainerSelection
-X=(360 * #SettingsScale#)
-Y=(555 * #SettingsScale#)
-Shape=Rectangle 0,0,(115 * #SettingsScale#),#BoxValueLgH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!WriteKeyValue Variables ReflectionColor "#*BarColor*#" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
-ToolTipType=1
-ToolTipText="Make the reflection the same color as the bars."
-
-[ReflectionColorSameText]
+[SwatchBarColorText]
 Meter=String
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle
+MeterStyle=UiText
+X=(329 * #SettingsScale#)
+Y=(584 * #SettingsScale#)
+FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
-X=(417.5 * #SettingsScale#)
-Y=(570 * #SettingsScale#)
-Text="Same as Bars"
-LeftMouseUpAction=#CloseDropDowns#[!WriteKeyValue Variables ReflectionColor "#*BarColor*#" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Visualizer"]
-AntiAlias=1
-ToolTipType=1
-ToolTipText="Make the reflection the same color as the bars."
+Text="Main"
 
-;------------------- Washes over options not in use -------------------
-; Drawn over the rows above. BGPicker.lua shows the ones that apply.
-
-[OffOpacity]
+[SwatchGradientTop]
 Meter=Shape
-Container=ContainerSelection
-Group=Off | Tips
-X=(352 * #SettingsScale#)
-Y=(38 * #SettingsScale#)
-Shape=Rectangle 0,0,(300 * #SettingsScale#),(40 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color [#Wash[#Mode]] | StrokeWidth 0
-Hidden=1
-LeftMouseUpAction=#CloseDropDowns#
+X=(367 * #SettingsScale#)
+Y=(537 * #SettingsScale#)
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Ring=StrokeWidth 0
+Dot=Fill Color #GradientTop#
+DynamicVariables=1
+LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('GradientTop')"]
 ToolTipType=1
-ToolTipText="Not in use. Pick a background Type first."
+ToolTipText="Top of the Gradient fill (loudest, on the Spectrogram)."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
+
+[SwatchGradientTopText]
+Meter=String
+MeterStyle=UiText
+X=(387 * #SettingsScale#)
+Y=(584 * #SettingsScale#)
+FontSize=(9.38 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Top"
+
+[SwatchGradientMiddle]
+Meter=Shape
+X=(425 * #SettingsScale#)
+Y=(537 * #SettingsScale#)
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Ring=StrokeWidth 0
+Dot=Fill Color #GradientMiddle#
+DynamicVariables=1
+LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('GradientMiddle')"]
+ToolTipType=1
+ToolTipText="Middle of the Gradient fill."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
+
+[SwatchGradientMiddleText]
+Meter=String
+MeterStyle=UiText
+X=(445 * #SettingsScale#)
+Y=(584 * #SettingsScale#)
+FontSize=(9.38 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Middle"
+
+[SwatchGradientBottom]
+Meter=Shape
+X=(483 * #SettingsScale#)
+Y=(537 * #SettingsScale#)
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Ring=StrokeWidth 0
+Dot=Fill Color #GradientBottom#
+DynamicVariables=1
+LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('GradientBottom')"]
+ToolTipType=1
+ToolTipText="Bottom of the Gradient fill (quietest, on the Spectrogram)."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
+
+[SwatchGradientBottomText]
+Meter=String
+MeterStyle=UiText
+X=(503 * #SettingsScale#)
+Y=(584 * #SettingsScale#)
+FontSize=(9.38 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Bottom"
+
+[SwatchStrokeColor]
+Meter=Shape
+X=(541 * #SettingsScale#)
+Y=(537 * #SettingsScale#)
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Ring=StrokeWidth 0
+Dot=Fill Color #StrokeColor#
+DynamicVariables=1
+LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('StrokeColor')"]
+ToolTipType=1
+ToolTipText="The line along the top of the Peaks style, and the settings gear."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
+
+[SwatchStrokeColorText]
+Meter=String
+MeterStyle=UiText
+X=(561 * #SettingsScale#)
+Y=(584 * #SettingsScale#)
+FontSize=(9.38 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Peaks"
+
+;-------------------------- Other colors -------------------------
+
+[LabelOtherColors]
+Meter=String
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(619 * #SettingsScale#)
+Text="Other"
+
+[SwatchBGColorRGB]
+Meter=Shape
+X=(309 * #SettingsScale#)
+Y=(599 * #SettingsScale#)
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Ring=StrokeWidth 0
+Dot=Fill Color #BGColorRGB#
+DynamicVariables=1
+LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('BGColorRGB')"]
+ToolTipType=1
+ToolTipText="The background color, when the Background is Solid."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
+
+[SwatchBGColorRGBText]
+Meter=String
+MeterStyle=UiText
+X=(329 * #SettingsScale#)
+Y=(646 * #SettingsScale#)
+FontSize=(9.38 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Back"
+
+[SwatchReflectionColor]
+Meter=Shape
+X=(367 * #SettingsScale#)
+Y=(599 * #SettingsScale#)
+Shape=#UiDot20_20_18# | Fill Color 0,0,0,1 | Extend Ring
+Shape2=#UiDot20_20_13# | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Ring=StrokeWidth 0
+Dot=Fill Color #ReflectionColor#
+DynamicVariables=1
+LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('ReflectionColor')"]
+ToolTipType=1
+ToolTipText="The reflection's color, with the Solid and Picture fills."
+Hex20_20_18=(20 * #SettingsScale#),(-0.2 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(9.9 * #SettingsScale#) | LineTo (37.49 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(40.2 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(30.1 * #SettingsScale#) | LineTo (2.51 * #SettingsScale#),(9.9 * #SettingsScale#) | ClosePath 1
+Hex20_20_13=(20 * #SettingsScale#),(5.4 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(12.7 * #SettingsScale#) | LineTo (32.64 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (20 * #SettingsScale#),(34.6 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(27.3 * #SettingsScale#) | LineTo (7.36 * #SettingsScale#),(12.7 * #SettingsScale#) | ClosePath 1
+
+[SwatchReflectionColorText]
+Meter=String
+MeterStyle=UiText
+X=(387 * #SettingsScale#)
+Y=(646 * #SettingsScale#)
+FontSize=(9.38 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Mirror"
+
+; Washes over options that are not in use (BGPicker.lua shows them) 
 
 [OffPicture]
 Meter=Shape
-Container=ContainerSelection
-Group=Off | Tips
-X=(32 * #SettingsScale#)
-Y=(84 * #SettingsScale#)
-Shape=Rectangle 0,0,(616 * #SettingsScale#),(71 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color [#Wash[#Mode]] | StrokeWidth 0
+Group=Off
+X=(232 * #SettingsScale#)
+Y=(343 * #SettingsScale#)
+Shape=Rectangle 0,0,(512 * #SettingsScale#),(44 * #SettingsScale#),(6 * #SettingsScale#) | Fill Color #UiWindow#,185 | StrokeWidth 0
 Hidden=1
-LeftMouseUpAction=#CloseDropDowns#
+LeftMouseUpAction=[!Redraw]
 ToolTipType=1
 ToolTipText="Not in use. Set the background Type to Picture, or Fill to Picture (Spectrum and Peaks), to use a picture."
 
-[OffSolidColor]
+[OffOpacity]
 Meter=Shape
-Container=ContainerSelection
-Group=Off | Tips
-X=(32 * #SettingsScale#)
-Y=(158 * #SettingsScale#)
-Shape=Rectangle 0,0,(300 * #SettingsScale#),(40 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color [#Wash[#Mode]] | StrokeWidth 0
+Group=Off
+X=(470 * #SettingsScale#)
+Y=(389 * #SettingsScale#)
+Shape=Rectangle 0,0,(140 * #SettingsScale#),(44 * #SettingsScale#),(6 * #SettingsScale#) | Fill Color #UiWindow#,185 | StrokeWidth 0
 Hidden=1
-LeftMouseUpAction=#CloseDropDowns#
+LeftMouseUpAction=[!Redraw]
 ToolTipType=1
-ToolTipText="Not in use. Set the background Type to Solid Color."
+ToolTipText="Not in use. Pick a background Type first."
 
 [OffFill]
 Meter=Shape
-Container=ContainerSelection
-Group=Off | Tips
-X=(32 * #SettingsScale#)
-Y=(253 * #SettingsScale#)
-Shape=Rectangle 0,0,(300 * #SettingsScale#),(40 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color [#Wash[#Mode]] | StrokeWidth 0
+Group=Off
+X=(232 * #SettingsScale#)
+Y=(251 * #SettingsScale#)
+Shape=Rectangle 0,0,(512 * #SettingsScale#),(44 * #SettingsScale#),(6 * #SettingsScale#) | Fill Color #UiWindow#,185 | StrokeWidth 0
 Hidden=1
-LeftMouseUpAction=#CloseDropDowns#
+LeftMouseUpAction=[!Redraw]
 ToolTipType=1
 ToolTipText="The Wave always uses the Main Color."
 
+[OffReflection]
+Meter=Shape
+Group=Off
+X=(232 * #SettingsScale#)
+Y=(481 * #SettingsScale#)
+Shape=Rectangle 0,0,(512 * #SettingsScale#),(44 * #SettingsScale#),(6 * #SettingsScale#) | Fill Color #UiWindow#,185 | StrokeWidth 0
+Hidden=1
+LeftMouseUpAction=[!Redraw]
+ToolTipType=1
+ToolTipText="Only Spectrum and Peaks have a reflection."
+
 [OffGradientTop]
 Meter=Shape
-Container=ContainerSelection
-Group=Off | Tips
-X=(32 * #SettingsScale#)
-Y=(293 * #SettingsScale#)
-Shape=Rectangle 0,0,(300 * #SettingsScale#),(40 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color [#Wash[#Mode]] | StrokeWidth 0
+Group=Off
+X=(358 * #SettingsScale#)
+Y=(535 * #SettingsScale#)
+Shape=Rectangle 0,0,(58 * #SettingsScale#),(60 * #SettingsScale#),(6 * #SettingsScale#) | Fill Color #UiWindow#,185 | StrokeWidth 0
 Hidden=1
-LeftMouseUpAction=#CloseDropDowns#
+LeftMouseUpAction=[!Redraw]
 ToolTipType=1
 ToolTipText="Not in use. Set Fill to Gradient."
 
 [OffGradientMiddle]
 Meter=Shape
-Container=ContainerSelection
-Group=Off | Tips
-X=(352 * #SettingsScale#)
-Y=(293 * #SettingsScale#)
-Shape=Rectangle 0,0,(300 * #SettingsScale#),(40 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color [#Wash[#Mode]] | StrokeWidth 0
+Group=Off
+X=(416 * #SettingsScale#)
+Y=(535 * #SettingsScale#)
+Shape=Rectangle 0,0,(58 * #SettingsScale#),(60 * #SettingsScale#),(6 * #SettingsScale#) | Fill Color #UiWindow#,185 | StrokeWidth 0
 Hidden=1
-LeftMouseUpAction=#CloseDropDowns#
+LeftMouseUpAction=[!Redraw]
 ToolTipType=1
 ToolTipText="Not in use. Set Fill to Gradient."
 
 [OffGradientBottom]
 Meter=Shape
-Container=ContainerSelection
-Group=Off | Tips
-X=(32 * #SettingsScale#)
-Y=(333 * #SettingsScale#)
-Shape=Rectangle 0,0,(300 * #SettingsScale#),(40 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color [#Wash[#Mode]] | StrokeWidth 0
+Group=Off
+X=(474 * #SettingsScale#)
+Y=(535 * #SettingsScale#)
+Shape=Rectangle 0,0,(58 * #SettingsScale#),(60 * #SettingsScale#),(6 * #SettingsScale#) | Fill Color #UiWindow#,185 | StrokeWidth 0
 Hidden=1
-LeftMouseUpAction=#CloseDropDowns#
+LeftMouseUpAction=[!Redraw]
 ToolTipType=1
 ToolTipText="Not in use. Set Fill to Gradient."
 
 [OffPeakLine]
 Meter=Shape
-Container=ContainerSelection
-Group=Off | Tips
-X=(352 * #SettingsScale#)
-Y=(333 * #SettingsScale#)
-Shape=Rectangle 0,0,(300 * #SettingsScale#),(40 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color [#Wash[#Mode]] | StrokeWidth 0
+Group=Off
+X=(532 * #SettingsScale#)
+Y=(535 * #SettingsScale#)
+Shape=Rectangle 0,0,(58 * #SettingsScale#),(60 * #SettingsScale#),(6 * #SettingsScale#) | Fill Color #UiWindow#,185 | StrokeWidth 0
 Hidden=1
-LeftMouseUpAction=#CloseDropDowns#
+LeftMouseUpAction=[!Redraw]
 ToolTipType=1
 ToolTipText="Only the Peaks style draws a line. Pick Peaks on the System tab to use it."
 
-[OffReflection]
+[OffSolidColor]
 Meter=Shape
-Container=ContainerSelection
-Group=Off | Tips
-X=(32 * #SettingsScale#)
-Y=(508 * #SettingsScale#)
-Shape=Rectangle 0,0,(616 * #SettingsScale#),(90 * #SettingsScale#),(4 * #SettingsScale#) | Fill Color [#Wash[#Mode]] | StrokeWidth 0
+Group=Off
+X=(300 * #SettingsScale#)
+Y=(597 * #SettingsScale#)
+Shape=Rectangle 0,0,(58 * #SettingsScale#),(60 * #SettingsScale#),(6 * #SettingsScale#) | Fill Color #UiWindow#,185 | StrokeWidth 0
 Hidden=1
-LeftMouseUpAction=#CloseDropDowns#
+LeftMouseUpAction=[!Redraw]
 ToolTipType=1
-ToolTipText="Only Spectrum and Peaks have a reflection."
+ToolTipText="Not in use. Set the background Type to Solid Color."
 
-;------------------------ BG list ------------------------
+;------------------------ The page script ------------------------
 
-[BGDropDownBox]
-Meter=Shape
-Group=BGDrop
-X=([BGDropDown:X])
-Y=([BGDropDown:Y] + (32 * #SettingsScale#))
-Shape=Rectangle 0,0,#BoxValueLgW#,(90 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
-Hidden=1
-DynamicVariables=1
+; Choice: control|variable|values. Color: variable|name|skins to refresh|file|Auto kind.
+[SettingsPage]
+Measure=Script
+ScriptFile=#@#Scripts\SettingsPage.lua
+UpdateDivider=-1
+Choice1=Fill|FillType|Solid|Gradient|Picture|Classic
+Choice2=Back|BGType|None|Color|Image
+PickName=UiPickVisualizer
+Color1=BarColor|Main color|V|Visualizer\Settings\VariablesUser.user.inc|
+Color2=GradientTop|Gradient top|V|Visualizer\Settings\VariablesUser.user.inc|
+Color3=GradientMiddle|Gradient middle|V|Visualizer\Settings\VariablesUser.user.inc|
+Color4=GradientBottom|Gradient bottom|V|Visualizer\Settings\VariablesUser.user.inc|
+Color5=StrokeColor|Peak line|V|Visualizer\Settings\VariablesUser.user.inc|
+Color6=BGColorRGB|Background|V|Visualizer\Settings\VariablesUser.user.inc|
+Color7=ReflectionColor|Reflection|V|Visualizer\Settings\VariablesUser.user.inc|bars
+RefreshV=Visualizer
 
-[BGDropNone]
-Meter=String
-MeterStyle=DropDownItemStyle
-Group=BGDrop
-W=(91 * #SettingsScale#)
-X=([BGDropDownBox:X])
-Y=([BGDropDownBox:Y] + (15 * #SettingsScale#))
-Text="None"
-ClipString=1
-AntiAlias=1
-DynamicVariables=1
-Hidden=1
-LeftMouseUpAction=[!WriteKeyValue Variables BGType "None" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh][!HideMeterGroup "BGDrop"][!UpdateMeter *][!Redraw]
-ToolTipType=1
-ToolTipText="Nothing behind the Visualizer."
+;-------------------------- Color editor -------------------------
 
-[BGDropColor]
-Meter=String
-MeterStyle=DropDownItemStyle
-Group=BGDrop
-W=(91 * #SettingsScale#)
-X=0r
-Y=(30 * #SettingsScale#)r
-Text="Solid Color"
-ClipString=1
-AntiAlias=1
-DynamicVariables=1
-Hidden=1
-LeftMouseUpAction=[!WriteKeyValue Variables BGType "Color" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh][!HideMeterGroup "BGDrop"][!UpdateMeter *][!Redraw]
-ToolTipType=1
-ToolTipText="One color behind the Visualizer, at the Opacity you set."
+[PageColorEditor]
+@includeColorEditor=#@#Settings\Rings\ColorEditor.inc
 
-[BGDropImage]
-Meter=String
-MeterStyle=DropDownItemStyle
-Group=BGDrop
-W=(91 * #SettingsScale#)
-X=0r
-Y=(30 * #SettingsScale#)r
-Text="Picture"
-ClipString=1
-AntiAlias=1
-DynamicVariables=1
-Hidden=1
-LeftMouseUpAction=[!WriteKeyValue Variables BGType "Image" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh][!HideMeterGroup "BGDrop"][!UpdateMeter *][!Redraw]
-ToolTipType=1
-ToolTipText="A picture behind the Visualizer, at the Opacity you set."
+;------------------------ Restore defaults -----------------------
 
-;------------------------ Fill list ------------------------
-
-[FillDropDownBox]
-Meter=Shape
-Group=FillDrop
-X=([FillDropDown:X])
-Y=([FillDropDown:Y] + (32 * #SettingsScale#))
-Shape=Rectangle 0,0,#BoxValueLgW#,(120 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
-Hidden=1
-DynamicVariables=1
-
-[FillDropSolid]
-Meter=String
-MeterStyle=DropDownItemStyle
-Group=FillDrop
-W=(91 * #SettingsScale#)
-X=([FillDropDownBox:X])
-Y=([FillDropDownBox:Y] + (15 * #SettingsScale#))
-Text="Solid"
-ClipString=1
-AntiAlias=1
-DynamicVariables=1
-Hidden=1
-LeftMouseUpAction=[!WriteKeyValue Variables FillType "Solid" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh][!HideMeterGroup "FillDrop"][!UpdateMeter *][!Redraw]
-ToolTipType=1
-ToolTipText="The Main Color."
-
-[FillDropGradient]
-Meter=String
-MeterStyle=DropDownItemStyle
-Group=FillDrop
-W=(91 * #SettingsScale#)
-X=0r
-Y=(30 * #SettingsScale#)r
-Text="Gradient"
-ClipString=1
-AntiAlias=1
-DynamicVariables=1
-Hidden=1
-LeftMouseUpAction=[!WriteKeyValue Variables FillType "Gradient" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh][!HideMeterGroup "FillDrop"][!UpdateMeter *][!Redraw]
-ToolTipType=1
-ToolTipText="The three gradient colors, bottom to top. The Spectrogram uses them from quiet to loud."
-
-[FillDropPicture]
-Meter=String
-MeterStyle=DropDownItemStyle
-Group=FillDrop
-W=(91 * #SettingsScale#)
-X=0r
-Y=(30 * #SettingsScale#)r
-Text="Picture"
-ClipString=1
-AntiAlias=1
-DynamicVariables=1
-Hidden=1
-LeftMouseUpAction=[!WriteKeyValue Variables FillType "Picture" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh][!HideMeterGroup "FillDrop"][!UpdateMeter *][!Redraw]
-ToolTipType=1
-ToolTipText="A picture shows through the bars. Spectrum and Peaks only."
-
-[FillDropClassic]
-Meter=String
-MeterStyle=DropDownItemStyle
-Group=FillDrop
-W=(91 * #SettingsScale#)
-X=0r
-Y=(30 * #SettingsScale#)r
-Text="Classic"
-ClipString=1
-AntiAlias=1
-DynamicVariables=1
-Hidden=1
-LeftMouseUpAction=[!WriteKeyValue Variables FillType "Classic" "#@#Visualizer\Settings\VariablesUser.user.inc"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh][!HideMeterGroup "FillDrop"][!UpdateMeter *][!Redraw]
-ToolTipType=1
-ToolTipText="A rainbow, blue for quiet to red for loud."
-
-[ColorPopupInclude]
-@IncludeColorPopup=#@#Settings\ColorPopup.inc
+[ResetVisualizer]
+Measure=Script
+ScriptFile=#@#Scripts\ResetUserFiles.lua
+Files=Visualizer\Settings\VariablesUser.user.inc
+UpdateDivider=-1

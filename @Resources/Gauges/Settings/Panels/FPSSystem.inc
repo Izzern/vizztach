@@ -1,280 +1,196 @@
+;=================================================================
+;-------------------- Settings > FPS > System --------------------
+;=================================================================
+; Included by Settings\Rings\Window.inc. The window frame, colors and
+; shared text styles are there. SettingsPage.lua marks the picked options.
+
 [Variables]
 @includeGaugeVars=#@#Gauges\Settings\VariablesGauges.inc
 @includeHardware=#@#Gauges\Settings\VariablesHardware.inc
 @includeUserVars=#@#Gauges\Settings\VariablesUser.inc
 @includeMeasures=#@#Gauges\Settings\Measures.inc
-@includeSettingsStyle=#@#Gauges\Styles\DefaultStyle.inc
-@includeSettingsVars=#@#Settings\SettingsVariables.inc
-@includeDefaults=#SKINSPATH##ROOTCONFIG#\Settings\Defaults\Default.inc
+UiSkin=FPS
+UiTab=System
+UiSkinAccent=245,135,200
+@includeUiAccent=#@#Settings\Rings\Accent-#UiTheme#.inc
+UiSystemPage=Gauges\Settings\Panels\FPSSystem
+UiStylePage=Gauges\Settings\Panels\FPSStyle
+UiResetText=Every FPS setting goes back to how it shipped.
+UiResetAction=[!CommandMeasure Defaults "Execute 2"]
 
-[SelectionFrame]
-Meter=Image
-ImageName=#@#\Gauges\Settings\Panels\Index_2-1.png
-GrayScale=1
-ImageTint=#ColorTint#,#FrameAlpha#
-Y=#SelectionFrameY#
-H=#SelectionFrameH#
-W=#SelectionFrameW#
+;------------------------- Title and tabs ------------------------
 
-[TabSystem] 
+[PageTitle]
+Meter=String
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(38 * #SettingsScale#)
+FontSize=(18.75 * #SettingsScale#)
+StringStyle=BOLD
+Text="FPS"
+
+[TabSystem]
 Meter=Shape
-Shape=Rectangle 0,0,#SideTabW#,#SideTabH# | Extend SideTab
-X=#SideTabX#
-Y=#SideTabY#
-;LeftMouseUpAction=[!WriteKeyValue Variables Selection "Gauges\Settings\Panels\FPSSystem" "#@#Settings\Selection.user.inc"][!Refresh]
+X=(312 * #SettingsScale#)
+Y=(18 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(98 * #SettingsScale#),(40 * #SettingsScale#),(Min(20, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color #UiAccent# | StrokeWidth 0
 
-SideTab=#SideTab#
+[TabSystemText]
+Meter=String
+MeterStyle=UiText
+X=(361 * #SettingsScale#)
+Y=(38 * #SettingsScale#)
+FontSize=(12 * #SettingsScale#)
+FontColor=#UiOnAccent#
+StringAlign=CENTERCENTER
+StringStyle=BOLD
+Text="System"
 
 [TabStyle]
 Meter=Shape
-Shape=Rectangle 0,0,#SideTabW#,#SideTabH# | Extend SideTab
-X=0r
-Y=#SideTabH#r
-LeftMouseUpAction=[!WriteKeyValue Variables Selection "Gauges\Settings\Panels\FPSStyle" "#@#Settings\Selection.user.inc"][!Refresh]
+X=(414 * #SettingsScale#)
+Y=(18 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(80 * #SettingsScale#),(40 * #SettingsScale#),(Min(20, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!WriteKeyValue Variables Selection "#UiStylePage#" "#@#Settings\Selection.user.inc"][!Refresh]
 
-SideTab=#SideTab#
+[TabStyleText]
+Meter=String
+MeterStyle=UiText
+X=(454 * #SettingsScale#)
+Y=(38 * #SettingsScale#)
+FontSize=(12 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=CENTERCENTER
+Text="Style"
 
-[];===============================================================
+;---------------------------- Preview ----------------------------
+
+[PreviewStrip]
+Meter=Shape
+X=(238 * #SettingsScale#)
+Y=(76 * #SettingsScale#)
+Shape=Rectangle 0,0,(816 * #SettingsScale#),(158 * #SettingsScale#),(Min(20, #UiRoundCard#) * #SettingsScale#) | Fill Color #UiStrip# | StrokeWidth 0
+
+[PagePreview]
+@includePreview=#@#Settings\Rings\Preview-FPS-#ActiveStyle#.inc
+
+; Auto text colors point here
+[MeasureColor]
+Measure=String
+String=#UiText#
+UpdateDivider=-1
+
+;--- Show on desktop: MeterSwitches.lua turns these on and off ---
+
+[LabelShow]
+Meter=String
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+Text="Show on desktop"
+
+[ShowFPSGauge]
+Meter=Shape
+X=(840 * #SettingsScale#)
+Y=(259 * #SettingsScale#)
+Shape=Rectangle 0,0,(86 * #SettingsScale#),(28 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape2=Rectangle 0,(3 * #SettingsScale#),(40 * #SettingsScale#),(22 * #SettingsScale#),(Min(11, #UiRound#) * #SettingsScale#) | Extend Track
+Shape3=#UiDot11_14_8# | Extend KnobOff
+Shape4=#UiDot29_14_8# | Extend KnobOn
+Track=Fill Color #UiTrack# | StrokeWidth 0
+KnobOff=Fill Color 255,255,255 | StrokeWidth 0
+KnobOn=Fill Color 0,0,0,0 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure MeterSwitches "Toggle('FPSGauge')"]
+ToolTipType=1
+ToolTipText="Turn the FPS gauge on or off. Off only hides it: it keeps its settings and its place. The gauge and the overlay take turns: turning one on turns the other off."
+Hex11_14_8=(11 * #SettingsScale#),(5 * #SettingsScale#) | LineTo (18.79 * #SettingsScale#),(9.5 * #SettingsScale#) | LineTo (18.79 * #SettingsScale#),(18.5 * #SettingsScale#) | LineTo (11 * #SettingsScale#),(23 * #SettingsScale#) | LineTo (3.21 * #SettingsScale#),(18.5 * #SettingsScale#) | LineTo (3.21 * #SettingsScale#),(9.5 * #SettingsScale#) | ClosePath 1
+Hex29_14_8=(29 * #SettingsScale#),(5 * #SettingsScale#) | LineTo (36.79 * #SettingsScale#),(9.5 * #SettingsScale#) | LineTo (36.79 * #SettingsScale#),(18.5 * #SettingsScale#) | LineTo (29 * #SettingsScale#),(23 * #SettingsScale#) | LineTo (21.21 * #SettingsScale#),(18.5 * #SettingsScale#) | LineTo (21.21 * #SettingsScale#),(9.5 * #SettingsScale#) | ClosePath 1
+
+[ShowFPSGaugeText]
+Meter=String
+MeterStyle=UiText
+X=(888 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+Text="Gauge"
+
+[ShowFPSOverlay]
+Meter=Shape
+X=(952 * #SettingsScale#)
+Y=(259 * #SettingsScale#)
+Shape=Rectangle 0,0,(102 * #SettingsScale#),(28 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape2=Rectangle 0,(3 * #SettingsScale#),(40 * #SettingsScale#),(22 * #SettingsScale#),(Min(11, #UiRound#) * #SettingsScale#) | Extend Track
+Shape3=#UiDot11_14_8# | Extend KnobOff
+Shape4=#UiDot29_14_8# | Extend KnobOn
+Track=Fill Color #UiTrack# | StrokeWidth 0
+KnobOff=Fill Color 255,255,255 | StrokeWidth 0
+KnobOn=Fill Color 0,0,0,0 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure MeterSwitches "Toggle('FPSOverlay')"]
+ToolTipType=1
+ToolTipText="Turn the FPS overlay on or off. Off only hides it: it keeps its settings and its place. The gauge and the overlay take turns: turning one on turns the other off."
+Hex11_14_8=(11 * #SettingsScale#),(5 * #SettingsScale#) | LineTo (18.79 * #SettingsScale#),(9.5 * #SettingsScale#) | LineTo (18.79 * #SettingsScale#),(18.5 * #SettingsScale#) | LineTo (11 * #SettingsScale#),(23 * #SettingsScale#) | LineTo (3.21 * #SettingsScale#),(18.5 * #SettingsScale#) | LineTo (3.21 * #SettingsScale#),(9.5 * #SettingsScale#) | ClosePath 1
+Hex29_14_8=(29 * #SettingsScale#),(5 * #SettingsScale#) | LineTo (36.79 * #SettingsScale#),(9.5 * #SettingsScale#) | LineTo (36.79 * #SettingsScale#),(18.5 * #SettingsScale#) | LineTo (29 * #SettingsScale#),(23 * #SettingsScale#) | LineTo (21.21 * #SettingsScale#),(18.5 * #SettingsScale#) | LineTo (21.21 * #SettingsScale#),(9.5 * #SettingsScale#) | ClosePath 1
+
+[ShowFPSOverlayText]
+Meter=String
+MeterStyle=UiText
+X=(1000 * #SettingsScale#)
+Y=(273 * #SettingsScale#)
+Text="Overlay"
+
 ;----------------------------- Scale -----------------------------
-;=================================================================
-[ScaleContainer]
-Meter=Shape
-Container=ContainerSelection
-Shape=Rectangle 0,0,#ContainerSelectionW#,#ContainerScaleH# | Fill Color 255,100,100,255 | Stroke Color 0,0,0,0 | Extend Odd
 
-Odd=#Odd#
-
-[ScaleText] ;Scale Title
+[LabelScale]
 Meter=String
-Container=ContainerSelection
-MeterStyle=TitleStyle
-X=#TitleX#
-Y=#TitleY#r
-Text="Scale:"
-AntiAlias=1
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(319 * #SettingsScale#)
+Text="Scale"
 
-[InstructionScale] ;Instruction Text
-Meter=String
-Container=ContainerSelection
-MeterStyle=TextStyle
-X=(55 * #SettingsScale#)r
-Y=#Spacing3#r
-Text="Type a value and press Enter. Use a leading zero#CRLF#for values under 1, e.g. 0.5."
-AntiAlias=1
-
-[MeterScale] ;Input Box
+[BoxScale]
 Meter=Shape
-Container=ContainerSelection
-X=(480 * #SettingsScale#)r
-Y=#BoxInputMdSpacingY#r
-Shape=Rectangle 0,0,#BoxValueMdW#,#BoxValueMdH#,#BoxValueMdR# | Fill Color #InputFill# | Stroke Color #InputBorder#
-LeftMouseUpAction=#CloseDropDowns#[!TextEdit:Focus MeterScaleValue]
+X=(978 * #SettingsScale#)
+Y=(301 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(36 * #SettingsScale#),(Min(18, #UiRound#) * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+LeftMouseUpAction=[!TextEdit:Focus InputScale]
 
-[MeterScaleValue] ;Current Scale
+[InputScale]
 Meter=TextEdit
-Group=Tips
-Container=ContainerSelection
-MeterStyle=DisplayStyle | TextEditStyle
-X=(31 * #SettingsScale#)r
-Y=#BoxInputMdSpacingY#r
+MeterStyle=UiInput
+X=(1016 * #SettingsScale#)
+Y=(309 * #SettingsScale#)
+W=(56 * #SettingsScale#)
 InitialText=#ScaleFPS#
-W=#TextEditMdW#
 InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables ScaleFPS "[$Input]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\fps Counter"]
-OnDismissAction=[!TextEdit:Reset MeterScaleValue]
-AntiAlias=1
+OnSubmitAction=[!WriteKeyValue Variables ScaleFPS "[$Input]" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\fps Counter"]
+OnDismissAction=[!TextEdit:Reset InputScale]
 ToolTipType=1
-ToolTipText="Click to edit. Press Enter to save, or click away to cancel."
+ToolTipText="Size of the FPS overlay. 1 is normal, 0.5 is half, 2 is double. Press Enter to save, or click away to cancel."
 
-[];===============================================================
-;---------------------------- Buttons ----------------------------
-;=================================================================
-[ButtonContainer]
-Meter=Image
-SolidColor=#ColorTint#,12
-X=#ContainerSelectionX#
-Y=(685 * #SettingsScale#)
-W=#ContainerSelectionW#
-H=#ContainerScaleH#
+;------------------------ The page script ------------------------
 
-[ContainerDefaults]
-Meter=Shape
-Shape=Rectangle 0,0,#ButtonBottomW#,#ButtonBottomH#,#BoxValueMdR# | Fill Color 204,0,0,255 | Stroke Color 0,0,0,0
-X=(([ButtonContainer:W] - #ButtonBottomW#) / 2)r
-Y=(([ButtonContainer:H] - #ButtonBottomH#) / 2)r
+; Choice: control|variable|values. Color: variable|name|skins to refresh|file|Auto kind.
+[SettingsPage]
+Measure=Script
+ScriptFile=#@#Scripts\SettingsPage.lua
+UpdateDivider=-1
+AutoText1=PvFPS1|FontColorFPS|PercentLevel1FPS
+AutoText2=PvFPS2|FontColorFPS|PercentLevel2FPS
+AutoText3=PvFPS3|FontColorFPS|PercentLevel3FPS
+AutoText4=PvFPS4|FontColorFPS|PercentLevel4FPS
+AutoText5=PvOverlayText|FontColorFPS|PercentLevel4FPS
+AutoTint1=PvG1ArcImage|RingColorFPS|PercentLevel1FPS|ActiveStyle|Gauge
+AutoTint2=PvG1Back|RingColorFPS|PercentLevel1FPS|ActiveStyle|Honeycomb
+AutoTint3=PvG2ArcImage|RingColorFPS|PercentLevel2FPS|ActiveStyle|Gauge
+AutoTint4=PvG2Back|RingColorFPS|PercentLevel2FPS|ActiveStyle|Honeycomb
+AutoTint5=PvG3ArcImage|RingColorFPS|PercentLevel3FPS|ActiveStyle|Gauge
+AutoTint6=PvG3Back|RingColorFPS|PercentLevel3FPS|ActiveStyle|Honeycomb
+AutoTint7=PvG4ArcImage|RingColorFPS|PercentLevel4FPS|ActiveStyle|Gauge
+AutoTint8=PvG4Back|RingColorFPS|PercentLevel4FPS|ActiveStyle|Honeycomb
 
-;------------------------ Default Button -------------------------
-[DefaultButton]
-Meter=String
-Container=ContainerDefaults
-FontColor=255,255,255
-FontSize=#FontSizeTitle#
-StringAlign=CENTERCENTER
-StringEffect=BORDER
-StringEffectColor=0,0,0,255
-SolidColor=204,0,0
-X=(#ButtonBottomW# / 2)r
-Y=#Spacing15#r
-W=#ButtonBottomW#
-H=#ButtonBottomH#
-Text="Restore Default Settings"
-AntiAlias=1
-MouseOverAction=[!ShowMeter DefaultButtonActive][!HideMeter DefaultButton][!Redraw]
+;------------------------ Restore defaults -----------------------
 
-[DefaultButtonActive]
-Meter=String
-Group=Tips
-Container=ContainerDefaults
-FontColor=255,255,255
-FontSize=#FontSizeButton#
-StringAlign=CENTERCENTER
-StringStyle=BOLD
-StringEffect=BORDER
-StringEffectColor=0,0,0,255
-SolidColor=204,0,0
-X=r
-Y=r
-W=(220 * #SettingsScale#)
-H=(33 * #SettingsScale#)
-Text="Restore Default Settings"
-AntiAlias=1
-Hidden=1
-ToolTipType=1
-ToolTipText="Reset all FPS settings to their defaults."
-LeftMouseDownAction=#HideTips#[!ToggleMeterGroup Reset][!ShowMeter ResetButton][!UpdateMeterGroup Reset][!Redraw]
-LeftMouseUpAction=[!ShowMeter "DefaultButton"][!HideMeter "DefaultButtonActive"][!Redraw]
-MouseLeaveAction=[!ShowMeter "DefaultButton"][!HideMeter "DefaultButtonActive"][!Redraw]
-
-;=================================================================
-;------------------------- Reset Window --------------------------
-;=================================================================
-[ContainerResetBG]
-Meter=Shape
-Group=Reset
-Shape=Rectangle 0,1,#BGW#,#BGH#,(25 * #SettingsScale#) | FillColor 0,0,0,255
-X=0
-Y=0
-Hidden=1
-
-[ResetBG]
-Meter=Image
-Group=Reset
-ImageName=#@#\Settings\Images\ResetBG.png
-H=(215 * #SettingsScale#)
-W=(500 * #SettingsScale#)
-X=((#BGW#-(500 * #SettingsScale#)) / 2)
-Y=((#BGH#-(215 * #SettingsScale#)) / 2)
-Hidden=1
-
-[InstructionReset] ;Instruction Text
-Meter=String
-Group=Reset
-StringAlign=CENTER
-StringStyle=BOLD
-StringEffect=BORDER
-StringEffectColor=255,0,0,255
-StringCase=UPPER
-FontFace=#FontFace#
-FontColor=#fff
-FontSize=(11 * #SettingsScale#)
-X=((#BGW#-[ResetBG:W]) / 2)
-Y=(80 * #SettingsScale#)r
-Text="You are about to reset FPS settings to their default values.#CRLF#TO ACCEPT CLICK RESET."
-AntiAlias=1
-Hidden=1
-
-;------------------------- Reset Button --------------------------
-[ContainerResetButton]
-Meter=Shape
-Group=Reset
-Shape=Rectangle 0,0,#ButtonBottomW#,(#ButtonBottomH# * 2),#BoxValueMdR# | StrokeWidth 0 | FillColor 204,0,0
-X=(((#BGW# - #ButtonBottomW#) / 2))
-Y=(60 * #SettingsScale#)r
-Hidden=1
-
-[ResetButton]
-Meter=String
-Container=ContainerResetButton
-FontColor=255,255,255
-FontSize=(24 * #SettingsScale#)
-StringAlign=CENTERCENTER
-StringEffect=BORDER
-StringEffectColor=0,0,0,255
-SolidColor=204,0,0
-X=(#ButtonBottomW# / 2)r
-Y=(#Spacing15# * 2)r
-W=#ButtonBottomW#
-H=(#ButtonBottomH# * 2)
-Text="Reset"
-AntiAlias=1
-MouseOverAction=[!ShowMeter ResetButtonActive][!HideMeter ResetButton][!Redraw]
-Hidden=1
-
-[ResetButtonActive]
-Meter=String
-Container=ContainerResetButton
-FontColor=255,255,255
-FontSize=(30 * #SettingsScale#)
-StringAlign=CENTERCENTER
-StringEffect=BORDER
-StringEffectColor=0,0,0,255
-StringStyle=BOLD
-SolidColor=204,0,0
-X=r
-Y=#ButtonBottomH#
-W=#ButtonBottomW#
-H=(#ButtonBottomH# * 2)
-Text="Reset"
-AntiAlias=1
-Hidden=1
-LeftMouseDownAction=[!CommandMeasure Defaults "Execute 2"]
-LeftMouseUpAction=#ShowTips#[!HideMeterGroup Reset][!UpdateMeterGroup Reset][!Redraw]
-MouseLeaveAction=[!ShowMeter ResetButton][!HideMeter ResetButtonActive][!Redraw]
-
-[Defaults]
+[PageDefaults]
 @includeDefaults=#SKINSPATH##ROOTCONFIG#\Settings\Defaults\Default.inc
-
-;------------------------- Close Button --------------------------
-[ContainerResetClose]
-Meter=Shape
-Group=Reset
-Shape=Rectangle 0,0,#ButtonCloseSize#,#ButtonCloseSize#,#ButtonCloseR# | StrokeWidth 0 | FillColor 204,0,0
-X=(615 * #SettingsScale#)
-Y=(280 * #SettingsScale#)
-Hidden=1
-
-[CloseButtonReset]
-Meter=String
-Container=ContainerResetClose
-StringAlign=Centercenter
-FontColor=#fff
-FontSize=#FontSizeText#
-X=#Spacing10#r
-Y=#Spacing10#r
-W=#ButtonCloseSize#
-H=#ButtonCloseSize#
-Text="X"
-SolidColor=204,0,0
-AntiAlias=1
-MouseOverAction=[!ShowMeter CloseButtonResetActive][!HideMeter CloseButtonReset][!Redraw]
-
-[CloseButtonResetActive]
-Meter=String
-Group=Tips
-Container=ContainerResetClose
-StringAlign=CenterTop
-FontColor=255,255,255
-FontSize=#FontSizeButton#
-StringStyle=BOLD
-StringAlign=CENTERCENTER
-X=0r
-Y=#Spacing-10#r
-W=#ButtonCloseSize#
-H=#ButtonCloseSize#
-Text="X"
-SolidColor=204,0,0
-AntiAlias=1
-Hidden=1
-ToolTipText="Close"
-LeftMouseUpAction=#ShowTips#[!HideMeterGroup Reset][!UpdateMeterGroup Reset][!Redraw]
-MouseLeaveAction=[!ShowMeter CloseButtonReset][!HideMeter CloseButtonResetActive][!Redraw]
