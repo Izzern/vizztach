@@ -49,6 +49,7 @@ function Initialize()
   if UpgradeVisualizerPictures(resources) then made = true end
   if UpgradeVisualizerFill(resources) then made = true end
   if UpgradeClock(resources) then made = true end
+  FindOldVRAM(resources)
   if made then SKIN:Bang('!Refresh') end
 end
 
@@ -261,4 +262,37 @@ function UpgradeClock(resources)
     return line
   end)
   return a or b
+end
+
+-- VRAM moved from GPU Usage\VRAM Process.ini to its own folder in 2.1.0, and an
+-- update leaves the old file behind. Only a skin in the GPU Usage folder cleans
+-- it up, so the file is never deleted just before Rainmeter loads it:
+--  * GPU usage is showing: the old file isn't in use, so delete it.
+--  * The old VRAM is showing: put the new one in the same place, then delete it.
+local oldVRAM = nil
+
+function FindOldVRAM(resources)
+  if not (SKIN:GetVariable('CURRENTCONFIG') or ''):lower():find('\\gpu usage$') then return end
+  local root = resources:gsub('@[Rr]esources\\$', '')
+  local path = root .. 'GPU Usage\\VRAM Process.ini'
+  if not Exists(path) or not Exists(root .. 'VRAM Usage\\vram usage.ini') then return end
+  if (SKIN:GetVariable('CURRENTFILE') or ''):lower() ~= 'vram process.ini' then
+    os.remove(path)
+    return
+  end
+  -- Wait until this skin has finished loading before turning it off.
+  oldVRAM = path
+  SKIN:Bang('[!Delay 2000][!CommandMeasure "' .. SELF:GetName() .. '" "MoveVRAM()"]')
+end
+
+function MoveVRAM()
+  if not oldVRAM then return end
+  local path = oldVRAM
+  oldVRAM = nil
+  local x, y = SKIN:GetX(), SKIN:GetY()
+  local config = SKIN:GetVariable('ROOTCONFIG') .. '\\VRAM Usage'
+  SKIN:Bang('!ActivateConfig', config, 'vram usage.ini')
+  SKIN:Bang('!Move', tostring(x), tostring(y), config)
+  os.remove(path)
+  SKIN:Bang('!DeactivateConfig')
 end
