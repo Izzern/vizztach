@@ -616,6 +616,28 @@ Text="Custom"
 Group=PopUp
 Hidden=1
 
+[PopUpDefault]
+Meter=Shape
+X=(142 * #SettingsScale#)
+Y=(518 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(90 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+Group=PopUp
+Hidden=1
+LeftMouseUpAction=[!CommandMeasure SettingsPage "DefaultTint()"]
+ToolTipType=1
+ToolTipText="Put the color of this window back to how it shipped: each skin its own."
+
+[PopUpDefaultText]
+Meter=String
+MeterStyle=UiText
+X=(187 * #SettingsScale#)
+Y=(534 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Default"
+Group=PopUp
+Hidden=1
+
 [PopUpCustomDot]
 Meter=Shape
 Group=PopUp

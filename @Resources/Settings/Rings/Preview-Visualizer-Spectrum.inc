@@ -4,17 +4,7 @@
 ; Drawn like Visualizer\Scripts\CreateSpectrum.lua, with an example sound.
 ; If you change how the real skins look, change this too.
 
-; Picture shows the picture through the bars; the other fills need no mask.
-[Variables]
-PvMaskSolid=
-PvMaskGradient=
-PvMaskPicture=PvBars
-PvMaskClassic=
-PvMirrorMaskSolid=
-PvMirrorMaskGradient=
-PvMirrorMaskPicture=PvMirror
-PvMirrorMaskClassic=
-
+; PvMask: Picture shows the picture through the bars; the other fills need no mask.
 [Variables]
 @includePvVisualizer=#@#Visualizer\Settings\VariablesVisualizer.inc
 PvU=(Min(1.2, Min(146 / Max((#BarHeight# * (1 + #Reflection#) + 5 * #Reflection#),1), 790 / Max(((#BarWidth# + #BarSpacingX#) * #Bands#),1))) * #SettingsScale#)
@@ -24,6 +14,14 @@ PvW=(((#BarWidth# + #BarSpacingX#) * #Bands#) * #PvU#)
 PvH=(#BarHeight# * #PvU#)
 PvX=((646 * #SettingsScale#) - ((#BarWidth# + #BarSpacingX#) * #Bands#) / 2 * #PvU#)
 PvY=((155 * #SettingsScale#) - (#BarHeight# * (1 + #Reflection#) + 5 * #Reflection#) / 2 * #PvU#)
+PvMaskSolid=
+PvMaskGradient=
+PvMaskPicture=PvBars
+PvMaskClassic=
+PvMirrorMaskSolid=
+PvMirrorMaskGradient=
+PvMirrorMaskPicture=PvMirror
+PvMirrorMaskClassic=
 
 [PvBackFill]
 Meter=Shape

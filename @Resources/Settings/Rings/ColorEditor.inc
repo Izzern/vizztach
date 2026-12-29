@@ -8,14 +8,15 @@
 UiEdR=0
 UiEdG=0
 UiEdB=0
-UiEdCard=246
+UiEdDefX=780
+UiEdDefW=258
 UiEdText=
 
 [EditorCard]
 Meter=Shape
 X=(764 * #SettingsScale#)
 Y=(250 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(290 * #SettingsScale#),(#UiEdCard# * #SettingsScale#),(20 * #SettingsScale#) | Fill Color #UiCard# | StrokeWidth 1 | Stroke Color #UiTrack#
+Shape=Rectangle 0.5,0.5,(290 * #SettingsScale#),(294 * #SettingsScale#),(20 * #SettingsScale#) | Fill Color #UiCard# | StrokeWidth 1 | Stroke Color #UiTrack#
 DynamicVariables=1
 
 [EditorDot]
@@ -284,7 +285,7 @@ ToolTipText="155,93,229"
 Meter=Shape
 X=(780 * #SettingsScale#)
 Y=(497 * #SettingsScale#)
-Shape=Rectangle 0.5,0.5,(258 * #SettingsScale#),(34 * #SettingsScale#),(17 * #SettingsScale#) | Extend Look
+Shape=Rectangle 0.5,0.5,(168 * #SettingsScale#),(34 * #SettingsScale#),(17 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 Group=EditorAuto
 Hidden=1
@@ -293,9 +294,28 @@ LeftMouseUpAction=[!CommandMeasure SettingsPage "Auto()"]
 [EditorAutoText]
 Meter=String
 MeterStyle=UiText
-X=(909 * #SettingsScale#)
+X=(864 * #SettingsScale#)
 Y=(514 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text=" "
 Group=EditorAuto
 Hidden=1
+
+[EditorDefault]
+Meter=Shape
+X=(#UiEdDefX# * #SettingsScale#)
+Y=(497 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(#UiEdDefW# * #SettingsScale#),(34 * #SettingsScale#),(17 * #SettingsScale#) | Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+DynamicVariables=1
+LeftMouseUpAction=[!CommandMeasure SettingsPage "Default()"]
+ToolTipType=1
+ToolTipText="Put this color back to how it shipped."
+
+[EditorDefaultText]
+Meter=String
+MeterStyle=UiText
+X=((#UiEdDefX# + #UiEdDefW# / 2) * #SettingsScale#)
+Y=(514 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Default"
+DynamicVariables=1

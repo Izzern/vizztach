@@ -48,6 +48,8 @@ FontFaceTemp=Segoe UI
 
 ;--------------- Colors ---------------
 FontColorPerct=[MeasureColor]
+; The ring or honeycomb: [MeasureColor] is Auto, which follows the level.
+RingColorPerct=[MeasureColor]
 
 PercentLevel1=0,245,212
 PercentLevel2=0,187,249
@@ -57,6 +59,8 @@ PercentLevel4=241,91,181
 FontEffectPerct=0,0,0
 
 FontColorTemp=[MeasureColor]
+; The ring or honeycomb: [MeasureColor] is Auto, which follows the level.
+RingColorTemp=[MeasureColor]
 
 TempLevel1=7,190,184
 TempLevel2=252,186,4
@@ -108,6 +112,7 @@ PercentLevel3FPS=0,187,249
 PercentLevel4FPS=0,245,212
 
 BGColorFPS=255,255,255
+GearTint=155,155,155
 GearTintFPS=155,155,155
 FPSIconTint=255,0,0
 BorderColorFPS=0,0,0

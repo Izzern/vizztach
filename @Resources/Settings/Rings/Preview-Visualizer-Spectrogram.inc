@@ -5,6 +5,7 @@
 ; sound), colored like SpectrogramColors in VariablesVisualizer.inc.
 ; If you change how the real skins look, change this too.
 
+; PvSpec: 1 hides the picture. The Picture fill shows Classic, like the real one.
 [Variables]
 @includePvVisualizer=#@#Visualizer\Settings\VariablesVisualizer.inc
 PvU=(Min(1.2, Min(146 / Max(#BarHeight#,1), 790 / Max(#SpectrogramW#,1))) * #SettingsScale#)
@@ -14,6 +15,18 @@ PvW=(#SpectrogramW# * #PvU#)
 PvH=(#BarHeight# * #PvU#)
 PvX=((646 * #SettingsScale#) - #SpectrogramW# / 2 * #PvU#)
 PvY=((155 * #SettingsScale#) - #BarHeight# / 2 * #PvU#)
+PvSpecClassicSolid=1
+PvSpecClassicGradient=1
+PvSpecClassicClassic=0
+PvSpecClassicPicture=0
+PvSpecSolidSolid=0
+PvSpecSolidGradient=1
+PvSpecSolidClassic=1
+PvSpecSolidPicture=1
+PvSpecGradientSolid=1
+PvSpecGradientGradient=0
+PvSpecGradientClassic=1
+PvSpecGradientPicture=1
 
 [PvBackFill]
 Meter=Shape
@@ -35,21 +48,6 @@ X=#PvX#
 Y=#PvY#
 W=#PvW#
 H=#PvH#
-
-; 1 hides the picture. The Picture fill shows Classic, like the real one.
-[Variables]
-PvSpecClassicSolid=1
-PvSpecClassicGradient=1
-PvSpecClassicClassic=0
-PvSpecClassicPicture=0
-PvSpecSolidSolid=0
-PvSpecSolidGradient=1
-PvSpecSolidClassic=1
-PvSpecSolidPicture=1
-PvSpecGradientSolid=1
-PvSpecGradientGradient=0
-PvSpecGradientClassic=1
-PvSpecGradientPicture=1
 
 [PvSpectrogramClassic]
 Meter=Image

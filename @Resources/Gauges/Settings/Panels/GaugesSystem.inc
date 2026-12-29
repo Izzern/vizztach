@@ -104,7 +104,7 @@ X=(883 * #SettingsScale#)
 Y=(257 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(68 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
-LeftMouseUpAction=[!WriteKeyValue Variables ActiveStyle "Gauge" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeX "30" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeY "24" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorPerct "[MeasureColor]" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorTemp "[MeasureColor]" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"][!UpdateMeter *][!Redraw]
+LeftMouseUpAction=[!WriteKeyValue Variables ActiveStyle "Gauge" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeX "30" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeY "24" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorPerct "[*MeasureColor*]" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorTemp "[*MeasureColor*]" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"][!UpdateMeter *][!Redraw]
 ToolTipType=1
 ToolTipText="Round gauges with a filling arc."
 
@@ -587,6 +587,19 @@ AutoText4=PvPercent4|FontColorPerct|PercentLevel4
 AutoText5=PvPercent5|FontColorPerct|PercentLevel1
 AutoText6=PvTemp|FontColorTemp|TempLevel2
 AutoText7=PvNetPing|FontColorPing|TempLevel1|ActiveStyle|Honeycomb
+AutoTint1=PvCPUArcImage|RingColorPerct|PercentLevel1|ActiveStyle|Gauge
+AutoTint2=PvCPUBack|RingColorPerct|PercentLevel1|ActiveStyle|Honeycomb
+AutoTint3=PvRAMArcImage|RingColorPerct|PercentLevel2|ActiveStyle|Gauge
+AutoTint4=PvRAMBack|RingColorPerct|PercentLevel2|ActiveStyle|Honeycomb
+AutoTint5=PvGPUArcImage|RingColorPerct|PercentLevel3|ActiveStyle|Gauge
+AutoTint6=PvGPUBack|RingColorPerct|PercentLevel3|ActiveStyle|Honeycomb
+AutoTint7=PvDiskArcImage|RingColorPerct|PercentLevel4|ActiveStyle|Gauge
+AutoTint8=PvDiskBack|RingColorPerct|PercentLevel4|ActiveStyle|Honeycomb
+AutoTint9=PvBatteryArcImage|RingColorPerct|PercentLevel1|ActiveStyle|Gauge
+AutoTint10=PvBatteryBack|RingColorPerct|PercentLevel1|ActiveStyle|Honeycomb
+AutoTint11=PvCPUTempArcImage|RingColorTemp|TempLevel2|ActiveStyle|Gauge
+AutoTint12=PvCPUTempBack|RingColorTemp|TempLevel2|ActiveStyle|Honeycomb
+AutoTint13=PvNetBack|RingColorTemp|TempLevel1|ActiveStyle|Honeycomb
 
 ;------------------------ Restore defaults -----------------------
 

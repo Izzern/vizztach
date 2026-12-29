@@ -158,20 +158,20 @@ Text="Arial"
 Meter=String
 MeterStyle=UiText
 X=(238 * #SettingsScale#)
-Y=(319 * #SettingsScale#)
+Y=(315 * #SettingsScale#)
 Text="Temp font"
 
 [SegTempFontTrack]
 Meter=Shape
 X=(496 * #SettingsScale#)
-Y=(301 * #SettingsScale#)
+Y=(297 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(240 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 
 [SegTempFont1]
 Meter=Shape
 X=(498 * #SettingsScale#)
-Y=(303 * #SettingsScale#)
+Y=(299 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(92 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables FontFaceTemp "Segoe UI" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\network usage"]
@@ -182,14 +182,14 @@ ToolTipText="The Windows font. Even, bold numbers."
 Meter=String
 MeterStyle=UiText
 X=(544 * #SettingsScale#)
-Y=(319 * #SettingsScale#)
+Y=(315 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Segoe UI"
 
 [SegTempFont2]
 Meter=Shape
 X=(590 * #SettingsScale#)
-Y=(303 * #SettingsScale#)
+Y=(299 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(76 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables FontFaceTemp "Roboto" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\network usage"]
@@ -200,14 +200,14 @@ ToolTipText="Clean and modern. Bundled with the skins."
 Meter=String
 MeterStyle=UiText
 X=(628 * #SettingsScale#)
-Y=(319 * #SettingsScale#)
+Y=(315 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Roboto"
 
 [SegTempFont3]
 Meter=Shape
 X=(666 * #SettingsScale#)
-Y=(303 * #SettingsScale#)
+Y=(299 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(68 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!WriteKeyValue Variables FontFaceTemp "Arial" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\network usage"]
@@ -218,7 +218,7 @@ ToolTipText="Simple and familiar."
 Meter=String
 MeterStyle=UiText
 X=(700 * #SettingsScale#)
-Y=(319 * #SettingsScale#)
+Y=(315 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Arial"
 
@@ -228,14 +228,14 @@ Text="Arial"
 Meter=String
 MeterStyle=UiText
 X=(238 * #SettingsScale#)
-Y=(365 * #SettingsScale#)
+Y=(357 * #SettingsScale#)
 Text="Text offset"
 
 [UnitOffsetX]
 Meter=String
 MeterStyle=UiText
 X=(552.84 * #SettingsScale#)
-Y=(365 * #SettingsScale#)
+Y=(357 * #SettingsScale#)
 FontSize=(10.5 * #SettingsScale#)
 FontColor=#UiDim#
 StringAlign=RIGHTCENTER
@@ -244,7 +244,7 @@ Text="X"
 [BoxOffsetX]
 Meter=Shape
 X=(562.84 * #SettingsScale#)
-Y=(347 * #SettingsScale#)
+Y=(339 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(70 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!TextEdit:Focus InputOffsetX]
@@ -253,7 +253,7 @@ LeftMouseUpAction=[!TextEdit:Focus InputOffsetX]
 Meter=TextEdit
 MeterStyle=UiInput
 X=(597.84 * #SettingsScale#)
-Y=(355 * #SettingsScale#)
+Y=(347 * #SettingsScale#)
 W=(50 * #SettingsScale#)
 InitialText=#TextGaugeX#
 InputFilter=Decimal
@@ -266,7 +266,7 @@ ToolTipText="Moves the numbers inside every gauge left or right. Press Enter to 
 Meter=String
 MeterStyle=UiText
 X=(656 * #SettingsScale#)
-Y=(365 * #SettingsScale#)
+Y=(357 * #SettingsScale#)
 FontSize=(10.5 * #SettingsScale#)
 FontColor=#UiDim#
 StringAlign=RIGHTCENTER
@@ -275,7 +275,7 @@ Text="Y"
 [BoxOffsetY]
 Meter=Shape
 X=(666 * #SettingsScale#)
-Y=(347 * #SettingsScale#)
+Y=(339 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(70 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 LeftMouseUpAction=[!TextEdit:Focus InputOffsetY]
@@ -284,7 +284,7 @@ LeftMouseUpAction=[!TextEdit:Focus InputOffsetY]
 Meter=TextEdit
 MeterStyle=UiInput
 X=(701 * #SettingsScale#)
-Y=(355 * #SettingsScale#)
+Y=(347 * #SettingsScale#)
 W=(50 * #SettingsScale#)
 InitialText=#TextGaugeY#
 InputFilter=Decimal
@@ -293,26 +293,36 @@ OnDismissAction=[!TextEdit:Reset InputOffsetY]
 ToolTipType=1
 ToolTipText="Moves the numbers inside every gauge up or down. Press Enter to save, or click away to cancel."
 
-;----------------------- Auto or one color -----------------------
+;-------- Auto or one color, for the text and for the bar --------
 
-[LabelPercentText]
+[LabelPercent]
 Meter=String
 MeterStyle=UiText
 X=(238 * #SettingsScale#)
-Y=(411 * #SettingsScale#)
-Text="Percent text"
+Y=(399 * #SettingsScale#)
+Text="Percent color"
+
+[UnitPercentText]
+Meter=String
+MeterStyle=UiText
+X=(386 * #SettingsScale#)
+Y=(399 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=RIGHTCENTER
+Text="Text"
 
 [SegPercentTextTrack]
 Meter=Shape
-X=(338 * #SettingsScale#)
-Y=(393 * #SettingsScale#)
+X=(396 * #SettingsScale#)
+Y=(381 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(140 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 
 [SegPercentText1]
 Meter=Shape
-X=(340 * #SettingsScale#)
-Y=(395 * #SettingsScale#)
+X=(398 * #SettingsScale#)
+Y=(383 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(50 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('FontColorPerct', 'auto')"]
@@ -322,49 +332,114 @@ ToolTipText="Auto: the percent numbers take the color of the level they are at."
 [SegPercentText1Text]
 Meter=String
 MeterStyle=UiText
-X=(365 * #SettingsScale#)
-Y=(411 * #SettingsScale#)
+X=(423 * #SettingsScale#)
+Y=(399 * #SettingsScale#)
 FontSize=(10.5 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Auto"
 
 [SegPercentText2]
 Meter=Shape
-X=(390 * #SettingsScale#)
-Y=(395 * #SettingsScale#)
+X=(448 * #SettingsScale#)
+Y=(383 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(86 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('FontColorPerct', 'one')"]
 ToolTipType=1
-ToolTipText="One color: the percent numbers keep one color. Pick it below."
+ToolTipText="One color: the percent numbers take the same color all the time. Pick it below."
 
 [SegPercentText2Text]
 Meter=String
 MeterStyle=UiText
-X=(433 * #SettingsScale#)
-Y=(411 * #SettingsScale#)
+X=(491 * #SettingsScale#)
+Y=(399 * #SettingsScale#)
 FontSize=(10.5 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="One color"
 
-[LabelTempText]
+[UnitPercentBar]
 Meter=String
 MeterStyle=UiText
-X=(518.5 * #SettingsScale#)
-Y=(411 * #SettingsScale#)
-Text="Temp text"
+X=(586 * #SettingsScale#)
+Y=(399 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=RIGHTCENTER
+Text="Bar"
+
+[SegPercentBarTrack]
+Meter=Shape
+X=(596 * #SettingsScale#)
+Y=(381 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(140 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+
+[SegPercentBar1]
+Meter=Shape
+X=(598 * #SettingsScale#)
+Y=(383 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(50 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('RingColorPerct', 'auto')"]
+ToolTipType=1
+ToolTipText="Auto: the rings or honeycombs of the percent gauges take the color of the level they are at."
+
+[SegPercentBar1Text]
+Meter=String
+MeterStyle=UiText
+X=(623 * #SettingsScale#)
+Y=(399 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Auto"
+
+[SegPercentBar2]
+Meter=Shape
+X=(648 * #SettingsScale#)
+Y=(383 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(86 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('RingColorPerct', 'one')"]
+ToolTipType=1
+ToolTipText="One color: the rings or honeycombs of the percent gauges take the same color all the time. Pick it below."
+
+[SegPercentBar2Text]
+Meter=String
+MeterStyle=UiText
+X=(691 * #SettingsScale#)
+Y=(399 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="One color"
+
+[LabelTemp]
+Meter=String
+MeterStyle=UiText
+X=(238 * #SettingsScale#)
+Y=(441 * #SettingsScale#)
+Text="Temp color"
+
+[UnitTempText]
+Meter=String
+MeterStyle=UiText
+X=(386 * #SettingsScale#)
+Y=(441 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=RIGHTCENTER
+Text="Text"
 
 [SegTempTextTrack]
 Meter=Shape
-X=(596 * #SettingsScale#)
-Y=(393 * #SettingsScale#)
+X=(396 * #SettingsScale#)
+Y=(423 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(140 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
 Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
 
 [SegTempText1]
 Meter=Shape
-X=(598 * #SettingsScale#)
-Y=(395 * #SettingsScale#)
+X=(398 * #SettingsScale#)
+Y=(425 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(50 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('FontColorTemp', 'auto')"]
@@ -374,27 +449,82 @@ ToolTipText="Auto: the temperature numbers take the color of the level they are 
 [SegTempText1Text]
 Meter=String
 MeterStyle=UiText
-X=(623 * #SettingsScale#)
-Y=(411 * #SettingsScale#)
+X=(423 * #SettingsScale#)
+Y=(441 * #SettingsScale#)
 FontSize=(10.5 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Auto"
 
 [SegTempText2]
 Meter=Shape
-X=(648 * #SettingsScale#)
-Y=(395 * #SettingsScale#)
+X=(448 * #SettingsScale#)
+Y=(425 * #SettingsScale#)
 Shape=Rectangle 0.5,0.5,(86 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
 Look=Fill Color 0,0,0,1 | StrokeWidth 0
 LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('FontColorTemp', 'one')"]
 ToolTipType=1
-ToolTipText="One color: the temperature numbers keep one color. Pick it below."
+ToolTipText="One color: the temperature numbers take the same color all the time. Pick it below."
 
 [SegTempText2Text]
 Meter=String
 MeterStyle=UiText
+X=(491 * #SettingsScale#)
+Y=(441 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="One color"
+
+[UnitTempBar]
+Meter=String
+MeterStyle=UiText
+X=(586 * #SettingsScale#)
+Y=(441 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+FontColor=#UiDim#
+StringAlign=RIGHTCENTER
+Text="Bar"
+
+[SegTempBarTrack]
+Meter=Shape
+X=(596 * #SettingsScale#)
+Y=(423 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(140 * #SettingsScale#),(36 * #SettingsScale#),(18 * #SettingsScale#) | Extend Look
+Look=Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#
+
+[SegTempBar1]
+Meter=Shape
+X=(598 * #SettingsScale#)
+Y=(425 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(50 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('RingColorTemp', 'auto')"]
+ToolTipType=1
+ToolTipText="Auto: the rings or honeycombs of the temperature gauges, and the Network honeycomb, take the color of the level they are at."
+
+[SegTempBar1Text]
+Meter=String
+MeterStyle=UiText
+X=(623 * #SettingsScale#)
+Y=(441 * #SettingsScale#)
+FontSize=(10.5 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Auto"
+
+[SegTempBar2]
+Meter=Shape
+X=(648 * #SettingsScale#)
+Y=(425 * #SettingsScale#)
+Shape=Rectangle 0.5,0.5,(86 * #SettingsScale#),(32 * #SettingsScale#),(16 * #SettingsScale#) | Extend Look
+Look=Fill Color 0,0,0,1 | StrokeWidth 0
+LeftMouseUpAction=[!CommandMeasure SettingsPage "TextColor('RingColorTemp', 'one')"]
+ToolTipType=1
+ToolTipText="One color: the rings or honeycombs of the temperature gauges, and the Network honeycomb, take the same color all the time. Pick it below."
+
+[SegTempBar2Text]
+Meter=String
+MeterStyle=UiText
 X=(691 * #SettingsScale#)
-Y=(411 * #SettingsScale#)
+Y=(441 * #SettingsScale#)
 FontSize=(10.5 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="One color"
@@ -405,13 +535,13 @@ Text="One color"
 Meter=String
 MeterStyle=UiText
 X=(238 * #SettingsScale#)
-Y=(465 * #SettingsScale#)
+Y=(491 * #SettingsScale#)
 Text="Percent"
 
 [SwatchPercentLevel1]
 Meter=Shape
 X=(309 * #SettingsScale#)
-Y=(445 * #SettingsScale#)
+Y=(471 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -425,7 +555,7 @@ ToolTipText="Up to 60%."
 Meter=String
 MeterStyle=UiText
 X=(329 * #SettingsScale#)
-Y=(492 * #SettingsScale#)
+Y=(518 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Level 1"
@@ -433,7 +563,7 @@ Text="Level 1"
 [SwatchPercentLevel2]
 Meter=Shape
 X=(367 * #SettingsScale#)
-Y=(445 * #SettingsScale#)
+Y=(471 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -447,7 +577,7 @@ ToolTipText="61 to 80%."
 Meter=String
 MeterStyle=UiText
 X=(387 * #SettingsScale#)
-Y=(492 * #SettingsScale#)
+Y=(518 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Level 2"
@@ -455,7 +585,7 @@ Text="Level 2"
 [SwatchPercentLevel3]
 Meter=Shape
 X=(425 * #SettingsScale#)
-Y=(445 * #SettingsScale#)
+Y=(471 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -469,7 +599,7 @@ ToolTipText="81 to 95%."
 Meter=String
 MeterStyle=UiText
 X=(445 * #SettingsScale#)
-Y=(492 * #SettingsScale#)
+Y=(518 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Level 3"
@@ -477,7 +607,7 @@ Text="Level 3"
 [SwatchPercentLevel4]
 Meter=Shape
 X=(483 * #SettingsScale#)
-Y=(445 * #SettingsScale#)
+Y=(471 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -491,7 +621,7 @@ ToolTipText="Above 95%."
 Meter=String
 MeterStyle=UiText
 X=(503 * #SettingsScale#)
-Y=(492 * #SettingsScale#)
+Y=(518 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Level 4"
@@ -499,7 +629,7 @@ Text="Level 4"
 [SwatchFontColorPerct]
 Meter=Shape
 X=(541 * #SettingsScale#)
-Y=(445 * #SettingsScale#)
+Y=(471 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -513,7 +643,7 @@ ToolTipText="The percent numbers. Auto follows the gauge level."
 Meter=String
 MeterStyle=UiText
 X=(561 * #SettingsScale#)
-Y=(465 * #SettingsScale#)
+Y=(491 * #SettingsScale#)
 FontSize=(8.25 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Auto"
@@ -523,15 +653,47 @@ Hidden=1
 Meter=String
 MeterStyle=UiText
 X=(561 * #SettingsScale#)
-Y=(492 * #SettingsScale#)
+Y=(518 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Text"
 
-[SwatchFontEffectPerct]
+[SwatchRingColorPerct]
 Meter=Shape
 X=(599 * #SettingsScale#)
-Y=(445 * #SettingsScale#)
+Y=(471 * #SettingsScale#)
+Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
+Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Ring=StrokeWidth 0
+Dot=Fill Color #RingColorPerct#
+DynamicVariables=1
+LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('RingColorPerct')"]
+ToolTipType=1
+ToolTipText="The ring or honeycomb of the percent gauges. Auto follows the gauge level."
+
+[SwatchRingColorPerctAuto]
+Meter=String
+MeterStyle=UiText
+X=(619 * #SettingsScale#)
+Y=(491 * #SettingsScale#)
+FontSize=(8.25 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Auto"
+Hidden=1
+
+[SwatchRingColorPerctText]
+Meter=String
+MeterStyle=UiText
+X=(619 * #SettingsScale#)
+Y=(518 * #SettingsScale#)
+FontSize=(9.38 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Bar"
+
+[SwatchFontEffectPerct]
+Meter=Shape
+X=(657 * #SettingsScale#)
+Y=(471 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -544,8 +706,8 @@ ToolTipText="The outline around the percent numbers."
 [SwatchFontEffectPerctText]
 Meter=String
 MeterStyle=UiText
-X=(619 * #SettingsScale#)
-Y=(492 * #SettingsScale#)
+X=(677 * #SettingsScale#)
+Y=(518 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Border"
@@ -556,13 +718,13 @@ Text="Border"
 Meter=String
 MeterStyle=UiText
 X=(238 * #SettingsScale#)
-Y=(527 * #SettingsScale#)
+Y=(548 * #SettingsScale#)
 Text="Temp"
 
 [SwatchTempLevel1]
 Meter=Shape
 X=(309 * #SettingsScale#)
-Y=(507 * #SettingsScale#)
+Y=(528 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -576,7 +738,7 @@ ToolTipText="Up to 60 degrees."
 Meter=String
 MeterStyle=UiText
 X=(329 * #SettingsScale#)
-Y=(554 * #SettingsScale#)
+Y=(575 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Level 1"
@@ -584,7 +746,7 @@ Text="Level 1"
 [SwatchTempLevel2]
 Meter=Shape
 X=(367 * #SettingsScale#)
-Y=(507 * #SettingsScale#)
+Y=(528 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -598,7 +760,7 @@ ToolTipText="61 to 80 degrees."
 Meter=String
 MeterStyle=UiText
 X=(387 * #SettingsScale#)
-Y=(554 * #SettingsScale#)
+Y=(575 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Level 2"
@@ -606,7 +768,7 @@ Text="Level 2"
 [SwatchTempLevel3]
 Meter=Shape
 X=(425 * #SettingsScale#)
-Y=(507 * #SettingsScale#)
+Y=(528 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -620,7 +782,7 @@ ToolTipText="81 to 95 degrees."
 Meter=String
 MeterStyle=UiText
 X=(445 * #SettingsScale#)
-Y=(554 * #SettingsScale#)
+Y=(575 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Level 3"
@@ -628,7 +790,7 @@ Text="Level 3"
 [SwatchTempLevel4]
 Meter=Shape
 X=(483 * #SettingsScale#)
-Y=(507 * #SettingsScale#)
+Y=(528 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -642,7 +804,7 @@ ToolTipText="Above 95 degrees."
 Meter=String
 MeterStyle=UiText
 X=(503 * #SettingsScale#)
-Y=(554 * #SettingsScale#)
+Y=(575 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Level 4"
@@ -650,7 +812,7 @@ Text="Level 4"
 [SwatchFontColorTemp]
 Meter=Shape
 X=(541 * #SettingsScale#)
-Y=(507 * #SettingsScale#)
+Y=(528 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -664,7 +826,7 @@ ToolTipText="The temperature numbers. Auto follows the gauge level."
 Meter=String
 MeterStyle=UiText
 X=(561 * #SettingsScale#)
-Y=(527 * #SettingsScale#)
+Y=(548 * #SettingsScale#)
 FontSize=(8.25 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Auto"
@@ -674,15 +836,47 @@ Hidden=1
 Meter=String
 MeterStyle=UiText
 X=(561 * #SettingsScale#)
-Y=(554 * #SettingsScale#)
+Y=(575 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Text"
 
-[SwatchFontEffectTemp]
+[SwatchRingColorTemp]
 Meter=Shape
 X=(599 * #SettingsScale#)
-Y=(507 * #SettingsScale#)
+Y=(528 * #SettingsScale#)
+Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
+Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
+Ring=StrokeWidth 0
+Dot=Fill Color #RingColorTemp#
+DynamicVariables=1
+LeftMouseUpAction=[!CommandMeasure SettingsPage "Select('RingColorTemp')"]
+ToolTipType=1
+ToolTipText="The ring or honeycomb of the temperature gauges, and the Network honeycomb. Auto follows the level."
+
+[SwatchRingColorTempAuto]
+Meter=String
+MeterStyle=UiText
+X=(619 * #SettingsScale#)
+Y=(548 * #SettingsScale#)
+FontSize=(8.25 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Auto"
+Hidden=1
+
+[SwatchRingColorTempText]
+Meter=String
+MeterStyle=UiText
+X=(619 * #SettingsScale#)
+Y=(575 * #SettingsScale#)
+FontSize=(9.38 * #SettingsScale#)
+StringAlign=CENTERCENTER
+Text="Bar"
+
+[SwatchFontEffectTemp]
+Meter=Shape
+X=(657 * #SettingsScale#)
+Y=(528 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -695,8 +889,8 @@ ToolTipText="The outline around the temperature numbers."
 [SwatchFontEffectTempText]
 Meter=String
 MeterStyle=UiText
-X=(619 * #SettingsScale#)
-Y=(554 * #SettingsScale#)
+X=(677 * #SettingsScale#)
+Y=(575 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Border"
@@ -707,13 +901,13 @@ Text="Border"
 Meter=String
 MeterStyle=UiText
 X=(238 * #SettingsScale#)
-Y=(589 * #SettingsScale#)
+Y=(605 * #SettingsScale#)
 Text="Icons"
 
 [SwatchCPUIconTint]
 Meter=Shape
 X=(309 * #SettingsScale#)
-Y=(569 * #SettingsScale#)
+Y=(585 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -727,7 +921,7 @@ ToolTipText="CPU icon. Click it, then change it on the right."
 Meter=String
 MeterStyle=UiText
 X=(329 * #SettingsScale#)
-Y=(616 * #SettingsScale#)
+Y=(632 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="CPU"
@@ -735,7 +929,7 @@ Text="CPU"
 [SwatchGPUIconTint]
 Meter=Shape
 X=(367 * #SettingsScale#)
-Y=(569 * #SettingsScale#)
+Y=(585 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -749,7 +943,7 @@ ToolTipText="GPU icon. Click it, then change it on the right."
 Meter=String
 MeterStyle=UiText
 X=(387 * #SettingsScale#)
-Y=(616 * #SettingsScale#)
+Y=(632 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="GPU"
@@ -757,7 +951,7 @@ Text="GPU"
 [SwatchRAMIconTint]
 Meter=Shape
 X=(425 * #SettingsScale#)
-Y=(569 * #SettingsScale#)
+Y=(585 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -771,7 +965,7 @@ ToolTipText="RAM icon. Click it, then change it on the right."
 Meter=String
 MeterStyle=UiText
 X=(445 * #SettingsScale#)
-Y=(616 * #SettingsScale#)
+Y=(632 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="RAM"
@@ -779,7 +973,7 @@ Text="RAM"
 [SwatchNetIconTint]
 Meter=Shape
 X=(483 * #SettingsScale#)
-Y=(569 * #SettingsScale#)
+Y=(585 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -793,7 +987,7 @@ ToolTipText="Net icon. Click it, then change it on the right."
 Meter=String
 MeterStyle=UiText
 X=(503 * #SettingsScale#)
-Y=(616 * #SettingsScale#)
+Y=(632 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Net"
@@ -801,7 +995,7 @@ Text="Net"
 [SwatchDiskIconTint]
 Meter=Shape
 X=(541 * #SettingsScale#)
-Y=(569 * #SettingsScale#)
+Y=(585 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -815,7 +1009,7 @@ ToolTipText="Disk icon. Click it, then change it on the right."
 Meter=String
 MeterStyle=UiText
 X=(561 * #SettingsScale#)
-Y=(616 * #SettingsScale#)
+Y=(632 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Disk"
@@ -823,7 +1017,7 @@ Text="Disk"
 [SwatchBatteryIconTint]
 Meter=Shape
 X=(599 * #SettingsScale#)
-Y=(569 * #SettingsScale#)
+Y=(585 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -837,7 +1031,7 @@ ToolTipText="Battery icon. Click it, then change it on the right."
 Meter=String
 MeterStyle=UiText
 X=(619 * #SettingsScale#)
-Y=(616 * #SettingsScale#)
+Y=(632 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Battery"
@@ -848,13 +1042,13 @@ Text="Battery"
 Meter=String
 MeterStyle=UiText
 X=(238 * #SettingsScale#)
-Y=(651 * #SettingsScale#)
+Y=(662 * #SettingsScale#)
 Text="Other"
 
 [SwatchFontColorDn]
 Meter=Shape
 X=(309 * #SettingsScale#)
-Y=(631 * #SettingsScale#)
+Y=(642 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -868,7 +1062,7 @@ ToolTipText="Net download. Click it, then change it on the right."
 Meter=String
 MeterStyle=UiText
 X=(329 * #SettingsScale#)
-Y=(678 * #SettingsScale#)
+Y=(689 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Down"
@@ -876,7 +1070,7 @@ Text="Down"
 [SwatchFontColorUp]
 Meter=Shape
 X=(367 * #SettingsScale#)
-Y=(631 * #SettingsScale#)
+Y=(642 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -890,7 +1084,7 @@ ToolTipText="Net upload. Click it, then change it on the right."
 Meter=String
 MeterStyle=UiText
 X=(387 * #SettingsScale#)
-Y=(678 * #SettingsScale#)
+Y=(689 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Up"
@@ -898,7 +1092,7 @@ Text="Up"
 [SwatchBGColor]
 Meter=Shape
 X=(425 * #SettingsScale#)
-Y=(631 * #SettingsScale#)
+Y=(642 * #SettingsScale#)
 Shape=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(18 * #SettingsScale#) | Fill Color 0,0,0,1 | Extend Ring
 Shape2=Ellipse (20 * #SettingsScale#),(20 * #SettingsScale#),(13 * #SettingsScale#) | StrokeWidth 1 | Stroke Color #UiBorder# | Extend Dot
 Ring=StrokeWidth 0
@@ -912,7 +1106,7 @@ ToolTipText="The faint disc behind each gauge."
 Meter=String
 MeterStyle=UiText
 X=(445 * #SettingsScale#)
-Y=(678 * #SettingsScale#)
+Y=(689 * #SettingsScale#)
 FontSize=(9.38 * #SettingsScale#)
 StringAlign=CENTERCENTER
 Text="Back"
@@ -933,32 +1127,50 @@ AutoText4=PvPercent4|FontColorPerct|PercentLevel4
 AutoText5=PvPercent5|FontColorPerct|PercentLevel1
 AutoText6=PvTemp|FontColorTemp|TempLevel2
 AutoText7=PvNetPing|FontColorPing|TempLevel1|ActiveStyle|Honeycomb
+AutoTint1=PvCPUArcImage|RingColorPerct|PercentLevel1|ActiveStyle|Gauge
+AutoTint2=PvCPUBack|RingColorPerct|PercentLevel1|ActiveStyle|Honeycomb
+AutoTint3=PvRAMArcImage|RingColorPerct|PercentLevel2|ActiveStyle|Gauge
+AutoTint4=PvRAMBack|RingColorPerct|PercentLevel2|ActiveStyle|Honeycomb
+AutoTint5=PvGPUArcImage|RingColorPerct|PercentLevel3|ActiveStyle|Gauge
+AutoTint6=PvGPUBack|RingColorPerct|PercentLevel3|ActiveStyle|Honeycomb
+AutoTint7=PvDiskArcImage|RingColorPerct|PercentLevel4|ActiveStyle|Gauge
+AutoTint8=PvDiskBack|RingColorPerct|PercentLevel4|ActiveStyle|Honeycomb
+AutoTint9=PvBatteryArcImage|RingColorPerct|PercentLevel1|ActiveStyle|Gauge
+AutoTint10=PvBatteryBack|RingColorPerct|PercentLevel1|ActiveStyle|Honeycomb
+AutoTint11=PvCPUTempArcImage|RingColorTemp|TempLevel2|ActiveStyle|Gauge
+AutoTint12=PvCPUTempBack|RingColorTemp|TempLevel2|ActiveStyle|Honeycomb
+AutoTint13=PvNetBack|RingColorTemp|TempLevel1|ActiveStyle|Honeycomb
 Auto1=PercentText|FontColorPerct
-Auto2=TempText|FontColorTemp
+Auto2=PercentBar|RingColorPerct
+Auto3=TempText|FontColorTemp
+Auto4=TempBar|RingColorTemp
 PickName=UiPickMonitor
 Color1=PercentLevel1|Percent level 1|P|Gauges\Settings\VariablesUser.user.inc|
 Color2=PercentLevel2|Percent level 2|P|Gauges\Settings\VariablesUser.user.inc|
 Color3=PercentLevel3|Percent level 3|P|Gauges\Settings\VariablesUser.user.inc|
 Color4=PercentLevel4|Percent level 4|P|Gauges\Settings\VariablesUser.user.inc|
 Color5=FontColorPerct|Percent text|P|Gauges\Settings\VariablesUser.user.inc|level
-Color6=FontEffectPerct|Percent border|P|Gauges\Settings\VariablesUser.user.inc|
-Color7=TempLevel1|Temp level 1|T|Gauges\Settings\VariablesUser.user.inc|
-Color8=TempLevel2|Temp level 2|T|Gauges\Settings\VariablesUser.user.inc|
-Color9=TempLevel3|Temp level 3|T|Gauges\Settings\VariablesUser.user.inc|
-Color10=TempLevel4|Temp level 4|T|Gauges\Settings\VariablesUser.user.inc|
-Color11=FontColorTemp|Temp text|T|Gauges\Settings\VariablesUser.user.inc|level
-Color12=FontEffectTemp|Temp border|T|Gauges\Settings\VariablesUser.user.inc|
-Color13=CPUIconTint|CPU icon|C|Gauges\Settings\VariablesUser.user.inc|
-Color14=GPUIconTint|GPU icon|U|Gauges\Settings\VariablesUser.user.inc|
-Color15=RAMIconTint|RAM icon|M|Gauges\Settings\VariablesUser.user.inc|
-Color16=NetIconTint|Net icon|N|Gauges\Settings\VariablesUser.user.inc|
-Color17=DiskIconTint|Disk icon|D|Gauges\Settings\VariablesUser.user.inc|
-Color18=BatteryIconTint|Battery icon|B|Gauges\Settings\VariablesUser.user.inc|
-Color19=FontColorDn|Net download|N|Gauges\Settings\VariablesUser.user.inc|
-Color20=FontColorUp|Net upload|N|Gauges\Settings\VariablesUser.user.inc|
-Color21=BGColor|Background|A|Gauges\Settings\VariablesUser.user.inc|
+Color6=RingColorPerct|Percent bar|P|Gauges\Settings\VariablesUser.user.inc|level
+Color7=FontEffectPerct|Percent border|P|Gauges\Settings\VariablesUser.user.inc|
+Color8=TempLevel1|Temp level 1|T|Gauges\Settings\VariablesUser.user.inc|
+Color9=TempLevel2|Temp level 2|T|Gauges\Settings\VariablesUser.user.inc|
+Color10=TempLevel3|Temp level 3|T|Gauges\Settings\VariablesUser.user.inc|
+Color11=TempLevel4|Temp level 4|T|Gauges\Settings\VariablesUser.user.inc|
+Color12=FontColorTemp|Temp text|T|Gauges\Settings\VariablesUser.user.inc|level
+Color13=RingColorTemp|Temp bar|TN|Gauges\Settings\VariablesUser.user.inc|level
+Color14=FontEffectTemp|Temp border|T|Gauges\Settings\VariablesUser.user.inc|
+Color15=CPUIconTint|CPU icon|C|Gauges\Settings\VariablesUser.user.inc|
+Color16=GPUIconTint|GPU icon|U|Gauges\Settings\VariablesUser.user.inc|
+Color17=RAMIconTint|RAM icon|M|Gauges\Settings\VariablesUser.user.inc|
+Color18=NetIconTint|Net icon|N|Gauges\Settings\VariablesUser.user.inc|
+Color19=DiskIconTint|Disk icon|D|Gauges\Settings\VariablesUser.user.inc|
+Color20=BatteryIconTint|Battery icon|B|Gauges\Settings\VariablesUser.user.inc|
+Color21=FontColorDn|Net download|N|Gauges\Settings\VariablesUser.user.inc|
+Color22=FontColorUp|Net upload|N|Gauges\Settings\VariablesUser.user.inc|
+Color23=BGColor|Background|A|Gauges\Settings\VariablesUser.user.inc|
 RefreshP=cpu usage|gpu usage|memory usage|disk usage|battery
 RefreshT=cpu temp|gpu temp|network usage
+RefreshTN=cpu temp|gpu temp|network usage|network usage
 RefreshN=network usage
 RefreshA=cpu usage|gpu usage|cpu temp|gpu temp|memory usage|disk usage|battery|network usage
 RefreshC=cpu usage|cpu temp

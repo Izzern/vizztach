@@ -11,6 +11,7 @@
 --   AutoText1=meter|variable|level variable       preview text that follows a
 --       level color while its setting is on Auto (with |variable|value after
 --       it: only while that variable has that value)
+--   AutoTint1=...                                 the same, for a ring's color
 --   Color1=variable|name|refresh list|file|auto   one swatch
 --   RefreshX=skin|skin...                         the skins a color belongs to
 --   PickName=variable                             remembers the picked swatch
@@ -25,7 +26,7 @@ local SLIDER_X, SLIDER_W = 832, 170   -- the sliders in ColorEditor.inc
 local SLIDER_PAD = 8
 -- What Auto saves, and the text on its button
 local AUTO = {
-  level = { value = '[MeasureColor]', text = 'Auto: follow the gauge level' },
+  level = { value = '[MeasureColor]', text = 'Auto: follow level' },
   bars = { value = '#BarColor#', text = 'Same as the bars' },
 }
 
@@ -127,10 +128,12 @@ end
 local function IsAuto(name) return Var(name):match('^%s*%[MeasureColor%]%s*$') ~= nil end
 
 local function AutoTexts()
-  for _, a in ipairs(Options('AutoText')) do
-    if not a[4] or Var(a[4]) == a[5] then
-      Bang('!SetOption', a[1], 'FontColor', '#' .. a[IsAuto(a[2]) and 3 or 2] .. '#')
-      Bang('!UpdateMeter', a[1])
+  for list, option in pairs({ AutoText = 'FontColor', AutoTint = 'ImageTint' }) do
+    for _, a in ipairs(Options(list)) do
+      if not a[4] or Var(a[4]) == a[5] then
+        Bang('!SetOption', a[1], option, '#' .. a[IsAuto(a[2]) and 3 or 2] .. '#')
+        Bang('!UpdateMeter', a[1])
+      end
     end
   end
 end
@@ -206,9 +209,12 @@ local function DrawEditor()
   if ready then Bang('!TextEdit:Reset', 'EditorValue') end
   Bang('!UpdateMeter', 'EditorValue')
   local kind = AUTO[pick.auto]
-  Bang('!SetVariable', 'UiEdCard', kind and '294' or '246')
+  -- Default is beside the Auto button, or takes the whole row without one.
+  Bang('!SetVariable', 'UiEdDefX', kind and '954' or '780')
+  Bang('!SetVariable', 'UiEdDefW', kind and '84' or '258')
   for _, m in ipairs({ 'EditorCard', 'EditorDot', 'EditorName', 'EditorRed', 'EditorGreen', 'EditorBlue',
-    'EditorRedValue', 'EditorGreenValue', 'EditorBlueValue' }) do Bang('!UpdateMeter', m) end
+    'EditorRedValue', 'EditorGreenValue', 'EditorBlueValue',
+    'EditorDefault', 'EditorDefaultText' }) do Bang('!UpdateMeter', m) end
   if kind then Bang('!SetOption', 'EditorAutoText', 'Text', kind.text) end
   Bang('!SetOption', 'EditorAuto', 'Look', Expand(auto and 'Fill Color #UiAccent# | StrokeWidth 0'
     or 'Fill Color #UiField# | StrokeWidth 1 | Stroke Color #UiBorder#'))
@@ -279,6 +285,19 @@ function Typed(text)
   Commit(r .. ',' .. g .. ',' .. b .. (rest ~= '' and rest or tail), true)
 end
 
+-- The value a setting ships with, from the .defaults.inc beside its file
+local function Shipped(rel, key)
+  local file = io.open(Var('@') .. rel:gsub('%.user%.inc$', '.defaults.inc'), 'rb')
+  if not file then return nil end
+  local value
+  for line in (file:read('*a') .. '\n'):gmatch('([^\r\n]*)\r?\n') do
+    local name, v = line:match('^%s*([^=;%[]-)%s*=%s*(.-)%s*$')
+    if name and name:lower() == key:lower() then value = v end
+  end
+  file:close()
+  return value
+end
+
 -- Remembers the one color a setting had, for when Auto is switched off again.
 local function KeepOne()
   local value = Var(pick.name)
@@ -294,8 +313,16 @@ function Auto()
   Commit(kind.value, true)
 end
 
+-- The Default button: the picked color goes back to how it shipped.
+function Default()
+  local value = pick and Shipped(pick.file, pick.name)
+  if not value then return end
+  KeepOne()
+  Commit(value, true)
+end
+
 -- The Auto / One color switch: mode is 'auto' or 'one'. One color goes back to
--- the last one used, or white, and picks its swatch so it can be changed.
+-- the last one used (at first white text, or a bar in its level 1 color), and picks its swatch so it can be changed.
 function TextColor(name, mode)
   if not colors[name] then return end
   Select(name)
@@ -303,7 +330,9 @@ function TextColor(name, mode)
     if not IsAuto(name) then Auto() end
   elseif IsAuto(name) then
     local last = Var('UiOne' .. name)
-    Commit(Parse(last) and last or '255,255,255', true)
+    local first = name:match('^RingColor(.*)$')
+    if first then first = Var((first == 'Temp' and 'Temp' or 'Percent') .. 'Level1') end
+    Commit(Parse(last) and last or first or '255,255,255', true)
   end
 end
 
@@ -436,6 +465,15 @@ local function TintFromMouse(x)
   tint[tinting] = new
   DrawTint()
   Bang('!Redraw')
+end
+
+function DefaultTint()
+  for _, key in ipairs({ 'ColorTint', 'ColorTintInk', 'ColorTintOn', 'UiTheme' }) do
+    local value = Shipped(WINDOW, key)
+    if value then Save(WINDOW, key, value) end
+  end
+  Save('Settings\\Selection.user.inc', 'UiPopUp', '1')
+  Bang('!Refresh')
 end
 
 function StartTint(channel, x)
