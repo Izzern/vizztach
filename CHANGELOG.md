@@ -30,6 +30,8 @@ All notable changes to this skin suite. The format follows
 - The window can use **your own color**: under Window, pick one with sliders or
   type R,G,B.
 - **Restore defaults** is on the Style pages too.
+- **New Welcome window**, in the same look as Settings. Each skin has a card that
+  opens its settings, and the links and HWiNFO steps are buttons.
 
 ### Fixed
 - Settings > FPS > Style shows the Gear color you saved. It always showed gray.
