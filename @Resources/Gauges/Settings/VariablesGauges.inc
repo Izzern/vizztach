@@ -15,7 +15,11 @@ Spacing-2=(-2 * #ScaleGauge#)
 ;BGSize=(30 * #ScaleGauge#)
 ;BGSizeHc=(60 * #ScaleGauge#)
 
-IconWideH=(33 * #ScaleGauge#)
+;The wide icons (GPU, RAM, Battery) are square pictures with empty space above
+;and below. It is cropped off, so these skins are as tall as the others and line
+;up when they snap together.
+IconWideCrop=0,23,108,66
+IconWideH=(33 * 66 / 108 * #ScaleGauge#)
 ;IconWideX=(13 * #ScaleGauge#)
 ;IconWideY=(33 * #ScaleGauge#)
 

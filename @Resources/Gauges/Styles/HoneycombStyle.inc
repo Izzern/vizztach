@@ -5,7 +5,10 @@
 BGSize=(60 * #ScaleGauge#)
 
 IconWideX=(9 * #ScaleGauge#)
-IconWideY=(26 * #ScaleGauge#)
+IconWideY=((26 + 33 * 23 / 108) * #ScaleGauge#)
+
+;Width of the honeycomb, for the click area on the Disk gauge
+GaugeW=(Floor(Floor(60 * #ScaleGauge#) * 432 / 512))
 
 IconSquareX=(15 * #ScaleGauge#)
 IconSquareY=(31.67 * #ScaleGauge#)

@@ -30,6 +30,8 @@ All notable changes to this skin suite. The format follows
 - The window can use **your own color**: under Window, pick one with sliders or
   type R,G,B.
 - **Restore defaults** is on the Style pages too.
+- **New Welcome window**, in the same look as Settings. Each skin has a card that
+  opens its settings, and the links and HWiNFO steps are buttons.
 
 ### Fixed
 - Settings > FPS > Style shows the Gear color you saved. It always showed gray.
@@ -38,6 +40,10 @@ All notable changes to this skin suite. The format follows
 - The FPS overlay's gear has its gray color before you pick one.
 - The Visualizer's **bar width** setting works. It always drew 12 pixels wide.
   If you had typed another width, your bars change to it.
+- The Visualizer's **Scale** resizes the Spectrogram and Wave. Only their gear
+  icon changed size.
+- **Gauges line up when they snap together.** GPU, VRAM, RAM and Battery were
+  taller than the rest in Gauge style, and Disk was wider in Honeycomb style.
 
 ## [2.0.3] - 2026-12-24
 

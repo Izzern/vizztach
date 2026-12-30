@@ -5,7 +5,10 @@
 BGSize=(30 * #ScaleGauge#)
 
 IconWideX=(13 * #ScaleGauge#)
-IconWideY=(33 * #ScaleGauge#)
+IconWideY=((33 + 33 * 23 / 108) * #ScaleGauge#)
+
+;Width of the gauge, for the click area on the Disk gauge
+GaugeW=(Floor(60 * #ScaleGauge#))
 
 IconSquareX=#IconSquareH#
 IconSquareY=(38 * #ScaleGauge#)

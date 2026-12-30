@@ -5,7 +5,7 @@
 ; The background (BGType): None, a solid color or the picture, both at BGOpacity
 [BGFill]
 Meter=Shape
-Shape=Rectangle 0,0,#SpectrogramW#,#BarHeight# | StrokeWidth 0 | Extend BGFill#BGType#
+Shape=Rectangle 0,0,#VisualW#,#VisualH# | StrokeWidth 0 | Extend BGFill#BGType#
 BGFillNone=Fill Color 0,0,0,0
 BGFillColor=Fill Color #BGColor#
 BGFillImage=Fill Color 0,0,0,0
@@ -16,8 +16,8 @@ Meter=Image
 ImageName=#BGImage#
 Hidden=[#BackHidden[#BGType]]
 ImageAlpha=#BGImageAlpha#
-W=#SpectrogramW#
-H=#BarHeight#
+W=#VisualW#
+H=#VisualH#
 PreserveAspectRatio=2
 UpdateDivider=-1
 
@@ -32,6 +32,8 @@ InfoRequest=HandlerInfo, Channel Auto | HandlerName Waveform | Data File
 [Wave]
 Meter=Image
 MeasureName=MeasureWaveform
+W=#VisualW#
+H=#VisualH#
 
 [SettingsGear]
 Meter=Image
@@ -40,5 +42,5 @@ GrayScale=1
 ImageTint=#StrokeColor#
 H=(20 * #ScaleVis#)
 X=0
-Y=(#BarHeight# - (22 * #ScaleVis#))
+Y=((#BarHeight# - 22) * #ScaleVis#)
 LeftMouseUpAction=[!ToggleConfig "#ROOTCONFIG#\Settings" "Settings.ini"]
