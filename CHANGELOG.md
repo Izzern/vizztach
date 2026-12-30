@@ -40,6 +40,8 @@ All notable changes to this skin suite. The format follows
   If you had typed another width, your bars change to it.
 - The Visualizer's **Scale** resizes the Spectrogram and Wave. Only their gear
   icon changed size.
+- **Gauges line up when they snap together.** GPU, VRAM, RAM and Battery were
+  taller than the rest in Gauge style, and Disk was wider in Honeycomb style.
 
 ## [2.0.3] - 2026-12-24
 
