@@ -38,6 +38,8 @@ All notable changes to this skin suite. The format follows
 - The FPS overlay's gear has its gray color before you pick one.
 - The Visualizer's **bar width** setting works. It always drew 12 pixels wide.
   If you had typed another width, your bars change to it.
+- The Visualizer's **Scale** resizes the Spectrogram and Wave. Only their gear
+  icon changed size.
 
 ## [2.0.3] - 2026-12-24
 

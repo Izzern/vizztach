@@ -47,6 +47,10 @@ Visibility=((#BarWidth# + 1) * #ScaleVis#)
 SpectrumW=(((#BarWidth# + #BarSpacingX#) * #Bands#) * #ScaleVis#)
 SpectrumH=(((#BarHeight# * 2) + #BarSpacingY#) * #ScaleVis#)
 
+;Size of the Spectrogram and Wave on the desktop
+VisualW=(#SpectrogramW# * #ScaleVis#)
+VisualH=(#BarHeight# * #ScaleVis#)
+
 ;=================================================================
 ;---------------------------- Styles -----------------------------
 ;=================================================================
