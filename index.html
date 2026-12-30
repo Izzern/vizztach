@@ -58,7 +58,7 @@ ol li{counter-increment:s;display:grid;gap:12px;align-content:start}ol li::befor
 .warn{background:var(--ink);color:#fff;border-radius:18px;padding:clamp(20px,2.5vw,32px);display:grid;gap:10px}.warn p{max-width:80ch}
 .story{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.story .stack{gap:20px}.story p{font-size:clamp(18px,1.7vw,21px)}
 dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(24px,4vw,64px)}dt{font:700 20px/1.2 Saira,sans-serif;margin-bottom:8px}dd{margin:0;max-width:60ch}
-.w{background:#fff}figure{margin:0;display:grid;gap:10px}figure img{display:block;width:100%;height:auto;border-radius:12px}figcaption{font-size:15px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3.5vw,48px);align-items:center}.feat p{font-size:18px}.feat .stack{align-content:center}.deckpic{max-width:460px}.soon{background:var(--ink);color:#fff;border-radius:12px;padding:14px 20px;justify-self:start}
+.w{background:#fff}figure{margin:0;display:grid;gap:10px}figure img{display:block;width:100%;height:auto;border-radius:12px}figcaption{font-size:15px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3.5vw,48px);align-items:center}.feat p{font-size:18px}.feat .stack{align-content:center}.clocks{display:grid;grid-template-columns:1.1fr 1fr;gap:12px}.clocks img:nth-child(2){grid-column:2;grid-row:1/3;height:100%;object-fit:cover}.deckpic{max-width:460px}.soon{background:var(--ink);color:#fff;border-radius:12px;padding:14px 20px;justify-self:start}
 .end .in{justify-items:start}
 footer{padding-block:40px;font-size:15px;color:var(--soft)}footer .in{gap:16px}footer p{max-width:100ch}footer strong{color:#fff}
 @media(max-width:900px){nav .btn{display:none}.hero,.story{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.src{grid-template-columns:minmax(0,1fr)}}
@@ -76,9 +76,9 @@ footer{padding-block:40px;font-size:15px;color:var(--soft)}footer .in{gap:16px}f
 </div>
 <div class="demo">
 <div class="desk">
-<img src="img/hero-bare.webp" width="800" height="450" alt="A mountain lake wallpaper with nothing on it" data-view="bare" hidden>
-<img src="img/hero-gauge.webp" width="800" height="450" alt="The same desktop with a clock, ring gauges, FPS, a volume mixer and a visualizer" data-view="gauge">
-<img src="img/hero-honeycomb.webp" width="800" height="450" alt="The same desktop with the gauges as honeycombs" data-view="hex" hidden>
+<img src="img/hero-bare.webp?v=2" width="1290" height="726" alt="A mountain lake wallpaper with nothing on it" data-view="bare" hidden>
+<img src="img/hero-gauge.webp?v=2" width="1290" height="726" alt="The same desktop with a clock, ring gauges, FPS, a volume mixer and a visualizer" data-view="gauge">
+<img src="img/hero-honeycomb.webp?v=2" width="1290" height="726" alt="The same desktop with the gauges as honeycombs" data-view="hex" hidden>
 </div>
 <fieldset aria-label="Compare desktops"><label><input type="radio" name="view" id="v-bare" value="bare"><span>Bare</span></label><label><input type="radio" name="view" id="v-gauge" value="gauge" checked><span>Gauge</span></label><label><input type="radio" name="view" id="v-hex" value="hex"><span>Honeycomb</span></label></fieldset>
 </div>
@@ -94,42 +94,42 @@ footer{padding-block:40px;font-size:15px;color:var(--soft)}footer .in{gap:16px}f
 <div><h3>The gauges that spoil the look</h3><p>You looked for something to put on the desktop. The numbers were there, but nothing you’d want to look at all day.</p></div>
 </div>
 <p class="lead">Now picture sitting down to a desktop where you can see how hot, how full and how loud everything is, and it looks like part of the build.</p>
-<figure><img src="img/desktop.webp" width="1600" height="868" alt="A full desktop with gauges, clock and FPS along the top right, the mixer top left, the visualizer bottom left and Settings open in the middle" loading="lazy"><figcaption>A whole desktop with the skins tucked into the corners and Settings open.</figcaption></figure>
+<figure><img src="img/desktop.webp?v=2" width="1600" height="868" alt="A full desktop with gauges, clock and FPS along the top right, the mixer top left, the visualizer bottom left and Settings open in the middle" loading="lazy"><figcaption>A whole desktop with the skins tucked into the corners and Settings open.</figcaption></figure>
 </div></section>
 
 <section class="b" id="inside"><div class="in">
 <div class="stack"><h2>Four skins that look like they belong together</h2><p class="lead">Run all of them, or only the ones you want.</p></div>
 <div class="feat">
 <div class="stack"><h3>Gauges you read by color</h3><p>CPU, GPU, RAM, VRAM, disk, battery, network, temperatures and FPS. Each one changes color with its reading, so you know something’s working hard before you read the digits. Pick rings or honeycombs.</p></div>
-<figure><div class="pair"><img src="img/gauges-rings.webp" width="360" height="180" alt="Ring gauges for CPU, GPU, VRAM, RAM, disk and network" loading="lazy"><img src="img/gauges-honeycomb.webp" width="368" height="184" alt="The same gauges as honeycombs" loading="lazy"></div></figure>
+<figure><div class="pair"><img src="img/gauges-rings.webp?v=2" width="704" height="302" alt="Ring gauges for CPU, GPU, VRAM, RAM, disk, network and battery" loading="lazy"><img src="img/gauges-honeycomb.webp?v=2" width="704" height="302" alt="The same gauges as honeycombs" loading="lazy"></div></figure>
 </div>
 <div class="levwrap"><p>Usage and temperature each have their own four colors, so you can tell them apart. These are the defaults, and you can change every one.</p>
 <div class="lev"><h3>Usage: CPU, GPU, RAM, VRAM and disk</h3><div class="levels"><div style="--c:#00f5d4"><b>Low</b>Up to 60%</div><div style="--c:#00bbf9"><b>Mid</b>61 to 80%</div><div style="--c:#9b5de5;color:#000"><b>High</b>81 to 95%</div><div style="--c:#f15bb5"><b>Max</b>Over 95%</div></div></div>
 <div class="lev"><h3>Temperature: CPU and GPU</h3><div class="levels"><div style="--c:#07beb8"><b>Low</b>Up to 60°C</div><div style="--c:#fcba04"><b>Mid</b>61 to 80°C</div><div style="--c:#ff9000"><b>High</b>81 to 95°C</div><div style="--c:#942b3b;color:#fff"><b>Max</b>Over 95°C</div></div></div>
 <p class="fine">Battery and FPS use the usage colors in reverse, because high is good. Battery turns pink at 10% or less, and FPS at 20 or less. Network uses the temperature colors for ping.</p></div>
 <div class="feat">
-<figure><div class="pair"><img src="img/clock-compact.webp" width="260" height="142" alt="Digital clock with the date and a weather icon" loading="lazy"><img src="img/clock-analog.webp" width="260" height="142" alt="Round clock with colored hands and a day and night dial" loading="lazy"></div></figure>
+<figure><div class="clocks"><img src="img/clock-forecast.webp?v=2" width="1004" height="430" alt="Digital clock with the date and a cloud for the weather" loading="lazy"><img src="img/clock-analog.webp?v=2" width="480" height="480" alt="Round clock with colored hands and a day and night dial" loading="lazy"><img src="img/clock-compact.webp?v=2" width="1004" height="430" alt="Digital clock and date in a square font" loading="lazy"></div><figcaption>Compact with forecast, Compact and Analog</figcaption></figure>
 <div class="stack"><h3>A clock that knows the weather</h3><p>Analog, Compact, or Compact with the forecast. Search for your city and the weather comes in from Open-Meteo, with no account and no key. Moon phase, moonrise and moonset are worked out on your PC.</p></div>
 </div>
 <div class="feat">
 <div class="stack"><h3>Music you can see</h3><p>Spectrum, Spectrogram, Wave or Peaks, moving with whatever you’re playing. Fill it with one color, a gradient or a picture, and put your own artwork behind it.</p></div>
-<figure><img src="img/visualizer-bars.webp" width="610" height="174" alt="Visualizer as bars fading from teal to orange with a reflection" loading="lazy"><img src="img/visualizer-line.webp" width="610" height="230" alt="Visualizer as a filled shape with a white line along the top" loading="lazy"></figure>
+<figure><div class="pair"><img src="img/visualizer-spectrum.webp?v=2" width="620" height="277" alt="Spectrum style: bars fading from teal to orange" loading="lazy"><img src="img/visualizer-spectrogram.webp?v=2" width="620" height="277" alt="Spectrogram style: scrolling blue and green sound map" loading="lazy"><img src="img/visualizer-wave.webp?v=2" width="620" height="277" alt="Wave style: a red waveform" loading="lazy"><img src="img/visualizer-peaks.webp?v=2" width="510" height="228" alt="Peaks style: a filled shape with a white line along the top" loading="lazy"></div><figcaption>Spectrum, Spectrogram, Wave and Peaks</figcaption></figure>
 </div>
 <div class="feat">
-<figure class="deckpic"><img src="img/sound-deck.webp" width="346" height="200" alt="Volume mixer with a master slider and two apps" loading="lazy"></figure>
+<figure class="deckpic"><img src="img/sound-deck.webp?v=2" width="578" height="473" alt="Volume mixer with a master slider and three apps" loading="lazy"></figure>
 <div class="stack"><h3>A slider for every app</h3><p>Sound Deck gives each app that’s playing sound its own row, up to six. Drag to set it, scroll to fine-tune, or click the icon to mute. Switch between speakers and headset from the same place.</p></div>
 </div>
 </div></section>
 
 <section class="v" id="settings"><div class="in">
 <div class="stack"><h2>Make it yours without opening a config file</h2><p class="lead">Click any skin’s icon and one Settings window opens for all of it. A live preview shows your colors, fonts and layout as you change them.</p><p class="soon"><strong>Coming in version 2.1.0,</strong> which is what the screenshots on this page show. Until it’s released, the download is 2.0.3, with the earlier Settings window. You can choose styles, colors and fonts there too.</p></div>
-<div class="two"><figure><img src="img/settings-rings.webp" width="978" height="648" alt="Settings window with ring buttons and a live preview of the gauges" loading="lazy"><figcaption>With the Gauge style</figcaption></figure><figure><img src="img/settings-honeycomb.webp" width="978" height="648" alt="The same Settings page with honeycomb buttons and swatches" loading="lazy"><figcaption>With the Honeycomb style</figcaption></figure></div>
+<div class="two"><figure><img src="img/settings-rings.webp?v=2" width="978" height="648" alt="Settings window with ring buttons and a live preview of the gauges" loading="lazy"><figcaption>With the Gauge style</figcaption></figure><figure><img src="img/settings-honeycomb.webp?v=2" width="978" height="648" alt="The same Settings page with honeycomb buttons and swatches" loading="lazy"><figcaption>With the Honeycomb style</figcaption></figure></div>
 <div class="facts">
 <div><h3>It matches your gauges</h3><p>Pick rings or honeycombs and the Settings window changes with them.</p></div>
 <div><h3>Color without codes</h3><p>Drag a slider, click one of 12 ready-made colors, or type exact RGB values.</p></div>
 <div><h3>Your work stays put</h3><p>Updating never overwrites your settings. If you go too far, Restore defaults puts a skin back.</p></div>
 </div>
-<div class="feat"><figure><img src="img/settings-switches.webp" width="978" height="648" alt="Settings page with on and off switches for each gauge" loading="lazy"></figure><div class="stack"><h3>Only what you want</h3><p>Turn each meter on or off with a switch. GPU usage and VRAM can sit side by side.</p></div></div>
+<div class="feat"><figure><img src="img/settings-switches.webp?v=2" width="978" height="648" alt="Settings page with on and off switches for each gauge" loading="lazy"></figure><div class="stack"><h3>Only what you want</h3><p>Turn each meter on or off with a switch. GPU usage and VRAM can sit side by side.</p></div></div>
 </div></section>
 
 <section class="d" id="sources"><div class="in">
