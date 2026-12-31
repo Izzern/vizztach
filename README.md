@@ -1,4 +1,4 @@
-# Vizztal Console website
+# Vizztach website
 
 The page served by GitHub Pages at https://izzern.github.io/vizztal-console/.
 
