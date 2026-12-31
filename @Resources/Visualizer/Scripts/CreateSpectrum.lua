@@ -13,7 +13,7 @@ local MAX_BANDS = 64
 
 -- Written at the top of Styles\Spectrum.inc. Raise it whenever the layout
 -- changes, so files made by an older version are made again.
-local LAYOUT_VERSION = '3'
+local LAYOUT_VERSION = '4'
 local VERSION_LINE = '; LayoutVersion=' .. LAYOUT_VERSION
 
 local function ReadBands()
@@ -185,13 +185,14 @@ local function SpectrumReflection(bands)
     '',
   }
 
+  -- UnitHeight already includes the Scale, so it isn't scaled again here.
   -- Mirror of the bars: the base drops by level x Jump, the bar grows down.
   -- Its height stops at the bottom of the reflection image (SpectrumH):
   -- nothing past that point was ever visible, but it made the skin taller.
   for i = 0, bands - 1 do
     local shapeName = (i == 0) and 'Shape=' or ('Shape' .. (i + 1) .. '=')
     t[#t + 1] = '; Spectrum Band ' .. (i + 1)
-    t[#t + 1] = shapeName .. 'Rectangle (#UnitStartX# * ' .. i .. '), ((#UnitHeight# * #ScaleVis#) + ([MeasureBand' .. i .. '] * #Jump#)), #UnitWidth#, (Min([MeasureBand' .. i .. '] * #Gain#, #SpectrumH# - (#UnitHeight# * #ScaleVis#) - ([MeasureBand' .. i .. '] * #Jump#))), #UnitRounding# | Extend ReflectionModifiers | Fill LinearGradient ReflectionGradient#FillType#'
+    t[#t + 1] = shapeName .. 'Rectangle (#UnitStartX# * ' .. i .. '), (#UnitHeight# + ([MeasureBand' .. i .. '] * #Jump#)), #UnitWidth#, (Min([MeasureBand' .. i .. '] * #Gain#, #SpectrumH# - #UnitHeight# - ([MeasureBand' .. i .. '] * #Jump#))), #UnitRounding# | Extend ReflectionModifiers | Fill LinearGradient ReflectionGradient#FillType#'
     t[#t + 1] = ''
   end
 
