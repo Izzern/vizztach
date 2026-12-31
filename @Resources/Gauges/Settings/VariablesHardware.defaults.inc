@@ -60,4 +60,4 @@ WifiName=None
 WifiIP=Disconnected
 WifiConn=Disconnected
 WifiDns=None
-Path=Vizztal
+Path=Vizztach

@@ -40,8 +40,8 @@ Meter=Image
 ImageName=#UiImages#logo.png
 ImageTint=#UiText#
 X=(24 * #SettingsScale#)
-Y=(27 * #SettingsScale#)
-W=(164 * #SettingsScale#)
+Y=(21.4 * #SettingsScale#)
+W=(171 * #SettingsScale#)
 PreserveAspectRatio=1
 
 ;------------------ The skin buttons on the left -----------------

@@ -30,6 +30,12 @@ end
 
 function Initialize()
   local resources = SKIN:GetVariable('@')
+  -- The skins read the copied settings on the next load, so refresh before
+  -- the upgrades below look at them.
+  if CopyVizztalSettings(resources) then
+    SKIN:Bang('!Refresh')
+    return
+  end
   local made = false
   for _, rel in ipairs(USER_FILES) do
     local path = resources .. rel
@@ -51,6 +57,57 @@ function Initialize()
   if UpgradeClock(resources) then made = true end
   FindOldVRAM(resources)
   if made then SKIN:Bang('!Refresh') end
+end
+
+-- Vizztach was called Vizztal Console until 2.2.0 and lived in Skins\Vizztal.
+-- If that folder is still there, copy each settings file this folder doesn't
+-- have yet. The old folder is only read. Saved full paths into it are pointed
+-- here, and a picture of yours that only the old folder has is copied too.
+local OLD_FOLDER = 'Vizztal'
+
+local function ReadAll(path)
+  local file = io.open(path, 'rb')
+  if not file then return nil end
+  local data = file:read('*a')
+  file:close()
+  return data
+end
+
+local function WriteAll(path, data)
+  local file = io.open(path, 'wb')
+  if not file then return false end
+  file:write(data)
+  file:close()
+  return true
+end
+
+function CopyVizztalSettings(resources)
+  local skins = resources:match('^(.*\\)[^\\]+\\@[Rr]esources\\$')
+  if not skins then return false end
+  local old = skins .. OLD_FOLDER .. '\\@Resources\\'
+  if old:lower() == resources:lower() then return false end
+
+  local copied = false
+  for _, rel in ipairs(USER_FILES) do
+    local text = not Exists(resources .. rel) and ReadAll(old .. rel)
+    if text then
+      text = text:gsub('[^\r\n]+', function(line)
+        if line:match('^%s*Path%s*=%s*' .. OLD_FOLDER .. '%s*$') then
+          return 'Path=' .. resources:match('([^\\]+)\\@[Rr]esources\\$')
+        end
+        local s, e = line:lower():find(old:lower(), 1, true)
+        if not s then return line end
+        local file = line:sub(e + 1):gsub('["%s]+$', '')
+        if not Exists(resources .. file) then
+          local picture = ReadAll(old .. file)
+          if not (picture and WriteAll(resources .. file, picture)) then return line end
+        end
+        return line:sub(1, s - 1) .. resources .. line:sub(e + 1)
+      end)
+      if WriteAll(resources .. rel, text) then copied = true end
+    end
+  end
+  return copied
 end
 
 -- Settings windows from before the shared input colors: give your settings
