@@ -12,15 +12,10 @@ Get Rainmeter at https://www.rainmeter.net.
 
 What's new: see CHANGELOG.md.
 
-Vizztach (formerly Vizztal Console) is a simple, easily customized
+Vizztach (formerly MSIA Dashboard Gauges) is a simple, easily customized
 system monitor. The skins go in a folder named Vizztach. They need very
 little setup, and everything is adjusted in the Settings window: click
 any skin's icon to open it.
-
-Moving from Vizztal Console: Vizztach installs beside it and copies your
-Vizztal settings the first time one of its skins loads. Once Vizztach
-looks right, unload the Vizztal skins and delete the Vizztal folder in
-Documents\Rainmeter\Skins.
 
 =================================================================
 ------------------------------ Skins ----------------------------
