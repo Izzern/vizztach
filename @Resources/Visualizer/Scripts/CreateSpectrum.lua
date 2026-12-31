@@ -13,7 +13,7 @@ local MAX_BANDS = 64
 
 -- Written at the top of Styles\Spectrum.inc. Raise it whenever the layout
 -- changes, so files made by an older version are made again.
-local LAYOUT_VERSION = '4'
+local LAYOUT_VERSION = '5'
 local VERSION_LINE = '; LayoutVersion=' .. LAYOUT_VERSION
 
 local function ReadBands()
@@ -89,7 +89,7 @@ end
 
 local function Spectrum(bands)
   local t = { VERSION_LINE }
-  Background(t, '(#BarHeight# * #ScaleVis#)')
+  Background(t, '#BackH#')
   local rest = {
     '[SpectrumReflection]',
     '@includeSpectrumReflection=#@#Visualizer\\Styles\\SpectrumReflection.inc',

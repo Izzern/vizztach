@@ -15,7 +15,7 @@ local MAX_BANDS = 64
 
 -- Written at the top of Styles\Peaks.inc. Raise it whenever the layout
 -- changes, so files made by an older version are made again.
-local LAYOUT_VERSION = '5'
+local LAYOUT_VERSION = '6'
 local VERSION_LINE = '; LayoutVersion=' .. LAYOUT_VERSION
 
 local function ReadBands()
@@ -121,7 +121,7 @@ local function Peaks(bands)
     -- everything. See the Back* variables in VariablesVisualizer.inc.
     '[BackFill]',
     'Meter=Shape',
-    'Shape=Rectangle 0, 0, #SpectrumW#, (#BarHeight# * #ScaleVis#) | StrokeWidth 0 | Extend BackFill#BGType#',
+    'Shape=Rectangle 0, 0, #SpectrumW#, #BackH# | StrokeWidth 0 | Extend BackFill#BGType#',
     'BackFillNone=Fill Color 0,0,0,0',
     'BackFillColor=Fill Color #BGColor#',
     'BackFillImage=Fill Color 0,0,0,0',
@@ -133,7 +133,7 @@ local function Peaks(bands)
     'Hidden=[#BackHidden[#BGType]]',
     'ImageAlpha=#BGImageAlpha#',
     'W=#SpectrumW#',
-    'H=(#BarHeight# * #ScaleVis#)',
+    'H=#BackH#',
     'PreserveAspectRatio=2',
     'UpdateDivider=-1',
     '',
@@ -187,7 +187,7 @@ local function Peaks(bands)
   t[#t + 1] = 'GrayScale=1'
   t[#t + 1] = 'ImageTint=#StrokeColor#'
   t[#t + 1] = 'H=(20 * #ScaleVis#)'
-  -- Bottom-left corner of the background, like the Spectrogram's gear
+  -- Bottom-left corner of the main half, like the Spectrogram's gear
   t[#t + 1] = 'X=0'
   t[#t + 1] = 'Y=((#BarHeight# - 22) * #ScaleVis#)'
   t[#t + 1] = 'LeftMouseUpAction=[!WriteKeyValue Variables Selection "Visualizer\\Settings\\Panels\\VisualizerSystem" "#@#Settings\\Selection.user.inc"][!ToggleConfig "#ROOTCONFIG#\\Settings" "Settings.ini"]'

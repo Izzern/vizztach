@@ -46,6 +46,9 @@ Visibility=((#BarWidth# + 1) * #ScaleVis#)
 
 SpectrumW=(((#BarWidth# + #BarSpacingX#) * #Bands#) * #ScaleVis#)
 SpectrumH=(((#BarHeight# * 2) + #BarSpacingY#) * #ScaleVis#)
+;Height of the background in Spectrum and Peaks. With the reflection on it
+;covers both halves and the gap between them.
+BackH=((#BarHeight# + (#Reflection# * (#BarHeight# + #BarSpacingY#))) * #ScaleVis#)
 
 ;Size of the Spectrogram and Wave on the desktop
 VisualW=(#SpectrogramW# * #ScaleVis#)
