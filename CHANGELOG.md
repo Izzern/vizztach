@@ -6,7 +6,7 @@ All notable changes to this skin suite. The format follows
 ## [2.2.1] - 2026-12-31
 
 ### Fixed
-- **No more flash when you pick a color.** The gauges used to turn white with black
+- **No more flash when you pick a color or Auto.** The gauges used to turn white with black
   text for a moment, and GPU Usage dropped to 0%. Now they change color in place and
   keep their readings.
 - **VRAM follows your color changes** right away, like the other gauges.

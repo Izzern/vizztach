@@ -248,17 +248,29 @@ local function Repaint(config, name, value)
   Bang('!Redraw', config)
 end
 
--- Saves the picked color and shows it in the skins that use it. Auto isn't a
--- color, so switching to it is always a refresh. The window is
+-- What to send so that a running skin gets value exactly as written, or nil.
+-- Auto is the text [MeasureColor]. This window has a measure of that name too, and
+-- its color must not be sent instead, so each way of writing it is tried here first.
+local function Sendable(value)
+  if Parse(value) then return value end
+  if value ~= AUTO.level.value then return nil end
+  for _, text in ipairs({ value, '[*MeasureColor*]' }) do
+    Bang('!SetVariable', 'UiProbe', text)
+    if Var('UiProbe') == value then return text end
+  end
+  return nil
+end
+
+-- Saves the picked color and shows it in the skins that use it. The window is
 -- refreshed too when all is true, for settings that borrow this color.
 local function Commit(value, all)
   if not pick or not Save(pick.file, pick.name, value) then return end
   local root = Expand('#ROOTCONFIG#')
-  local live = SELF:GetOption('Live', '') == '1' and Parse(value) ~= nil
+  local live = SELF:GetOption('Live', '') == '1' and Sendable(value)
   for _, skin in ipairs(Split(SELF:GetOption('Refresh' .. pick.refresh, ''))) do
     if skin ~= '' then
       local config = root .. '\\' .. skin
-      if live then Repaint(config, pick.name, value) else Bang('!Refresh', config) end
+      if live then Repaint(config, pick.name, live) else Bang('!Refresh', config) end
     end
   end
   if all then Bang('!Refresh') end
