@@ -1,7 +1,17 @@
-# Vizztal Console changelog
+# Vizztach changelog
 
 All notable changes to this skin suite. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [2.2.0] - 2026-12-31
+
+### Changed
+- The suite is now called **Vizztach** (it was Vizztal Console), and its skin
+  folder is `Vizztach`. The title pictures in Settings and Welcome show the new
+  name.
+- **Your settings come with you.** The first time a Vizztach skin loads, it copies
+  your settings from the `Vizztal` folder, along with your own Visualizer pictures
+  if they were in that folder. Nothing in the old folder is changed or deleted.
 
 ## [2.1.0] - 2026-12-29
 

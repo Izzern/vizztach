@@ -1,10 +1,10 @@
 ==================================================================
------------------------- Vizztal Console -------------------------
+---------------------------- Vizztach ----------------------------
 ==================================================================
 
 Author: Izzern
 
-Version 2.1.0
+Version 2.2.0
 
 Needs Rainmeter 5.0 or later, on 64-bit Windows 10 (version 1903 or
 later) or Windows 11. It will not work on older Rainmeter versions.
@@ -12,10 +12,15 @@ Get Rainmeter at https://www.rainmeter.net.
 
 What's new: see CHANGELOG.md.
 
-Vizztal Console (formerly MSIA Dashboard Gauges) is a simple, easily
-customized system monitor. The skins go in a folder named Vizztal. They
-need very little setup, and everything is adjusted in the Settings
-window: click any skin's icon to open it.
+Vizztach (formerly Vizztal Console) is a simple, easily customized
+system monitor. The skins go in a folder named Vizztach. They need very
+little setup, and everything is adjusted in the Settings window: click
+any skin's icon to open it.
+
+Moving from Vizztal Console: Vizztach installs beside it and copies your
+Vizztal settings the first time one of its skins loads. Once Vizztach
+looks right, unload the Vizztal skins and delete the Vizztal folder in
+Documents\Rainmeter\Skins.
 
 =================================================================
 ------------------------------ Skins ----------------------------
