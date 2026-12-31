@@ -15,7 +15,7 @@ local MAX_BANDS = 64
 
 -- Written at the top of Styles\Peaks.inc. Raise it whenever the layout
 -- changes, so files made by an older version are made again.
-local LAYOUT_VERSION = '4'
+local LAYOUT_VERSION = '5'
 local VERSION_LINE = '; LayoutVersion=' .. LAYOUT_VERSION
 
 local function ReadBands()
@@ -219,10 +219,13 @@ local function PeaksReflection(bands)
     'Meter=Image',
     'Container=[#PeaksFillReflectionContainer[#FillType]]',
     'ImageName=#FillImage#',
+    -- The main picture upside down: same size and crop, below the gap.
     'W=#SpectrumW#',
-    'H=#SpectrumH#',
+    'H=(#BarHeight# * #ScaleVis#)',
     'X=0',
-    'Y=0',
+    'Y=#UnitHeight#',
+    'PreserveAspectRatio=2',
+    'ImageFlip=Vertical',
     'Hidden=(Max(1 - #Reflection#, [#FillHidden[#FillType]]))',
     'UpdateDivider=-1',
     '',

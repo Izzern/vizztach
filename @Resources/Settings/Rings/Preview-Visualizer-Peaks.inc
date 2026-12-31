@@ -63,10 +63,11 @@ Container=[#PvMirrorMask[#FillType]]
 Hidden=(Max(1 - #Reflection#, [#FillHidden[#FillType]]))
 ImageName=#FillImage#
 X=0
-Y=0
+Y=((#BarHeight# + 5) * #PvU#)
 W=#PvW#
-H=((#BarHeight# * 2 + 5) * #PvU#)
-PreserveAspectRatio=0
+H=#PvH#
+PreserveAspectRatio=2
+ImageFlip=Vertical
 
 [PvMirrorLine]
 Meter=Shape
