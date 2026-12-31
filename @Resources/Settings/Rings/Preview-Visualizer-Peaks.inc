@@ -12,6 +12,7 @@ PvStep=((#BarWidth# + #BarSpacingX#) * #PvU#)
 PvGain=(40 * #GainUser#)
 PvW=(((#BarWidth# + #BarSpacingX#) * #Bands#) * #PvU#)
 PvH=(#BarHeight# * #PvU#)
+PvBackH=((#BarHeight# * (1 + #Reflection#) + 5 * #Reflection#) * #PvU#)
 PvX=((646 * #SettingsScale#) - ((#BarWidth# + #BarSpacingX#) * #Bands#) / 2 * #PvU#)
 PvY=((155 * #SettingsScale#) - (#BarHeight# * (1 + #Reflection#) + 5 * #Reflection#) / 2 * #PvU#)
 PvMaskSolid=
@@ -27,7 +28,7 @@ PvMirrorMaskClassic=
 Meter=Shape
 X=#PvX#
 Y=#PvY#
-Shape=Rectangle 0,0,#PvW#,#PvH# | StrokeWidth 0 | Extend BackFill#BGType#
+Shape=Rectangle 0,0,#PvW#,#PvBackH# | StrokeWidth 0 | Extend BackFill#BGType#
 BackFillNone=Fill Color 0,0,0,0
 BackFillColor=Fill Color #BGColorRGB#,((#BGOpacity# / 100) * 255)
 BackFillImage=Fill Color 0,0,0,0
@@ -42,7 +43,7 @@ PreserveAspectRatio=2
 X=#PvX#
 Y=#PvY#
 W=#PvW#
-H=#PvH#
+H=#PvBackH#
 
 [PvMirror]
 Meter=Shape
@@ -63,10 +64,11 @@ Container=[#PvMirrorMask[#FillType]]
 Hidden=(Max(1 - #Reflection#, [#FillHidden[#FillType]]))
 ImageName=#FillImage#
 X=0
-Y=0
+Y=((#BarHeight# + 5) * #PvU#)
 W=#PvW#
-H=((#BarHeight# * 2 + 5) * #PvU#)
-PreserveAspectRatio=0
+H=#PvH#
+PreserveAspectRatio=2
+ImageFlip=Vertical
 
 [PvMirrorLine]
 Meter=Shape
