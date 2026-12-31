@@ -40,7 +40,7 @@ Meter=Image
 ImageName=#UiImages#logo.png
 ImageTint=#UiText#
 X=(24 * #SettingsScale#)
-Y=(29.4 * #SettingsScale#)
+Y=(27.9 * #SettingsScale#)
 W=(128 * #SettingsScale#)
 PreserveAspectRatio=1
 
