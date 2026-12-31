@@ -715,6 +715,7 @@ AutoTint8=PvG4Back|RingColorFPS|PercentLevel4FPS|ActiveStyle|Honeycomb
 Auto1=FPSText|FontColorFPS
 Auto2=FPSBar|RingColorFPS
 PickName=UiPickFPS
+Live=1
 Color1=PercentLevel1FPS|FPS level 1|F|Gauges\Settings\VariablesUser.user.inc|
 Color2=PercentLevel2FPS|FPS level 2|F|Gauges\Settings\VariablesUser.user.inc|
 Color3=PercentLevel3FPS|FPS level 3|F|Gauges\Settings\VariablesUser.user.inc|

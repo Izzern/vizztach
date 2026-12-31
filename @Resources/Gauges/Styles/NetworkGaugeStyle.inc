@@ -13,6 +13,7 @@ IconSquareY=(38 * #ScaleGauge#)
 [BG]
 Meter=Shape
 Shape=Ellipse #BGSize#,#BGSize#,#BGSize# | Fill Color #BGColor#,10 | StrokeWidth #Spacing1# | StrokeColor 100,100,100,10
+DynamicVariables=1
 
 [Icon]
 Meter=Image

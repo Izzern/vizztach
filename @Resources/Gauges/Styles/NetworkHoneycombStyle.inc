@@ -36,6 +36,7 @@ Meter=Image
 ImageName=#@#Gauges\Icons\interneticon.png
 Grayscale=1
 ImageTint=#NetIconTint#
+DynamicVariables=1
 H=(40 * #ScaleGauge#)
 X=(4 * #ScaleGauge#)
 Y=(10 * #ScaleGauge#)
