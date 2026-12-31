@@ -3,6 +3,14 @@
 All notable changes to this skin suite. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.2.1] - 2026-12-31
+
+### Fixed
+- **No more flash when you pick a color or Auto.** The gauges used to turn white with black
+  text for a moment, and GPU Usage dropped to 0%. Now they change color in place and
+  keep their readings.
+- **VRAM follows your color changes** right away, like the other gauges.
+
 ## [2.2.0] - 2026-12-31
 
 The first release as **Vizztach**. The suite was called MSIA Dashboard Gauges, and

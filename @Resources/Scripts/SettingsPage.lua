@@ -15,6 +15,8 @@
 --   Color1=variable|name|refresh list|file|auto   one swatch
 --   RefreshX=skin|skin...                         the skins a color belongs to
 --   PickName=variable                             remembers the picked swatch
+--   Live=1                                        these skins take a new color
+--       without a refresh, so their readings don't restart
 -- The color editor is Settings\Rings\ColorEditor.inc.
 --
 -- Colors are saved as R,G,B. The fourth number some have (how solid the color
@@ -234,13 +236,42 @@ local function Load(c)
   rgb.R, rgb.G, rgb.B = r or 0, g or 0, b or 0
 end
 
--- Saves the picked color and refreshes the skins that use it. The window is
+-- Gives a running skin a new color without a refresh. A refresh restarts its
+-- measures, so the GPU gauge would show 0% until its next reading. Everything
+-- that uses a color there needs DynamicVariables=1.
+local function Repaint(config, name, value)
+  Bang('!SetVariable', name, value, config)
+  -- The gauges copy their own bar color to RingColor when they load.
+  if name:match('^RingColor') then Bang('!SetVariable', 'RingColor', value, config) end
+  Bang('!UpdateMeasure', 'MeasureColor', config)
+  Bang('!UpdateMeter', '*', config)
+  Bang('!Redraw', config)
+end
+
+-- What to send so that a running skin gets value exactly as written, or nil.
+-- Auto is the text [MeasureColor]. This window has a measure of that name too, and
+-- its color must not be sent instead, so each way of writing it is tried here first.
+local function Sendable(value)
+  if Parse(value) then return value end
+  if value ~= AUTO.level.value then return nil end
+  for _, text in ipairs({ value, '[*MeasureColor*]' }) do
+    Bang('!SetVariable', 'UiProbe', text)
+    if Var('UiProbe') == value then return text end
+  end
+  return nil
+end
+
+-- Saves the picked color and shows it in the skins that use it. The window is
 -- refreshed too when all is true, for settings that borrow this color.
 local function Commit(value, all)
   if not pick or not Save(pick.file, pick.name, value) then return end
   local root = Expand('#ROOTCONFIG#')
+  local live = SELF:GetOption('Live', '') == '1' and Sendable(value)
   for _, skin in ipairs(Split(SELF:GetOption('Refresh' .. pick.refresh, ''))) do
-    if skin ~= '' then Bang('!Refresh', root .. '\\' .. skin) end
+    if skin ~= '' then
+      local config = root .. '\\' .. skin
+      if live then Repaint(config, pick.name, live) else Bang('!Refresh', config) end
+    end
   end
   if all then Bang('!Refresh') end
 end
