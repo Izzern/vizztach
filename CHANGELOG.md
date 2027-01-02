@@ -11,6 +11,10 @@ All notable changes to this skin suite. The format follows
 - The ReadMe explains how your hardware is found, and what to do if you install
   without the included layout.
 
+### Fixed
+- **Store apps show their real icon in the Sound Deck.** Apps like Windows 11's Media
+  Player had a blank window picture on their row.
+
 ## [2.2.1] - 2026-12-31
 
 ### Fixed
