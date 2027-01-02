@@ -3,7 +3,7 @@
 All notable changes to this skin suite. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [2.2.2] - 2027-01-02
 
 ### Changed
 - The **Set Variables** button in Settings > Monitor > System is now called
