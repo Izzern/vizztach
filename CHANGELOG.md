@@ -5,6 +5,12 @@ All notable changes to this skin suite. The format follows
 
 ## [Unreleased]
 
+### Changed
+- The **Set Variables** button in Settings > Monitor > System is now called
+  **Detect Hardware**.
+- The ReadMe explains how your hardware is found, and what to do if you install
+  without the included layout.
+
 ### Fixed
 - **Store apps show their real icon in the Sound Deck.** Apps like Windows 11's Media
   Player had a blank window picture on their row.
